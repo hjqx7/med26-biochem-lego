@@ -1,0 +1,4362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="author" content="Anas Alharthi">
+  <meta name="description" content="Biochem Lego Lab — MED26 Active-Recall Clinical Biochemistry Lego Game covering the 22 Final Chapters.">
+  <title>Biochem Lego Lab — MED26</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Inter:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Inter:wght@500;600;700;800&display=swap"></noscript>
+  <style>
+    :root {
+      --bg: #F6F8FB;
+      --stud-hi: rgba(255, 255, 255, 0.85);
+      --stud-lo: rgba(15, 23, 42, 0.065);
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --surface-hover: #E8EEF6;
+      --border: #DCE4EE;
+      --border-strong: #C2CFE0;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-subtle: #64748B;
+
+      --carbs: #0F4C5C;
+      --carbs-lip: #082F3A;
+      --carbs-bg: #ECFEFF;
+      --carbs-border: #A5F3FC;
+      --carbs-text: #0F4C5C;
+
+      --lipids: #065F46;
+      --lipids-lip: #043E2E;
+      --lipids-bg: #ECFDF5;
+      --lipids-border: #A7F3D0;
+      --lipids-text: #065F46;
+
+      --protein: #5B21B6;
+      --protein-lip: #3B137A;
+      --protein-bg: #F5F3FF;
+      --protein-border: #DDD6FE;
+      --protein-text: #5B21B6;
+
+      --dna: #881337;
+      --dna-lip: #580B23;
+      --dna-bg: #FFF1F2;
+      --dna-border: #FECDD3;
+      --dna-text: #881337;
+
+      --key-bg: #FEF08A;
+      --key-text: #713F12;
+      --key-border: #FACC15;
+
+      --crimson: #DC2626;
+      --crimson-lip: #991B1B;
+      --crimson-bg: #FEF2F2;
+      --crimson-border: #FCA5A5;
+      --crimson-text: #B91C1C;
+
+      --amber: #D97706;
+      --amber-lip: #92400E;
+      --amber-bg: #FEF3C7;
+      --amber-border: #F59E0B;
+      --amber-text: #92400E;
+
+      --ok: #059669;
+      --ok-lip: #047857;
+      --ok-bg: #ECFDF5;
+      --ok-border: #6EE7B7;
+      --ok-text: #065F46;
+
+      --slate-lip: #CBD5E1;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --radius-sm: 11px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --stud-hi: rgba(148, 163, 184, 0.09);
+      --stud-lo: rgba(0, 0, 0, 0.42);
+      --surface: #151F32;
+      --surface-2: #1E293B;
+      --surface-hover: #273549;
+      --border: #2B3B54;
+      --border-strong: #3E5272;
+      --text: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --text-subtle: #94A3B8;
+
+      --carbs: #0F4C5C;
+      --carbs-lip: #072831;
+      --carbs-bg: rgba(15, 76, 92, 0.42);
+      --carbs-border: rgba(56, 189, 248, 0.42);
+      --carbs-text: #67E8F9;
+
+      --lipids: #065F46;
+      --lipids-lip: #033325;
+      --lipids-bg: rgba(6, 95, 70, 0.42);
+      --lipids-border: rgba(52, 211, 153, 0.42);
+      --lipids-text: #6EE7B7;
+
+      --protein: #5B21B6;
+      --protein-lip: #35106B;
+      --protein-bg: rgba(91, 33, 182, 0.42);
+      --protein-border: rgba(167, 139, 250, 0.45);
+      --protein-text: #C4B5FD;
+
+      --dna: #881337;
+      --dna-lip: #4C091E;
+      --dna-bg: rgba(136, 19, 55, 0.44);
+      --dna-border: rgba(251, 113, 133, 0.45);
+      --dna-text: #FDA4AF;
+
+      --key-bg: rgba(250, 204, 21, 0.22);
+      --key-text: #FEF08A;
+      --key-border: rgba(250, 204, 21, 0.55);
+
+      --crimson: #EF4444;
+      --crimson-lip: #991B1B;
+      --crimson-bg: rgba(220, 38, 38, 0.22);
+      --crimson-border: rgba(248, 113, 113, 0.55);
+      --crimson-text: #FCA5A5;
+
+      --amber: #F59E0B;
+      --amber-lip: #92400E;
+      --amber-bg: rgba(217, 119, 6, 0.22);
+      --amber-border: rgba(251, 191, 36, 0.55);
+      --amber-text: #FDE68A;
+
+      --ok: #10B981;
+      --ok-lip: #065F46;
+      --ok-bg: rgba(5, 150, 105, 0.22);
+      --ok-border: rgba(52, 211, 153, 0.52);
+      --ok-text: #6EE7B7;
+
+      --slate-lip: #090E1A;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Tactile Lego Baseplate Studs Canvas */
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom);
+      display: flex;
+      flex-direction: column;
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.5;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 11px 11px, var(--stud-hi) 0, var(--stud-hi) 3.2px, transparent 3.6px),
+        radial-gradient(circle at 12.5px 12.5px, var(--stud-lo) 0, var(--stud-lo) 3.4px, transparent 4px);
+      background-size: 24px 24px;
+    }
+
+    bdi[dir="ltr"] {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Inter', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: inline;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    button:focus-visible {
+      outline: 2.5px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1.5px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 64px;
+    }
+
+    .topbar-start {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0F4C5C 0%, #5B21B6 55%, #881337 100%);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.28);
+    }
+
+    .home-back-btn {
+      min-height: 44px;
+      padding: 0 13px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 var(--slate-lip);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .home-back-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--slate-lip);
+    }
+
+    .mode-bar-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .topbar-end {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .fuse-toggle {
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .fuse-toggle[aria-pressed="true"] {
+      background: var(--amber);
+      border-color: var(--amber-lip);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--amber-lip);
+    }
+
+    .theme-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 1.12rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 var(--slate-lip);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .theme-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--slate-lip);
+    }
+
+    /* Main Workspace */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 14px 36px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* =====================================================================
+       HOME HUB: ONLY 2 CHUNKY 3D BEVELED LEGO HERO CARDS + MISTAKES PILL
+       ===================================================================== */
+    .hub-hero {
+      text-align: center;
+      margin: 6px auto 26px;
+      max-width: 620px;
+    }
+
+    .hub-title {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hub-subtitle {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .lego-hero-card {
+      position: relative;
+      width: 100%;
+      min-height: 205px;
+      padding: 24px 22px 22px;
+      margin-top: 10px;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease;
+    }
+
+    /* Raised 3D Lego Studs along top rim of Hero Cards */
+    .lego-hero-card::before,
+    .lego-hero-card::after {
+      content: "";
+      position: absolute;
+      top: -11px;
+      width: 30px;
+      height: 10px;
+      border-radius: 5px 5px 0 0;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      border-bottom: none;
+    }
+
+    .lego-hero-card::before { right: 26px; }
+    .lego-hero-card::after { right: 68px; }
+
+    .lego-hero-card.card-pathway {
+      background: linear-gradient(155deg, #136378 0%, #0F4C5C 65%, #0B3A47 100%);
+      box-shadow: 0 8px 0 var(--carbs-lip), 0 14px 26px rgba(15, 76, 92, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .lego-hero-card.card-pathway::before,
+    .lego-hero-card.card-pathway::after {
+      background: #136378;
+    }
+
+    .lego-hero-card.card-pathway:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 0 var(--carbs-lip), 0 18px 30px rgba(15, 76, 92, 0.32), inset 0 2px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .lego-hero-card.card-pathway:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 var(--carbs-lip), 0 6px 12px rgba(15, 76, 92, 0.24), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .lego-hero-card.card-clue {
+      background: linear-gradient(155deg, #9F1239 0%, #881337 52%, #B45309 100%);
+      box-shadow: 0 8px 0 var(--dna-lip), 0 14px 26px rgba(136, 19, 55, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .lego-hero-card.card-clue::before,
+    .lego-hero-card.card-clue::after {
+      background: #9F1239;
+    }
+
+    .lego-hero-card.card-clue:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 0 var(--dna-lip), 0 18px 30px rgba(136, 19, 55, 0.32), inset 0 2px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .lego-hero-card.card-clue:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 var(--dna-lip), 0 6px 12px rgba(136, 19, 55, 0.24), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #FFFFFF;
+    }
+
+    .hero-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .hero-card-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.93);
+      font-weight: 500;
+    }
+
+    .hero-cta-hint {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #FEF08A;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Mistakes Pill (Only shown when mistakesIds.size > 0) */
+    .mistakes-bar {
+      display: flex;
+      justify-content: center;
+      margin-top: 22px;
+    }
+
+    .mistakes-pill-btn {
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 2px solid var(--crimson-border);
+      background: var(--crimson-bg);
+      color: var(--crimson-text);
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 0 var(--crimson-border);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .mistakes-pill-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--crimson-border);
+    }
+
+    /* =====================================================================
+       SECTION BADGES & KEY EXAM PILLS
+       ===================================================================== */
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .sec-carbs { background: var(--carbs-bg); color: var(--carbs-text); border: 1px solid var(--carbs-border); }
+    .sec-lipids { background: var(--lipids-bg); color: var(--lipids-text); border: 1px solid var(--lipids-border); }
+    .sec-protein { background: var(--protein-bg); color: var(--protein-text); border: 1px solid var(--protein-border); }
+    .sec-dna { background: var(--dna-bg); color: var(--dna-text); border: 1px solid var(--dna-border); }
+
+    .key-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--key-bg);
+      border: 1.5px solid var(--key-border);
+      color: var(--key-text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .mini-plate {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    /* =====================================================================
+       SETUP CARD
+       ===================================================================== */
+    .panel-card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .setup-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .setup-desc {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .setup-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setup-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-subtle);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sel-pill {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.12s ease;
+    }
+
+    .sel-pill:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .sel-pill .cnt {
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-subtle);
+    }
+
+    .sel-pill.active[data-sec="all"],
+    .sel-pill.active[data-len] {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+
+    .sel-pill.active[data-sec="all"] .cnt,
+    .sel-pill.active[data-len] .cnt {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: transparent;
+      color: inherit;
+    }
+
+    .sel-pill.active[data-sec="carbs"] { background: var(--carbs); color: #FFF; border-color: var(--carbs); }
+    .sel-pill.active[data-sec="lipids"] { background: var(--lipids); color: #FFF; border-color: var(--lipids); }
+    .sel-pill.active[data-sec="protein"] { background: var(--protein); color: #FFF; border-color: var(--protein); }
+    .sel-pill.active[data-sec="dna"] { background: var(--dna); color: #FFF; border-color: var(--dna); }
+    .sel-pill.active:not([data-sec="all"]):not([data-len]) .cnt {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+
+    /* Chunky 3D Action Buttons */
+    .btn-3d {
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 0 var(--slate-lip);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--slate-lip);
+    }
+
+    .btn-3d:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-3d.primary {
+      background: var(--carbs);
+      border-color: var(--carbs-lip);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 var(--carbs-lip);
+    }
+
+    .btn-3d.primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-3d.primary:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--carbs-lip);
+    }
+
+    .btn-3d.burgundy {
+      background: linear-gradient(135deg, #9F1239 0%, #B45309 100%);
+      border-color: var(--dna-lip);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 var(--dna-lip);
+    }
+
+    .btn-3d.burgundy:hover:not(:disabled) {
+      filter: brightness(1.07);
+    }
+
+    .btn-3d.burgundy:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--dna-lip);
+    }
+
+    .btn-3d.run-btn {
+      background: var(--ok);
+      border-color: var(--ok-lip);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 var(--ok-lip);
+      width: 100%;
+    }
+
+    .btn-3d.run-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-3d.run-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--ok-lip);
+    }
+
+    .btn-3d.danger-soft {
+      background: var(--crimson-bg);
+      border-color: var(--crimson-border);
+      color: var(--crimson-text);
+      box-shadow: 0 4px 0 var(--crimson-border);
+    }
+
+    .setup-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       ACTIVE GAME CARD & FUSE BAR
+       ===================================================================== */
+    .game-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .progress-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--carbs);
+      transition: width 0.25s ease;
+    }
+
+    /* 5s Speed Fuse (Clue Shot only, OFF by default) */
+    .fuse-wrap {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fuse-wrap.show {
+      display: flex;
+    }
+
+    .fuse-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .fuse-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #F59E0B, #EF4444);
+      transition: width 0.1s linear;
+    }
+
+    .fuse-time {
+      font-size: 0.8rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 38px;
+      text-align: left;
+      color: var(--amber-text);
+    }
+
+    .fuse-time.expired {
+      color: var(--crimson-text);
+    }
+
+    .prompt-heading {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* =====================================================================
+       MODE 1: TACTILE LEGO BASEPLATE STAGE (MECHANIC A & MECHANIC B)
+       ===================================================================== */
+    .lego-stage {
+      padding: 18px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--surface-2);
+      background-image:
+        radial-gradient(circle at 10px 10px, var(--stud-hi) 0, var(--stud-hi) 2.5px, transparent 3px),
+        radial-gradient(circle at 11px 11px, var(--stud-lo) 0, var(--stud-lo) 2.6px, transparent 3.2px);
+      background-size: 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Popped-out Cracked Crimson Defect Brick (Mechanic A) */
+    .popped-defect {
+      position: relative;
+      align-self: center;
+      max-width: 100%;
+      min-width: 0;
+      padding: 12px 16px;
+      margin-top: 8px;
+      border-radius: 12px;
+      background: var(--crimson-bg);
+      border: 2px solid var(--crimson);
+      box-shadow: 0 5px 0 var(--crimson-lip);
+      text-align: center;
+      transform: rotate(-0.8deg);
+      overflow-wrap: anywhere;
+    }
+
+    .popped-defect::before,
+    .popped-defect::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      width: 18px;
+      height: 7px;
+      border-radius: 4px 4px 0 0;
+      background: var(--crimson-bg);
+      border: 2px solid var(--crimson);
+      border-bottom: none;
+    }
+
+    .popped-defect::before { left: 22px; }
+    .popped-defect::after { right: 22px; }
+
+    .popped-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--crimson-text);
+      margin-bottom: 3px;
+    }
+
+    .popped-name {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      overflow-wrap: anywhere;
+    }
+
+    /* 3-Column LTR Biochemical Pathway Chain */
+    .pathway-row {
+      direction: ltr;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1.15fr) 26px minmax(0, 1fr);
+      align-items: end;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .pathway-row.two-col {
+      grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .flow-arrow {
+      display: grid;
+      place-items: center;
+      color: var(--text-subtle);
+      font-weight: 800;
+      font-size: 1.1rem;
+      align-self: center;
+      user-select: none;
+    }
+
+    .flow-arrow::after {
+      content: "➔";
+    }
+
+    .broken-gap {
+      display: grid;
+      place-items: center;
+      align-self: center;
+      width: 34px;
+      height: 34px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: var(--crimson-bg);
+      border: 1.5px dashed var(--crimson);
+      color: var(--crimson-text);
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    /* Interactive Toggle Brick (Mechanic A) */
+    .toggle-brick {
+      position: relative;
+      width: 100%;
+      min-height: 104px;
+      padding: 13px 12px 11px;
+      margin-top: 7px;
+      border-radius: 12px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      box-shadow: 0 5px 0 var(--slate-lip);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
+    }
+
+    .toggle-brick::before,
+    .toggle-brick::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      width: 18px;
+      height: 6px;
+      border-radius: 4px 4px 0 0;
+      background: inherit;
+      border: 2px solid;
+      border-color: inherit;
+      border-bottom: none;
+    }
+
+    .toggle-brick::before { left: 16px; }
+    .toggle-brick::after { right: 16px; }
+
+    .toggle-brick:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .toggle-brick.pick-high {
+      background: var(--amber-bg);
+      border-color: var(--amber);
+      box-shadow: 0 6px 0 var(--amber-lip);
+    }
+
+    .toggle-brick.pick-low {
+      background: var(--surface-2);
+      border-color: var(--text-subtle);
+      border-style: dashed;
+      box-shadow: 0 3px 0 var(--slate-lip);
+    }
+
+    /* Post-Run Physical States: Stacked 3D Amber Tower vs Crumbled Dashed Rubble */
+    .lego-tower {
+      background: linear-gradient(180deg, #FDE68A 0%, #F59E0B 100%) !important;
+      border: 2px solid #B45309 !important;
+      color: #451A03 !important;
+      box-shadow:
+        0 6px 0 #D97706,
+        0 12px 0 #B45309,
+        0 18px 0 #78350F,
+        0 22px 24px rgba(180, 83, 9, 0.28) !important;
+      transform: translateY(-10px);
+      margin-bottom: 14px;
+      animation: towerGrow 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] .lego-tower {
+      background: linear-gradient(180deg, #F59E0B 0%, #B45309 100%) !important;
+      border-color: #FDE68A !important;
+      color: #FFFBEB !important;
+    }
+
+    .lego-tower .brick-role,
+    .lego-tower .brick-chem {
+      color: inherit !important;
+    }
+
+    @keyframes towerGrow {
+      0% { transform: translateY(0) scaleY(0.92); }
+      60% { transform: translateY(-13px) scaleY(1.05); }
+      100% { transform: translateY(-10px) scaleY(1); }
+    }
+
+    .lego-rubble {
+      background: var(--surface-2) !important;
+      border: 2px dashed var(--border-strong) !important;
+      box-shadow: none !important;
+      opacity: 0.62;
+      transform: scale(0.93) translateY(5px);
+      animation: rubbleShrink 0.32s ease-out;
+    }
+
+    @keyframes rubbleShrink {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.9) rotate(1.2deg); opacity: 0.55; }
+      100% { transform: scale(0.93) translateY(5px); opacity: 0.62; }
+    }
+
+    .brick-flipped {
+      animation: wrongFlip 0.4s ease;
+    }
+
+    @keyframes wrongFlip {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      55% { transform: translateX(6px); }
+      100% { transform: translateX(0); }
+    }
+
+    .brick-role {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+    }
+
+    .brick-chem {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .state-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      direction: rtl;
+    }
+
+    .state-chip.is-high {
+      background: #FEF3C7;
+      border-color: #D97706;
+      color: #92400E;
+    }
+
+    .state-chip.is-low {
+      background: var(--surface);
+      border-color: var(--text-subtle);
+      color: var(--text-subtle);
+    }
+
+    .state-chip.is-fixed {
+      background: var(--crimson-bg);
+      border-color: var(--crimson);
+      color: var(--crimson-text);
+    }
+
+    /* Static Display Bricks for Mechanic B */
+    .static-brick {
+      position: relative;
+      min-height: 92px;
+      padding: 12px 10px 10px;
+      margin-top: 7px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .static-brick::before,
+    .static-brick::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      width: 16px;
+      height: 6px;
+      border-radius: 4px 4px 0 0;
+      background: inherit;
+      border: 2px solid;
+      border-color: inherit;
+      border-bottom: none;
+    }
+
+    .static-brick::before { left: 14px; }
+    .static-brick::after { right: 14px; }
+
+    /* Glowing Dashed Recess for Mechanic B */
+    .joint-recess {
+      min-height: 96px;
+      padding: 12px 10px;
+      margin-top: 7px;
+      border-radius: 12px;
+      border: 2.5px dashed var(--amber);
+      background: var(--amber-bg);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      transition: all 0.2s ease;
+    }
+
+    .joint-recess.snapped-ok {
+      border: 2px solid var(--ok);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      box-shadow: 0 5px 0 var(--ok-lip);
+      animation: brickSnap 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .joint-recess.snapped-err {
+      border: 2px solid var(--crimson);
+      background: var(--crimson-bg);
+      color: var(--crimson-text);
+      box-shadow: 0 5px 0 var(--crimson-lip);
+      animation: brickSnap 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes brickSnap {
+      0% { transform: scale(1); }
+      35% { transform: scale(0.94, 1.06); }
+      70% { transform: scale(1.03, 0.97); }
+      100% { transform: scale(1); }
+    }
+
+    /* 2x2 Tray of 4 IDENTICAL-SHAPE 3D Lego Enzyme Bricks (Mechanic B) */
+    .tray-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .tray-brick {
+      position: relative;
+      width: 100%;
+      min-height: 74px;
+      padding: 14px 12px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 5px 0 var(--slate-lip), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.35;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .tray-brick::before,
+    .tray-brick::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      width: 18px;
+      height: 6px;
+      border-radius: 4px 4px 0 0;
+      background: inherit;
+      border: 2px solid;
+      border-color: inherit;
+      border-bottom: none;
+    }
+
+    .tray-brick::before { left: 18px; }
+    .tray-brick::after { right: 18px; }
+
+    .tray-brick:hover:not(:disabled) {
+      border-color: var(--carbs);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--slate-lip);
+    }
+
+    .tray-brick:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--slate-lip);
+    }
+
+    .tray-brick:disabled {
+      cursor: default;
+    }
+
+    .tray-brick.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok-text);
+      box-shadow: 0 5px 0 var(--ok-lip);
+    }
+
+    .tray-brick.wrong {
+      background: var(--crimson-bg);
+      border-color: var(--crimson);
+      color: var(--crimson-text);
+      box-shadow: 0 5px 0 var(--crimson-lip);
+    }
+
+    /* =====================================================================
+       MODE 2: CLUE SHOT STAGE + PERMANENT 2ND CLUE + TWIN FLASH
+       ===================================================================== */
+    .clue-hero-box {
+      padding: 20px 16px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 2px solid var(--key-border);
+      box-shadow: 0 5px 0 rgba(217, 119, 6, 0.25);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .clue-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--key-bg);
+      color: var(--key-text);
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .clue-main-text {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .clue2-drop {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok);
+      color: var(--ok-text);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      animation: dropReveal 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    @keyframes dropReveal {
+      from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .clue2-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .clue2-text {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .need-clue-btn {
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 11px;
+      border: 1.5px dashed var(--amber);
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      transition: transform 0.1s ease, filter 0.12s ease;
+    }
+
+    .need-clue-btn:hover:not(:disabled) {
+      filter: brightness(0.97);
+    }
+
+    .need-clue-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .need-clue-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .choice-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      box-shadow: 0 4px 0 var(--slate-lip);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease;
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--slate-lip);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok-text);
+      box-shadow: 0 4px 0 var(--ok-lip);
+    }
+
+    .choice-btn.wrong {
+      background: var(--crimson-bg);
+      border-color: var(--crimson);
+      color: var(--crimson-text);
+      box-shadow: 0 4px 0 var(--crimson-lip);
+    }
+
+    /* =====================================================================
+       REVEAL STRIP & TWIN FLASH
+       ===================================================================== */
+    .reveal-strip {
+      display: none;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .reveal-strip.show {
+      display: flex;
+      animation: dropReveal 0.18s ease-out;
+    }
+
+    .verdict-banner {
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .verdict-banner.is-ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .verdict-banner.is-err {
+      background: var(--crimson-bg);
+      border: 1px solid var(--crimson-border);
+      color: var(--crimson-text);
+    }
+
+    .verdict-banner.is-slow {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .reveal-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .reveal-disease {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .twin-flash {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .twin-box {
+      padding: 10px 11px;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .twin-box.target-box {
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok);
+    }
+
+    .twin-box.foil-box {
+      background: var(--crimson-bg);
+      border: 1.5px solid var(--crimson-border);
+    }
+
+    .twin-box-lbl {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-subtle);
+    }
+
+    .twin-box-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .twin-diff-line {
+      margin: 0;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .twin-diff-tag {
+      font-weight: 800;
+      color: var(--carbs-text);
+      margin-left: 6px;
+    }
+
+    .mini-snap {
+      direction: ltr;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 6px;
+      padding: 9px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .mini-part {
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .mini-part.up { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .mini-part.mid { background: var(--crimson-bg); color: var(--crimson-text); border: 1.5px solid var(--crimson); }
+    .mini-part.down { background: var(--surface-2); color: var(--text-subtle); border: 1px dashed var(--border-strong); opacity: 0.8; }
+
+    .mini-arrow {
+      font-weight: 800;
+      color: var(--text-subtle);
+      font-size: 0.82rem;
+    }
+
+    .mini-arrow::after {
+      content: "➔";
+    }
+
+    .next-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Summary Screen */
+    .summary-box {
+      text-align: center;
+      align-items: center;
+    }
+
+    .score-num {
+      margin: 0;
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .summary-sub {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .stat-tile {
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1.5px solid var(--border);
+      background: var(--surface);
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+    }
+
+    /* Responsive Breakpoints (320px - 390px Mobile, 768px Tablet, 1280px Desktop) */
+    @media (max-width: 720px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .pathway-row,
+      .pathway-row.two-col,
+      .mini-snap {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .flow-arrow::after,
+      .mini-arrow::after {
+        display: inline-block;
+        transform: rotate(90deg);
+      }
+      .lego-tower {
+        transform: translateY(-4px);
+        margin-bottom: 16px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+      .brand {
+        font-size: 0.88rem;
+      }
+      .mode-bar-title {
+        font-size: 0.82rem;
+        max-width: 120px;
+      }
+      .fuse-toggle {
+        padding: 0 9px;
+        font-size: 0.74rem;
+      }
+      main {
+        padding: 16px 10px 28px;
+      }
+      .hub-title {
+        font-size: 1.42rem;
+      }
+      .panel-card {
+        padding: 16px 12px;
+      }
+      .tray-grid,
+      .choice-list,
+      .twin-flash {
+        grid-template-columns: 1fr;
+      }
+      .setup-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-start" id="topbarStart"></div>
+      <div class="topbar-end" id="topbarEnd"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME HUB -->
+    <section id="view-hub" class="view active" aria-label="الساحة الرئيسية">
+      <div class="hub-hero">
+        <h1 class="hub-title"><bdi dir="ltr">Biochem Lego Lab — MED26</bdi></h1>
+        <p class="hub-subtitle">اختر ساحتك.. وخلّ البايو بالجيب</p>
+      </div>
+      <div id="heroGrid" class="hero-grid"></div>
+      <div id="mistakesBar" class="mistakes-bar"></div>
+    </section>
+
+    <!-- GAME STAGE -->
+    <section id="view-game" class="view" aria-label="ساحة اللعب">
+      <div id="gameRoot"></div>
+    </section>
+  </main>
+
+  <footer>
+    <bdi dir="ltr">Made by anas alharthi &bull; MED26 Clinical Biochemistry (22 Final Chapters — Excludes Carb L9–L11)</bdi>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         SAFE STORAGE & BiDi HELPERS
+         ===================================================================== */
+      const STORAGE_KEYS = {
+        theme: 'med26_lego_game_theme',
+        mistakesIds: 'med26_lego_game_mistakesIds'
+      };
+
+      function safeRead(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw === null ? fallback : JSON.parse(raw);
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeWrite(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          /* In-memory fallback when localStorage is unavailable */
+        }
+      }
+
+      function ltr(text) {
+        return '<bdi dir="ltr">' + text + '</bdi>';
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function normText(str) {
+        return String(str || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      }
+
+      /* =====================================================================
+         4 COLOR-CODED SECTIONS (EXACT 22 FINAL CHAPTERS)
+         ===================================================================== */
+      const SECTIONS = {
+        carbs:   { label: 'Carbs',   cls: 'sec-carbs' },
+        lipids:  { label: 'Lipids',  cls: 'sec-lipids' },
+        protein: { label: 'Protein', cls: 'sec-protein' },
+        dna:     { label: 'DNA',     cls: 'sec-dna' }
+      };
+
+      /* Same-section Carb L1-L4 fallback distractors so Carbs ALWAYS has 4 choices */
+      const CARB_FALLBACK_ENZYMES = ['Salivary / Pancreatic amylase'];
+      const CARB_FALLBACK_CLUE_TARGETS = [
+        'SGLT-1 active glucose absorption',
+        'GLUT-2 basal exit transporter'
+      ];
+
+      /* =====================================================================
+         VERIFIED MED26 LEGO_CARDS (49 PATHWAYS — ZERO Carb L9-L11 LEAKS)
+         All < and > HTML-escaped; zero standalone arrows; exact precision guards.
+         ===================================================================== */
+      const LEGO_CARDS = [
+        /* --- CARBOHYDRATES (L1–L4) --- */
+        {
+          id: 'carb-lactose',
+          section: 'carbs',
+          chapter: 'Carb L4',
+          disease: 'Lactose intolerance',
+          enzyme: 'Lactase drop after weaning',
+          substrate: 'Dietary Lactose',
+          product: 'Absorbed Glucose + Galactose',
+          upstream: 'High luminal lactose',
+          downstream: 'Low absorbed Glucose &amp; Galactose',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Intestinal brush border',
+          key_exam: 'post-weaning dairy',
+          twinDiff: 'Lactose intolerance = dairy after weaning vs. Sucrase-isomaltase = cane sugar / sweetened cereals later in infancy.'
+        },
+        {
+          id: 'carb-sucrase',
+          section: 'carbs',
+          chapter: 'Carb L4',
+          disease: 'Inherited sucrase-isomaltase deficiency',
+          enzyme: 'Sucrase-isomaltase',
+          substrate: 'Sucrose (Cane sugar)',
+          product: 'Absorbed Glucose + Fructose',
+          upstream: 'High luminal sucrose',
+          downstream: 'Low absorbed Glucose &amp; Fructose',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Rx: Restrict table sugar &amp; sweetened cereals',
+          key_exam: 'sucrose',
+          twinDiff: 'Breastfed normally; symptoms start ONLY after introducing sucrose / sweetened cereals (vs. Lactase after dairy).'
+        },
+        {
+          id: 'carb-hyaluronidase',
+          section: 'carbs',
+          chapter: 'Carb L2',
+          disease: 'Bacterial spreading / Venom effect',
+          enzyme: 'Hyaluronidase (bacteria / snake venom)',
+          substrate: 'Intact Hyaluronic acid (ECM)',
+          product: 'Bacterial / Venom tissue spread',
+          upstream: 'Low intact hyaluronic acid viscosity',
+          downstream: 'High bacterial &amp; venom spreading',
+          expectUp: 'low',
+          expectDown: 'high',
+          plate: 'Site: Loose connective tissue (cleaves β1→4)',
+          key_exam: 'hyaluronic acid',
+          twinDiff: 'Hyaluronic acid is the sulfate-free GAG (vs. Chondroitin sulfate &amp; Heparin which are sulfated).'
+        },
+
+        /* --- LIPIDS (L1–L2) --- */
+        {
+          id: 'lip-zellweger',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: "Zellweger's syndrome",
+          enzyme: 'Peroxisomal biogenesis defect',
+          substrate: 'VLCFA (&ge; 20C) &amp; C26–C38',
+          product: 'Peroxisomal shortened FA',
+          upstream: 'High VLCFA &amp; C26–C38 polyenoic acid',
+          downstream: 'Low peroxisomal β-oxidation',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Peroxisome matrix targeting',
+          key_exam: 'C26–C38 polyenoic acid',
+          twinDiff: 'Zellweger = peroxisomal biogenesis (all matrix proteins) vs. X-ALD = VLCFA membrane transport vs. Refsum = Phytanic acid.'
+        },
+        {
+          id: 'lip-xald',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: 'X-linked adrenoleukodystrophy',
+          enzyme: 'Peroxisomal VLCFA transport defect',
+          substrate: 'Cytosolic VLCFA',
+          product: 'Peroxisomal matrix VLCFA',
+          upstream: 'High VLCFA in blood &amp; tissues',
+          downstream: 'Low peroxisomal VLCFA entry',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Peroxisome membrane (X-linked)',
+          key_exam: 'X-linked VLCFA transport',
+          twinDiff: 'X-ALD = X-linked VLCFA membrane transport defect vs. Zellweger = global peroxisomal biogenesis defect.'
+        },
+        {
+          id: 'lip-refsum',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: "Refsum's disease",
+          enzyme: 'Phytanic acid α-oxidation defect (α-hydroxylase)',
+          substrate: 'Phytanic acid',
+          product: 'α-Hydroxyphytanic acid',
+          upstream: 'High phytanic acid in plasma &amp; tissues',
+          downstream: 'Low α-oxidation',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Peroxisome | Rx: Dietary restriction',
+          key_exam: 'phytanic acid',
+          twinDiff: 'Refsum = Phytanic acid (α-hydroxylase) vs. Zellweger / X-ALD = VLCFA (C26–C38).'
+        },
+        {
+          id: 'lip-niemann',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: 'Niemann-Pick disease',
+          enzyme: 'Sphingomyelinase',
+          substrate: 'Sphingomyelin',
+          product: 'Ceramide + Phosphorylcholine',
+          upstream: 'High sphingomyelin in phagocytic cells',
+          downstream: 'Low ceramide cleavage',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Lysosome (Hepatosplenomegaly)',
+          key_exam: 'sphingomyelin',
+          twinDiff: 'Niemann-Pick = lysosomal Sphingomyelinase defect causing sphingomyelin buildup + hepatosplenomegaly.'
+        },
+        {
+          id: 'lip-carnitine-primary',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: 'Primary carnitine deficiency',
+          enzyme: 'Carnitine transport defect',
+          substrate: 'Cytosolic Long-Chain Acyl-CoA',
+          product: 'Mitochondrial β-oxidation &amp; Ketones',
+          upstream: 'High cytosolic LCFA (blocked entry)',
+          downstream: 'Low ketones &amp; Low glucose',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Rx: Avoid fasting; high-carb + MCFA + carnitine',
+          key_exam: 'hypoketotic hypoglycemia',
+          twinDiff: 'Primary = congenital transporter defect (brain/heart/muscle) vs. Secondary = liver disease, vegan diet, or hemodialysis.'
+        },
+        {
+          id: 'lip-carnitine-secondary',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: 'Secondary carnitine deficiency',
+          enzyme: 'Decreased synthesis / loss of carnitine',
+          substrate: 'Cellular carnitine supply',
+          product: 'Unused cytosolic LCFA',
+          upstream: 'Low carnitine pool (hemodialysis / liver)',
+          downstream: 'High unoxidized LCFA',
+          expectUp: 'low',
+          expectDown: 'high',
+          plate: 'Site: Liver &amp; Kidney synthesis (Lys + Met)',
+          key_exam: 'hemodialysis / vegetarian',
+          twinDiff: 'Secondary = acquired synthesis deficit or hemodialysis loss vs. Primary = congenital carnitine transport defect.'
+        },
+        {
+          id: 'lip-cpt1',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: 'Genetic CPT-I deficiency',
+          enzyme: 'Carnitine palmitoyltransferase I',
+          substrate: 'Hepatic Long-chain Acyl-CoA',
+          product: 'Hepatic Acylcarnitine &amp; Fasting glucose',
+          upstream: 'High hepatic cytosolic LCFA-CoA',
+          downstream: 'Low fasting glucose (liver coma)',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Rate-Limiting | Site: Outer mito membrane (Inhibited by Malonyl-CoA)',
+          key_exam: 'liver fasting hypoglycemia',
+          twinDiff: 'CPT-I = Liver (severe fasting hypoglycemia, coma) vs. CPT-II = Cardiac &amp; skeletal muscle (High CK, myoglobinuria).'
+        },
+        {
+          id: 'lip-cpt2',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: 'CPT-II deficiency',
+          enzyme: 'Carnitine palmitoyltransferase II',
+          substrate: 'Muscle Acylcarnitine (Matrix)',
+          product: 'Muscle Mitochondrial Acyl-CoA',
+          upstream: 'High muscle LCFA / Acylcarnitine',
+          downstream: 'Low muscle β-oxidation (myoglobinuria)',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Inner mito membrane (Muscle) | Rx: High-carb + MCFA',
+          key_exam: 'myoglobinuria',
+          twinDiff: 'CPT-II = Muscle (cardiomyopathy, High CK, myoglobinuria) vs. CPT-I = Liver (severe fasting hypoglycemia).'
+        },
+        {
+          id: 'lip-mcad',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: 'MCAD deficiency',
+          enzyme: 'Medium-chain fatty acyl-CoA dehydrogenase',
+          substrate: 'Medium-chain Acyl-CoA (C6–C12)',
+          product: 'Enoyl-CoA &amp; Infant glucose',
+          upstream: 'High milk MCFAs (activates ω-oxidation)',
+          downstream: 'Low infant β-oxidation &amp; Low glucose',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Mitochondria | Cofactor: FAD | Rx: Carb-rich diet',
+          key_exam: 'SIDS / Reye syndrome',
+          twinDiff: 'MCAD = milk MCFAs (&lt; 12C, carnitine-independent, ω-oxidation) vs. CPT-I/II = LCFAs (&gt; 12C, carnitine-dependent).'
+        },
+        {
+          id: 'lip-hmgcoa',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: 'Hepatic Ketogenesis (Rate-Limiting Step)',
+          enzyme: 'HMG-CoA synthase',
+          substrate: 'Acetoacetyl-CoA + Acetyl-CoA',
+          product: 'HMG-CoA → Ketone bodies',
+          upstream: 'High hepatic Acetyl-CoA',
+          downstream: 'Low Ketone bodies (β-HB &amp; Acetoacetate)',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Rate-Limiting | Site: Liver mitochondria (Liver lacks Thiophorase)',
+          key_exam: 'rate-limiting ketogenesis',
+          twinDiff: 'HMG-CoA synthase = ketogenesis rate-limiting (liver) vs. Thiophorase = ketolysis in extrahepatic tissues (absent in liver).'
+        },
+        {
+          id: 'lip-acc',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: 'De Novo FA Synthesis (Rate-Limiting Step)',
+          enzyme: 'Acetyl-CoA carboxylase',
+          substrate: 'Cytosolic Acetyl-CoA + HCO3−',
+          product: 'Malonyl-CoA → Palmitate',
+          upstream: 'High cytosolic Acetyl-CoA',
+          downstream: 'Low Malonyl-CoA &amp; Low Palmitate',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Rate-Limiting | Cytosol | Biotin + ATP (+Citrate/Insulin, −LCFA-CoA/AMPK)',
+          key_exam: 'rate-limiting FA synthesis',
+          twinDiff: 'FA synthesis = Cytosol + Biotin/NADPH + Citrate carrier vs. β-Oxidation = Mitochondria + FAD/NAD+ + Carnitine.'
+        },
+        {
+          id: 'lip-dka',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: 'Diabetic ketoacidosis (DKA)',
+          enzyme: 'Uncontrolled Type 1 DM',
+          substrate: 'Blood pH (pKa ≈ 4 acidemia)',
+          product: 'Ketone bodies (up to 90 mg/dL &amp; Acetone)',
+          upstream: 'Low blood pH (acidemia &amp; dehydration)',
+          downstream: 'High ketones (5,000 mg/24 hr urine) + glycosuria',
+          expectUp: 'low',
+          expectDown: 'high',
+          plate: 'Site: Liver mitochondria (Acetone fruity breath)',
+          key_exam: 'fruity (acetone) odor',
+          twinDiff: 'DKA = Ketonuria WITH glycosuria vs. Prolonged starvation = Ketonuria WITHOUT glycosuria.'
+        },
+        {
+          id: 'lip-starvation',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: 'Ketonuria without glycosuria',
+          enzyme: 'Prolonged starvation',
+          substrate: 'Insulin &amp; Urinary glucose',
+          product: 'Hepatic ketone bodies (β-hydroxybutyrate)',
+          upstream: 'Low insulin (NO glycosuria)',
+          downstream: 'High urinary ketones (Brain uses β-HB)',
+          expectUp: 'low',
+          expectDown: 'high',
+          plate: 'Site: Liver → Brain alternate fuel',
+          key_exam: 'no glycosuria',
+          twinDiff: 'Starvation = Ketonuria WITHOUT glycosuria vs. DKA = Ketonuria WITH glycosuria.'
+        },
+        {
+          id: 'lip-lpl',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: 'Familial LPL deficiency (Type I hyperlipoproteinemia)',
+          enzyme: 'Lipoprotein lipase / Apo C-II',
+          substrate: 'Chylomicron Triacylglycerol',
+          product: 'Tissue Free Fatty Acids + Glycerol',
+          upstream: 'High fasting chylomicrons &amp; High TAG',
+          downstream: 'Low tissue FFA delivery',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Capillary endothelium | Cofactor: Apo C-II',
+          key_exam: 'fasting chylomicronemia',
+          twinDiff: 'LPL degrades chylomicron TAG (needs Apo C-II) vs. Adipose lacks Glycerol kinase (uses DHAP).'
+        },
+        {
+          id: 'lip-steatorrhea',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          disease: 'Lipid malabsorption / Steatorrhea',
+          enzyme: 'Cystic fibrosis / Shortened bowel',
+          substrate: 'Luminal stool fat',
+          product: 'Absorbed fat-soluble vitamins &amp; essential FAs',
+          upstream: 'High stool fat (steatorrhea)',
+          downstream: 'Low fat-soluble vitamins &amp; essential FAs',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Intestinal lumen / Enterocytes',
+          key_exam: 'steatorrhea',
+          twinDiff: 'Cystic fibrosis = lipid maldigestion vs. Shortened bowel = decreased lipid absorption.'
+        },
+        {
+          id: 'lip-barth',
+          section: 'lipids',
+          chapter: 'Lipid L1',
+          disease: 'Barth syndrome (Cardioskeletal myopathy)',
+          enzyme: 'Decreased / altered Cardiolipin',
+          substrate: 'Mitochondrial Cardiolipin',
+          product: 'Mitochondrial dysfunction',
+          upstream: 'Low / altered Cardiolipin',
+          downstream: 'High mitochondrial dysfunction',
+          expectUp: 'low',
+          expectDown: 'high',
+          plate: 'Site: Mitochondria ONLY',
+          key_exam: 'Cardiolipin',
+          twinDiff: 'Cardiolipin is restricted exclusively to mitochondria vs. Sphingomyelin degraded in lysosomes (Niemann-Pick).'
+        },
+
+        /* --- PROTEIN & AMINO ACID METABOLISM (L#1–L#8) --- */
+        {
+          id: 'pro-kwashiorkor',
+          section: 'protein',
+          chapter: 'Protein L#1',
+          disease: 'Kwashiorkor',
+          enzyme: 'Protein deficiency with adequate energy',
+          substrate: 'Serum albumin',
+          product: 'Tissue Edema &amp; Hepatomegaly',
+          upstream: 'Low serum albumin',
+          downstream: 'High interstitial edema',
+          expectUp: 'low',
+          expectDown: 'high',
+          plate: 'Post-weaning protein deficit (adequate calories)',
+          key_exam: 'edema',
+          twinDiff: 'Kwashiorkor = Edema + Low Albumin (protein deficit only) vs. Marasmus = Generalized wasting (protein + calorie deficit).'
+        },
+        {
+          id: 'pro-marasmus',
+          section: 'protein',
+          chapter: 'Protein L#1',
+          disease: 'Marasmus',
+          enzyme: 'Protein + total energy deficiency',
+          substrate: 'Muscle &amp; adipose reserves',
+          product: 'Generalized wasting (negative N balance)',
+          upstream: 'Low muscle &amp; fat mass',
+          downstream: 'High tissue catabolism (wasting)',
+          expectUp: 'low',
+          expectDown: 'high',
+          plate: 'Rx: Restore both protein &amp; total calories',
+          key_exam: 'generalized wasting',
+          twinDiff: 'Marasmus = Generalized wasting (protein + energy deficit) vs. Kwashiorkor = Edema + Low Albumin (protein only).'
+        },
+        {
+          id: 'pro-pancreatitis',
+          section: 'protein',
+          chapter: 'Protein L#1',
+          disease: 'Acute pancreatitis',
+          enzyme: 'Premature zymogen activation',
+          substrate: 'Inactive pancreatic zymogens',
+          product: 'Intrapancreatic autodigestion',
+          upstream: 'Low zymogen protection inside pancreas',
+          downstream: 'High intrapancreatic protease autodigestion',
+          expectUp: 'low',
+          expectDown: 'high',
+          plate: 'Site: Pancreas (normally activated in intestinal lumen)',
+          key_exam: 'inactive zymogens',
+          twinDiff: 'Normally prevented by secreting proteolytic enzymes as inactive zymogens until enteropeptidase acts in intestine.'
+        },
+        {
+          id: 'pro-oxoprolinuria',
+          section: 'protein',
+          chapter: 'Protein L#1',
+          disease: 'Oxoprolinuria',
+          enzyme: '5-oxoprolinase deficiency',
+          substrate: '5-Oxoproline',
+          product: 'Glutamate (γ-glutamyl cycle)',
+          upstream: 'High 5-oxoproline',
+          downstream: 'Low Glutamate regeneration',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Cytosol (γ-GT is membrane-bound; 3 ATP/AA)',
+          key_exam: '5-oxoproline',
+          twinDiff: 'Oxoprolinuria = 5-oxoprolinase defect vs. High γ-GT = biliary obstruction, pancreatic cancer, alcoholic liver disease.'
+        },
+        {
+          id: 'pro-hyperammonemia',
+          section: 'protein',
+          chapter: 'Protein L#3',
+          disease: 'Hyperammonemia / Urea cycle defects',
+          enzyme: 'CPS-I / OTC (Type II) / Arginase',
+          substrate: 'Blood Ammonia (NH3)',
+          product: 'Brain α-KG, ATP &amp; GABA',
+          upstream: 'High NH3 (&gt; 50 µg/dL)',
+          downstream: 'Low α-KG, Low ATP &amp; Low GABA',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Rate-Limiting CPS-I (Mito, +NAG) | 3 ATP (4 ~P) | 2nd N = Aspartate',
+          key_exam: 'NAG',
+          twinDiff: 'CPS-I = Mitochondria + Free NH3 + NAG (Urea) vs. CPS-II = Cytosol + Glutamine + PRPP/ATP (Pyrimidines).'
+        },
+        {
+          id: 'pro-hyperoxaluria',
+          section: 'protein',
+          chapter: 'Protein L#4',
+          disease: 'Primary hyperoxaluria',
+          enzyme: 'Glyoxylate / glycine defect (glycine oxidase)',
+          substrate: 'Glyoxylate → Oxalate',
+          product: 'Formate → N10-Formyl THF',
+          upstream: 'High Glyoxylate &amp; High Oxalate',
+          downstream: 'Low Formate oxidation',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Clinical: Ca-oxalate stones, renal colic &amp; hematuria',
+          key_exam: 'calcium oxalate',
+          twinDiff: 'Primary hyperoxaluria = Ca-oxalate stones (Glycine L#4) vs. Cystinuria = Cystine stones in acidic pH (Cysteine L#5).'
+        },
+        {
+          id: 'pro-glycinuria',
+          section: 'protein',
+          chapter: 'Protein L#4',
+          disease: 'Glycinuria / Hyperglycinemia',
+          enzyme: 'Impaired renal reabsorption / Glycine cleavage complex',
+          substrate: 'Urinary Glycine / Brain Glycine',
+          product: 'Methylene THF (Glycine cleavage)',
+          upstream: 'High urinary glycine (normal serum in Glycinuria)',
+          downstream: 'Low tubular salvage / Low Methylene THF',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Renal tubules / Mitochondria | Cofactor: THF + NAD+',
+          key_exam: 'normal serum glycine',
+          twinDiff: 'Glycinuria = NORMAL serum glycine (renal defect) vs. Hyperglycinemia = High serum glycine + MR (glycine cleavage defect).'
+        },
+        {
+          id: 'pro-cystinuria',
+          section: 'protein',
+          chapter: 'Protein L#5',
+          disease: 'Cystinuria',
+          enzyme: 'Renal reabsorption defect (COLA)',
+          substrate: 'Urinary COLA (Cys, Orn, Lys, Arg)',
+          product: 'Renal tubular reabsorption',
+          upstream: 'High urinary COLA &amp; acidic cystine stones',
+          downstream: 'Low tubular amino acid reabsorption',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Renal tubules (Crystals in acidic pH)',
+          key_exam: 'COLA',
+          twinDiff: 'Cystinuria = Urinary COLA stones (renal reabsorption) vs. Cystinosis = Tissue crystals + early death (cellular transport).'
+        },
+        {
+          id: 'pro-cystinosis',
+          section: 'protein',
+          chapter: 'Protein L#5',
+          disease: 'Cystinosis (Cysteine storage disease)',
+          enzyme: 'Defective carrier-mediated cysteine transport',
+          substrate: 'Intracellular organ cystine',
+          product: 'Carrier-mediated cellular efflux',
+          upstream: 'High tissue/organ cystine crystals',
+          downstream: 'Low cellular cystine clearance',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Clinical: Severe renal damage, acute renal failure, early death',
+          key_exam: 'tissue crystals',
+          twinDiff: 'Cystinosis = Organ crystal deposition + fatal acute renal failure vs. Cystinuria = Urinary COLA loss + acidic stones.'
+        },
+        {
+          id: 'pro-homocystinuria',
+          section: 'protein',
+          chapter: 'Protein L#6',
+          disease: 'Homocystinuria type I',
+          enzyme: 'Cystathionine β-synthase (B6)',
+          substrate: 'Homocysteine &amp; Methionine',
+          product: 'Cystathionine → Cysteine',
+          upstream: 'High homocysteine &amp; High methionine',
+          downstream: 'Low cysteine',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Cofactor: Vitamin B6 (PLP) | Folate lowers homocysteine',
+          key_exam: 'High Hcy &amp; Met',
+          twinDiff: 'Homocystinuria type I = High Hcy + High Methionine vs. Remethylation defect (B12/THF) = High Hcy + Low Methionine.'
+        },
+        {
+          id: 'pro-cystathionuria',
+          section: 'protein',
+          chapter: 'Protein L#6',
+          disease: 'Cystathionuria &amp; Remethylation defect',
+          enzyme: 'Cystathionase / Cobalamine &amp; THF reductase',
+          substrate: 'Cystathionine / Homocysteine',
+          product: 'Cysteine / Remethylated Methionine',
+          upstream: 'High cystathionine / High homocysteine',
+          downstream: 'Low cysteine / Low methionine',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Cofactor: B6 (Cystathionase) | B12 + Folate (Remethylation)',
+          key_exam: 'Low methionine',
+          twinDiff: 'Remethylation defect = High Hcy + Low Methionine vs. Homocystinuria type I = High Hcy + High Methionine.'
+        },
+        {
+          id: 'pro-pku',
+          section: 'protein',
+          chapter: 'Protein L#7',
+          disease: 'Phenylketonuria (PKU)',
+          enzyme: 'Phenylalanine hydroxylase (I) / DHBR (II)',
+          substrate: 'Phenylalanine → Phenylpyruvate',
+          product: 'Tyrosine',
+          upstream: 'High Phenylpyruvate &amp; Phenyllactate',
+          downstream: 'Low Tyrosine (becomes essential)',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Cofactor: BH4 + NADPH (NOT NADH) | Rx: Low-Phe diet',
+          key_exam: 'mousy odor',
+          twinDiff: 'PKU = Mousy odor + FeCl3 blue-green + secondary hypopigmentation vs. Albinism = direct Tyrosinase loss.'
+        },
+        {
+          id: 'pro-tyrosinemia',
+          section: 'protein',
+          chapter: 'Protein L#7',
+          disease: 'Tyrosinemias (Types I, II, III)',
+          enzyme: 'I: Fumarylacetoacetate hydrolase | II: Tyr transaminase | III: p-OH PP hydroxylase',
+          substrate: 'Tyrosine catabolic intermediates',
+          product: 'Fumarate + Acetoacetate',
+          upstream: 'High Tyrosine &amp; toxic catabolites',
+          downstream: 'Low Fumarate &amp; Acetoacetate',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Cofactor: PLP (II) | Vit C &amp; Cu2+ (III) | Type I = Hepatorenal',
+          key_exam: 'Hepatorenal cirrhosis',
+          twinDiff: 'Tyrosinemia I = Hepatic cirrhosis + short lifespan vs. Alkaptonuria = Black urine + normal lifespan.'
+        },
+        {
+          id: 'pro-alkaptonuria',
+          section: 'protein',
+          chapter: 'Protein L#7',
+          disease: 'Alkaptonuria',
+          enzyme: 'Homogentisate oxidase',
+          substrate: 'Homogentisic acid',
+          product: 'Maleylacetoacetate',
+          upstream: 'High Homogentisic acid (black urine)',
+          downstream: 'Low Maleylacetoacetate',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Cofactor: Vitamin C + Cu2+ (Ochronosis &amp; arthritis)',
+          key_exam: 'black urine',
+          twinDiff: 'Alkaptonuria = Black urine on standing + normal lifespan vs. Tyrosinemia I = Hepatic cirrhosis + short lifespan.'
+        },
+        {
+          id: 'pro-albinism',
+          section: 'protein',
+          chapter: 'Protein L#7',
+          disease: 'Albinism',
+          enzyme: 'Tyrosinase (Cu-dependent)',
+          substrate: 'Melanocyte Tyrosine',
+          product: 'Dopa → Dopaquinone → Melanin',
+          upstream: 'High unconverted melanocyte Tyrosine',
+          downstream: 'Low Melanin pigment',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Melanocytes | Cofactor: Copper (Cu2+)',
+          key_exam: 'photophobia / skin CA',
+          twinDiff: 'Tyrosinase (Cu2+) = Melanin (Albinism) vs. Tyrosine hydroxylase (BH4) = Catecholamines; PKU hypopigmentation is secondary.'
+        },
+        {
+          id: 'pro-hartnup',
+          section: 'protein',
+          chapter: 'Protein L#8',
+          disease: 'Hartnup disease',
+          enzyme: 'Neutral AA transport defect',
+          substrate: 'Urinary &amp; Fecal Neutral AAs',
+          product: 'Absorbed Tryptophan → Niacin (B3)',
+          upstream: 'High urinary &amp; fecal Tryptophan / neutral AAs',
+          downstream: 'Low Niacin (B3) → Pellagra-like dermatitis',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Intestine &amp; Renal tubules',
+          key_exam: 'pellagra-like dermatitis',
+          twinDiff: 'Hartnup = Tryptophan transport loss → Pellagra vs. Carcinoid = Tumor diverting Tryptophan to High Serotonin → Pellagra.'
+        },
+        {
+          id: 'pro-carcinoid',
+          section: 'protein',
+          chapter: 'Protein L#8',
+          disease: 'Carcinoid tumors',
+          enzyme: 'Malignant argentaffinoma',
+          substrate: 'Niacin (Vitamin B3)',
+          product: 'Serotonin (from diverted Tryptophan)',
+          upstream: 'Low Niacin (B3) → Pellagra',
+          downstream: 'High Serotonin (vasoconstrictor)',
+          expectUp: 'low',
+          expectDown: 'high',
+          plate: 'Site: GIT argentaffin cells | Cofactor: Vitamin B6',
+          key_exam: 'serotonin',
+          twinDiff: 'Both Carcinoid &amp; Hartnup cause Pellagra, but Carcinoid = malignant tumor with High Serotonin.'
+        },
+        {
+          id: 'pro-msud',
+          section: 'protein',
+          chapter: 'Protein L#8',
+          disease: 'Maple Syrup Urine Disease (MSUD)',
+          enzyme: 'Branched-chain α-keto acid dehydrogenase (BCKDH)',
+          substrate: 'Branched-chain α-keto acids (Val, Leu, Ile)',
+          product: 'Acyl-CoA thioesters',
+          upstream: 'High Val, Leu, Ile &amp; α-keto acids',
+          downstream: 'Low BCAA oxidative decarboxylation',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Cofactor: Thiamine (B1), NAD+, CoASH | Diagnose &lt; 1 week',
+          key_exam: 'maple syrup / Rothera',
+          twinDiff: 'MSUD = Burnt sugar odor + Rothera (+) (Val/Leu/Ile) vs. Isovaleric = Cheesy odor (Leu only) vs. PKU = Mousy + FeCl3 (+).'
+        },
+        {
+          id: 'pro-isovaleric',
+          section: 'protein',
+          chapter: 'Protein L#8',
+          disease: 'Isovaleric acidemia &amp; Hypervalinemia',
+          enzyme: 'Isovaleryl-CoA DH / Valine transamination',
+          substrate: 'Isovaleryl-CoA (Leu) / Valine',
+          product: 'β-Methylcrotonyl-CoA / α-Ketoisovalerate',
+          upstream: 'High isovalerate / High Valine only',
+          downstream: 'Low Leucine / Valine catabolism',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Cofactor: FAD (Acyl-CoA DH)',
+          key_exam: 'cheesy odor',
+          twinDiff: 'Isovaleric = Leu only (cheesy odor) vs. Hypervalinemia = Val only (normal Leu &amp; Ile) vs. MSUD = all 3 BCAAs.'
+        },
+
+        /* --- DNA / MOLECULAR MEDICINE (L1–L8) --- */
+        {
+          id: 'dna-lesch-nyhan',
+          section: 'dna',
+          chapter: 'DNA L3',
+          disease: 'Lesch-Nyhan syndrome',
+          enzyme: 'HGPRT deficiency',
+          substrate: 'PRPP &amp; Purine breakdown (Uric acid)',
+          product: 'Salvaged IMP / GMP',
+          upstream: 'High PRPP → High uric acid',
+          downstream: 'Low purine base salvage',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Cytosol (X-linked recessive)',
+          key_exam: 'orange sand / self-mutilation',
+          twinDiff: 'Lesch-Nyhan = X-linked HGPRT defect (orange sand + self-mutilation) vs. Typical Gout = ~90% renal under-excretion.'
+        },
+        {
+          id: 'dna-gout',
+          section: 'dna',
+          chapter: 'DNA L3',
+          disease: 'Gout (Over-production / Under-excretion)',
+          enzyme: 'PRPP synthetase superactivity / HGPRT / Lactate competition',
+          substrate: 'Renal uric acid excretion',
+          product: 'Serum urate (&gt; 6.8 mg/dL; pH &lt; 4)',
+          upstream: 'Low renal urate excretion (~90% cases)',
+          downstream: 'High serum urate (&gt; 6.8 mg/dL crystals)',
+          expectUp: 'low',
+          expectDown: 'high',
+          plate: 'Rx: Allopurinol / Febuxostat (target &lt; 6 mg/dL)',
+          key_exam: '6.8 mg/dL',
+          twinDiff: 'Acute attack = NSAIDs/colchicine vs. Chronic = Allopurinol/Febuxostat inhibit Xanthine oxidase (target &lt; 6 mg/dL).'
+        },
+        {
+          id: 'dna-hypouricemia',
+          section: 'dna',
+          chapter: 'DNA L2',
+          disease: 'Hypouricemia',
+          enzyme: 'Xanthine oxidase deficiency',
+          substrate: 'Hypoxanthine &amp; Xanthine',
+          product: 'Uric acid',
+          upstream: 'High Hypoxanthine &amp; High Xanthine',
+          downstream: 'Low blood uric acid',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Cytosol (Purine catabolism)',
+          key_exam: 'Low uric acid',
+          twinDiff: 'Xanthine oxidase defect = Low uric acid + High Xanthine/Hypoxanthine (mirrors Allopurinol) vs. Gout = High uric acid.'
+        },
+        {
+          id: 'dna-scid',
+          section: 'dna',
+          chapter: 'DNA L2',
+          disease: 'SCID',
+          enzyme: 'Adenosine deaminase (ADA)',
+          substrate: 'Adenosine (toxic dATP)',
+          product: 'Inosine &amp; T/B lymphocytes',
+          upstream: 'High Adenosine / toxic dATP',
+          downstream: 'Low Inosine &amp; Low T/B lymphocytes',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Cytosol (~15% of SCID cases)',
+          key_exam: 'T &amp; B immunodeficiency',
+          twinDiff: 'ADA defect = SCID (T &amp; B immunodeficiency) vs. HGPRT defect = Lesch-Nyhan (gout + self-mutilation).'
+        },
+        {
+          id: 'dna-orotic',
+          section: 'dna',
+          chapter: 'DNA L3',
+          disease: 'Hereditary orotic aciduria',
+          enzyme: 'UMP synthase defect',
+          substrate: 'Orotic acid (Orotate + PRPP)',
+          product: 'OMP → UMP (Steps 5 &amp; 6)',
+          upstream: 'High urinary orotic acid',
+          downstream: 'Low UMP (B12/folate-resistant anemia)',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Cytosol (Steps 5 &amp; 6) | Rx: Oral uridine',
+          key_exam: 'oral uridine',
+          twinDiff: 'Megaloblastic anemia UNRESPONSIVE to B12/folate (Rx: oral uridine); Dihydroorotate DH = only mitochondrial pyrimidine step.'
+        },
+        {
+          id: 'dna-xp',
+          section: 'dna',
+          chapter: 'DNA L6',
+          disease: 'Xeroderma pigmentosum',
+          enzyme: 'Excinuclease (NER / XPA–XPG)',
+          substrate: 'UV-induced Thymine dimers',
+          product: 'Excised &amp; repaired dsDNA',
+          upstream: 'High unrepaired thymine dimers',
+          downstream: 'Low nucleotide excision repair',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Nucleus (NER — XPA–XPG)',
+          key_exam: 'thymine dimers',
+          twinDiff: 'Xeroderma pigmentosum = Excinuclease / NER (thymine dimers, skin cancer) vs. HNPCC = Mismatch repair (colon cancer).'
+        },
+        {
+          id: 'dna-hnpcc',
+          section: 'dna',
+          chapter: 'DNA L6',
+          disease: 'HNPCC (Lynch syndrome)',
+          enzyme: 'Mismatch repair defect',
+          substrate: 'Replication base mismatches',
+          product: 'Corrected dsDNA fidelity',
+          upstream: 'High unrepaired base mismatches',
+          downstream: 'Low genomic stability (colon cancer)',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Site: Nucleus (S / G2 phase)',
+          key_exam: 'colon cancer',
+          twinDiff: 'HNPCC = Mismatch repair (hereditary colon cancer) vs. Xeroderma pigmentosum = NER (skin cancer).'
+        },
+        {
+          id: 'dna-telomere',
+          section: 'dna',
+          chapter: 'DNA L5 &amp; L6',
+          disease: 'Point mutations &amp; Telomere disorders',
+          enzyme: 'Missense / Nonsense / Telomerase',
+          substrate: 'Chromosome 3\' TTAGGG telomeres',
+          product: 'Extended telomeres (vs. Aplastic anemia)',
+          upstream: 'Low telomere length (Aplastic anemia)',
+          downstream: 'High telomerase in immortal tumors',
+          expectUp: 'low',
+          expectDown: 'high',
+          plate: 'Site: Nucleus (TERT + TERC RNA template)',
+          key_exam: 'TTAGGG / Telomerase',
+          twinDiff: 'Missense = Sickle cell anemia | Nonsense = some β-thalassemias | Short TTAGGG = Aplastic anemia | High Telomerase = tumors.'
+        },
+        {
+          id: 'dna-hydroxyurea',
+          section: 'dna',
+          chapter: 'DNA L2',
+          disease: 'Hydroxyurea (DNA Synthesis Block)',
+          enzyme: 'Ribonucleotide reductase',
+          substrate: 'Ribonucleoside diphosphates (NDP)',
+          product: 'Deoxyribonucleotides (dNDP)',
+          upstream: 'High unconverted NDPs (C2\' OH kept)',
+          downstream: 'Low dNDPs → Halted DNA synthesis',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Cofactor: Thioredoxin + NADPH | Drug: Hydroxyurea (leukemia, raises HbF)',
+          key_exam: 'Hydroxyurea',
+          twinDiff: 'Hydroxyurea = Ribonucleotide reductase (NDP → dNDP) vs. 5-FU = Thymidylate synthase vs. Topotecan = Topoisomerase.'
+        },
+        {
+          id: 'dna-topotecan',
+          section: 'dna',
+          chapter: 'DNA L5',
+          disease: 'Hycamtin / Topotecan (Supercoil Block)',
+          enzyme: 'Topoisomerase',
+          substrate: 'DNA supercoiling tension',
+          product: 'Proper DNA unwinding',
+          upstream: 'High DNA supercoiling tension',
+          downstream: 'Low proper DNA unwinding (cell death)',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Drug: Hycamtin / Topotecan (lung cancer) | Topo I: no ATP, Topo II: ATP',
+          key_exam: 'Topotecan / Topoisomerase',
+          twinDiff: 'Topoisomerase = relieves supercoils (Topotecan target) vs. Helicase = unwinds strands vs. SSBP = keeps strands separated.'
+        },
+        {
+          id: 'dna-5fu',
+          section: 'dna',
+          chapter: 'DNA L3',
+          disease: '5-Fluorouracil / 5-FU (dTMP Block)',
+          enzyme: 'Thymidylate synthase',
+          substrate: 'dUMP + N5,N10-Methylene THF',
+          product: 'dTMP',
+          upstream: 'High dUMP',
+          downstream: 'Low dTMP → Blocked DNA replication',
+          expectUp: 'high',
+          expectDown: 'low',
+          plate: 'Cofactor: N5,N10-Methylene THF | Drug: 5-FU (anticancer)',
+          key_exam: '5-FU',
+          twinDiff: '5-FU = Thymidylate synthase (dUMP → dTMP) vs. Hydroxyurea = Ribonucleotide reductase (NDP → dNDP).'
+        }
+      ];
+
+      /* =====================================================================
+         VERIFIED MED26 CLUE_CARDS (52 CLUES: 26 SHARED + 26 UNIQUE)
+         Permanent "أحتاج بصمة ثانية" button on EVERY card:
+           - Shared (isShared: true) -> reveals decisive MED26 clue2
+           - Unique (isShared: false) -> counts as miss ("ما تحتاج! ذي بصمة حاسمة لحالها")
+         Exact 22 Final Chapters only.
+         ===================================================================== */
+      const CLUE_CARDS = [
+        /* --- CARBS (3 clues) --- */
+        {
+          id: 'clue-lactose',
+          section: 'carbs',
+          chapter: 'Carb L4',
+          clue1: 'Abdominal distension, diarrhea &amp; colic after feeding',
+          isShared: true,
+          clue2: 'Starts within 30 min–2 hr after dairy products post-weaning',
+          target: 'Lactose intolerance',
+          closestTwin: 'Inherited sucrase-isomaltase deficiency',
+          twinDiff: 'Lactose intolerance = dairy products after weaning vs. Sucrase-isomaltase = cane sugar / sweetened cereals.',
+          snap: ['High luminal lactose', 'Lactase drop after weaning', 'Low absorbed Glucose &amp; Galactose']
+        },
+        {
+          id: 'clue-sucrase',
+          section: 'carbs',
+          chapter: 'Carb L4',
+          clue1: 'Abdominal distension, diarrhea &amp; colic in infancy',
+          isShared: true,
+          clue2: 'Breastfed without problems; starts later after cane sugar / sweetened cereals',
+          target: 'Inherited sucrase-isomaltase deficiency',
+          closestTwin: 'Lactose intolerance',
+          twinDiff: 'Normal breastfeeding rules out Lactase; symptoms after sweetened cereals pinpoint Sucrase-isomaltase.',
+          snap: ['High luminal sucrose', 'Sucrase-isomaltase', 'Low absorbed Glucose &amp; Fructose']
+        },
+        {
+          id: 'clue-hyaluronidase',
+          section: 'carbs',
+          chapter: 'Carb L2',
+          clue1: 'Sulfate-free GAG cleaved at β(1→4) by bacteria or snake venom',
+          isShared: false,
+          clue2: null,
+          target: 'Bacterial spreading / Venom effect (Hyaluronidase)',
+          closestTwin: 'Lactose intolerance',
+          twinDiff: 'Hyaluronic acid is the sulfate-free GAG; hyaluronidase lowers viscosity to facilitate spread.',
+          snap: ['Low hyaluronic acid viscosity', 'Hyaluronidase', 'High bacterial / venom spread']
+        },
+
+        /* --- LIPIDS (14 clues) --- */
+        {
+          id: 'clue-cpt1',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          clue1: 'Fasting hypoglycemia (LCFA oxidation block)',
+          isShared: true,
+          clue2: 'Affects liver → severe fasting coma &amp; death (normal muscle CK; Malonyl-CoA target)',
+          target: 'Genetic CPT-I deficiency',
+          closestTwin: 'CPT-II deficiency',
+          twinDiff: 'CPT-I = Liver (severe fasting hypoglycemia, coma) vs. CPT-II = Muscle (High CK, myoglobinuria).',
+          snap: ['High hepatic LCFA-CoA', 'Carnitine palmitoyltransferase I', 'Low fasting glucose (liver coma)']
+        },
+        {
+          id: 'clue-mcad',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          clue1: 'Fasting hypoglycemia in an infant',
+          isShared: true,
+          clue2: 'Linked to SIDS / Reye syndrome + upregulated ω-oxidation (milk MCFAs)',
+          target: 'MCAD deficiency',
+          closestTwin: 'Primary carnitine deficiency',
+          twinDiff: 'MCAD = milk MCFAs (&lt; 12C, SIDS/Reye, ω-oxidation) vs. Primary carnitine = LCFA uptake defect.',
+          snap: ['High milk MCFAs (ω-oxidation ON)', 'Medium-chain fatty acyl-CoA DH', 'Severe infant hypoglycemia']
+        },
+        {
+          id: 'clue-carnitine-primary',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          clue1: 'Hypoketotic fasting hypoglycemia',
+          isShared: true,
+          clue2: 'Altered mental status + heart failure + muscle weakness (congenital transport defect)',
+          target: 'Primary carnitine deficiency',
+          closestTwin: 'Secondary carnitine deficiency',
+          twinDiff: 'Primary = congenital carnitine transporter defect vs. Secondary = liver disease, vegan diet, or hemodialysis.',
+          snap: ['Blocked LCFA entry', 'Carnitine transport defect', 'Low ketones &amp; Low glucose']
+        },
+        {
+          id: 'clue-carnitine-secondary',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          clue1: 'Impaired LCFA utilization with Low carnitine',
+          isShared: true,
+          clue2: 'Triggered by hemodialysis, strictly vegetarian diet, liver disease, or severe burns',
+          target: 'Secondary carnitine deficiency',
+          closestTwin: 'Primary carnitine deficiency',
+          twinDiff: 'Secondary = acquired synthesis loss or hemodialysis clearance vs. Primary = congenital transport defect.',
+          snap: ['Low acquired carnitine pool', 'Decreased synthesis / hemodialysis loss', 'Impaired LCFA oxidation']
+        },
+        {
+          id: 'clue-zellweger',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          clue1: 'High VLCFA in blood &amp; tissues',
+          isShared: true,
+          clue2: 'Failure to target all matrix proteins + C26–C38 polyenoic acid in brain',
+          target: "Zellweger's syndrome",
+          closestTwin: 'X-linked adrenoleukodystrophy',
+          twinDiff: 'Zellweger = global peroxisomal biogenesis defect (C26–C38) vs. X-ALD = X-linked VLCFA transport.',
+          snap: ['High VLCFA &amp; C26–C38', 'Peroxisomal biogenesis defect', 'Low peroxisomal β-oxidation']
+        },
+        {
+          id: 'clue-xald',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          clue1: 'High VLCFA in blood &amp; tissues',
+          isShared: true,
+          clue2: 'X-linked defect restricted to VLCFA peroxisomal membrane transport',
+          target: 'X-linked adrenoleukodystrophy',
+          closestTwin: "Zellweger's syndrome",
+          twinDiff: 'X-ALD = X-linked VLCFA transport defect vs. Zellweger = peroxisomal matrix targeting biogenesis defect.',
+          snap: ['High blood &amp; tissue VLCFA', 'Peroxisomal VLCFA transport defect', 'Low peroxisomal entry']
+        },
+        {
+          id: 'clue-dka',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          clue1: 'Ketonuria (High urinary ketones)',
+          isShared: true,
+          clue2: 'WITH glycosuria + fruity (acetone) breath + blood ketones up to 90 mg/dL (pKa ≈ 4)',
+          target: 'Diabetic ketoacidosis (DKA)',
+          closestTwin: 'Ketonuria without glycosuria (Prolonged starvation)',
+          twinDiff: 'DKA = Ketonuria WITH glycosuria &amp; acidemia vs. Prolonged starvation = Ketonuria WITHOUT glycosuria.',
+          snap: ['Low blood pH (pKa ≈ 4)', 'Uncontrolled Type 1 DM', 'High ketones + glycosuria']
+        },
+        {
+          id: 'clue-starvation',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          clue1: 'Ketonuria (High urinary ketones)',
+          isShared: true,
+          clue2: 'WITHOUT glycosuria (brain switches to β-hydroxybutyrate fuel)',
+          target: 'Ketonuria without glycosuria (Prolonged starvation)',
+          closestTwin: 'Diabetic ketoacidosis (DKA)',
+          twinDiff: 'Absence of glycosuria decisively separates Prolonged starvation from Diabetes mellitus (DKA).',
+          snap: ['Low insulin (NO glycosuria)', 'Prolonged starvation', 'High ketones → Brain β-HB']
+        },
+        {
+          id: 'clue-cpt2',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          clue1: 'Cardiomyopathy, High CK &amp; myoglobinuria after prolonged exercise',
+          isShared: false,
+          clue2: null,
+          target: 'CPT-II deficiency',
+          closestTwin: 'Genetic CPT-I deficiency',
+          twinDiff: 'CPT-II = Muscle (High CK, myoglobinuria) vs. CPT-I = Liver (severe fasting hypoglycemia, coma).',
+          snap: ['High muscle LCFA', 'Carnitine palmitoyltransferase II', 'Low muscle β-oxidation']
+        },
+        {
+          id: 'clue-refsum',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          clue1: 'Phytanic acid accumulation (α-hydroxylase defect; dietary restriction)',
+          isShared: false,
+          clue2: null,
+          target: "Refsum's disease",
+          closestTwin: "Zellweger's syndrome",
+          twinDiff: 'Refsum = Phytanic acid (α-hydroxylase) vs. Zellweger / X-ALD = VLCFA (C26–C38).',
+          snap: ['High phytanic acid', 'Phytanic acid α-hydroxylase', 'Low α-oxidation (neurologic)']
+        },
+        {
+          id: 'clue-niemann',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          clue1: 'Sphingomyelin in phagocytic cells + hepatosplenomegaly',
+          isShared: false,
+          clue2: null,
+          target: 'Niemann-Pick disease',
+          closestTwin: 'Barth syndrome',
+          twinDiff: 'Niemann-Pick = lysosomal Sphingomyelinase deficiency causing sphingomyelin buildup + HSM.',
+          snap: ['High sphingomyelin', 'Sphingomyelinase (Lysosome)', 'Hepatosplenomegaly']
+        },
+        {
+          id: 'clue-lpl',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          clue1: 'Fasting chylomicronemia &amp; hypertriacylglycerolemia (Apo C-II / LPL)',
+          isShared: false,
+          clue2: null,
+          target: 'Familial LPL deficiency (Type I hyperlipoproteinemia)',
+          closestTwin: 'Lipid malabsorption / Steatorrhea',
+          twinDiff: 'AR deficiency of capillary Lipoprotein lipase or its coenzyme Apo C-II causes fasting chylomicronemia.',
+          snap: ['High fasting chylomicrons', 'Lipoprotein lipase / Apo C-II', 'Low FFA release']
+        },
+        {
+          id: 'clue-barth',
+          section: 'lipids',
+          chapter: 'Lipid L1',
+          clue1: 'Mitochondria-only phospholipid (Cardiolipin) cardioskeletal myopathy',
+          isShared: false,
+          clue2: null,
+          target: 'Barth syndrome',
+          closestTwin: 'Niemann-Pick disease',
+          twinDiff: 'Cardiolipin is restricted exclusively to mitochondria (Barth syndrome, aging, heart failure, hypothyroidism).',
+          snap: ['Low / altered Cardiolipin', 'Mitochondrial membrane defect', 'High mitochondrial dysfunction']
+        },
+        {
+          id: 'clue-hmgcoa',
+          section: 'lipids',
+          chapter: 'Lipid L2',
+          clue1: 'Rate-limiting enzyme of hepatic ketogenesis (liver lacks Thiophorase)',
+          isShared: false,
+          clue2: null,
+          target: 'HMG-CoA synthase',
+          closestTwin: 'Acetyl-CoA carboxylase',
+          twinDiff: 'HMG-CoA synthase = ketogenesis rate-limiting (liver mito) vs. Acetyl-CoA carboxylase = FA synthesis (cytosol).',
+          snap: ['High hepatic Acetyl-CoA', 'HMG-CoA synthase', 'Ketone bodies (β-HB)']
+        },
+
+        /* --- PROTEIN & AMINO ACIDS (20 clues) --- */
+        {
+          id: 'clue-hartnup',
+          section: 'protein',
+          chapter: 'Protein L#8',
+          clue1: 'Pellagra / Pellagra-like dermatitis (Tryptophan deficit)',
+          isShared: true,
+          clue2: 'Urinary &amp; fecal neutral AA loss (intestinal &amp; renal transport defect)',
+          target: 'Hartnup disease',
+          closestTwin: 'Carcinoid tumors',
+          twinDiff: 'Both cause Pellagra, but Hartnup = neutral AA transport loss vs. Carcinoid = tumor with High Serotonin.',
+          snap: ['High urinary/fecal neutral AAs', 'Neutral AA transport defect', 'Low Niacin → Pellagra']
+        },
+        {
+          id: 'clue-carcinoid',
+          section: 'protein',
+          chapter: 'Protein L#8',
+          clue1: 'Pellagra symptoms (Tryptophan / Niacin deficit)',
+          isShared: true,
+          clue2: 'Malignant GIT argentaffinoma diverting Tryptophan into High Serotonin',
+          target: 'Carcinoid tumors',
+          closestTwin: 'Hartnup disease',
+          twinDiff: 'Carcinoid = malignant tumor with High Serotonin vs. Hartnup = intestinal/renal neutral AA loss.',
+          snap: ['Low Niacin (B3)', 'Malignant argentaffinoma', 'High Serotonin']
+        },
+        {
+          id: 'clue-albinism-shared',
+          section: 'protein',
+          chapter: 'Protein L#7',
+          clue1: 'Hypopigmentation (Low Melanin)',
+          isShared: true,
+          clue2: 'Photophobia + early skin carcinoma + direct Cu2+ Tyrosinase defect',
+          target: 'Albinism',
+          closestTwin: 'Phenylketonuria (PKU)',
+          twinDiff: 'Albinism = direct genetic Tyrosinase loss (Cu2+) vs. PKU = secondary Tyrosinase inhibition by High Phe.',
+          snap: ['Unused melanocyte Tyrosine', 'Tyrosinase (Cu-dependent)', 'Low Melanin']
+        },
+        {
+          id: 'clue-pku-shared',
+          section: 'protein',
+          chapter: 'Protein L#7',
+          clue1: 'Hypopigmentation (Low Melanin)',
+          isShared: true,
+          clue2: 'Mental retardation + Tyrosine becomes essential (secondary Phe block)',
+          target: 'Phenylketonuria (PKU)',
+          closestTwin: 'Albinism',
+          twinDiff: 'PKU causes secondary hypopigmentation via High Phe + MR + mousy odor (Albinism has normal intelligence).',
+          snap: ['High Phenylpyruvate', 'Phenylalanine hydroxylase (I) / DHBR (II)', 'Low Tyrosine']
+        },
+        {
+          id: 'clue-hcy-type1',
+          section: 'protein',
+          chapter: 'Protein L#6',
+          clue1: 'High plasma Homocysteine',
+          isShared: true,
+          clue2: 'High Methionine + Low Cysteine + vascular thrombosis &amp; skeletal deformities (B6)',
+          target: 'Homocystinuria type I',
+          closestTwin: 'Remethylation defect (B12 / THF reductase)',
+          twinDiff: 'Homocystinuria type I (CBS) = High Hcy + High Methionine vs. Remethylation defect = High Hcy + Low Methionine.',
+          snap: ['High Hcy &amp; High Met', 'Cystathionine β-synthase (B6)', 'Low Cysteine']
+        },
+        {
+          id: 'clue-remeth',
+          section: 'protein',
+          chapter: 'Protein L#6',
+          clue1: 'High plasma Homocysteine',
+          isShared: true,
+          clue2: 'Low plasma Methionine (Cobalamin B12 / THF reductase defect)',
+          target: 'Remethylation defect (B12 / THF reductase)',
+          closestTwin: 'Homocystinuria type I',
+          twinDiff: 'Low Methionine rules OUT Cystathionine β-synthase (which raises Methionine) and pinpoints Remethylation defect.',
+          snap: ['High Homocysteine', 'Cobalamine &amp; THF reductase', 'Low Methionine']
+        },
+        {
+          id: 'clue-hyperoxaluria',
+          section: 'protein',
+          chapter: 'Protein L#4',
+          clue1: 'Recurrent urinary stones &amp; renal colic',
+          isShared: true,
+          clue2: 'Calcium oxalate stones + hematuria (Glycine oxidase / glyoxylate defect)',
+          target: 'Primary hyperoxaluria',
+          closestTwin: 'Cystinuria',
+          twinDiff: 'Primary hyperoxaluria = Ca-oxalate stones (Glycine L#4) vs. Cystinuria = Acidic cystine stones (COLA, L#5).',
+          snap: ['High Glyoxylate → Oxalate', 'Glycine oxidase defect', 'Calcium oxalate stones']
+        },
+        {
+          id: 'clue-cystinuria',
+          section: 'protein',
+          chapter: 'Protein L#5',
+          clue1: 'Recurrent urinary stones &amp; crystalluria',
+          isShared: true,
+          clue2: 'Cystine stones in acidic pH + urinary loss of COLA',
+          target: 'Cystinuria',
+          closestTwin: 'Cystinosis (Cysteine storage disease)',
+          twinDiff: 'Cystinuria = Urinary COLA stones (renal reabsorption) vs. Cystinosis = Tissue crystals + fatal acute renal failure.',
+          snap: ['High urinary COLA', 'Renal reabsorption defect', 'Acidic cystine stones']
+        },
+        {
+          id: 'clue-kwashiorkor',
+          section: 'protein',
+          chapter: 'Protein L#1',
+          clue1: 'Post-weaning malnutrition &amp; growth failure',
+          isShared: true,
+          clue2: 'Hallmark edema + Low serum albumin + hepatomegaly despite adequate calories',
+          target: 'Kwashiorkor',
+          closestTwin: 'Marasmus',
+          twinDiff: 'Kwashiorkor = Edema + Low Albumin (protein deficit only) vs. Marasmus = Generalized wasting (protein + calories).',
+          snap: ['Low serum albumin', 'Protein deficiency (adequate energy)', 'High interstitial edema']
+        },
+        {
+          id: 'clue-marasmus',
+          section: 'protein',
+          chapter: 'Protein L#1',
+          clue1: 'Severe childhood malnutrition',
+          isShared: true,
+          clue2: 'Generalized wasting from combined protein + total calorie starvation (no edema)',
+          target: 'Marasmus',
+          closestTwin: 'Kwashiorkor',
+          twinDiff: 'Marasmus = Generalized wasting (protein + total energy deficit) vs. Kwashiorkor = Edema + Low Albumin.',
+          snap: ['Low muscle &amp; fat mass', 'Protein + total energy deficit', 'Generalized wasting']
+        },
+        {
+          id: 'clue-alkaptonuria',
+          section: 'protein',
+          chapter: 'Protein L#7',
+          clue1: 'Black urine on air exposure + ochronosis &amp; arthritis (3rd–4th decade)',
+          isShared: false,
+          clue2: null,
+          target: 'Alkaptonuria',
+          closestTwin: 'Tyrosinemias (Type I)',
+          twinDiff: 'Alkaptonuria = Homogentisate oxidase (black urine, normal lifespan) vs. Tyrosinemia I = Cirrhosis + short lifespan.',
+          snap: ['High Homogentisic acid', 'Homogentisate oxidase', 'Black urine on air']
+        },
+        {
+          id: 'clue-pku-mousy',
+          section: 'protein',
+          chapter: 'Protein L#7',
+          clue1: 'Mousy odor + transient blue-green FeCl3 urine test',
+          isShared: false,
+          clue2: null,
+          target: 'Phenylketonuria (PKU)',
+          closestTwin: 'Maple Syrup Urine Disease (MSUD)',
+          twinDiff: 'PKU = Mousy odor + FeCl3 (+) vs. MSUD = Burnt sugar + Rothera (+) vs. Isovaleric = Cheesy odor.',
+          snap: ['High Phenylpyruvate', 'Phenylalanine hydroxylase (I) / DHBR (II)', 'Low Tyrosine']
+        },
+        {
+          id: 'clue-msud',
+          section: 'protein',
+          chapter: 'Protein L#8',
+          clue1: 'Maple syrup / burnt sugar odor + positive Rothera test (&lt; 1 week)',
+          isShared: false,
+          clue2: null,
+          target: 'Maple Syrup Urine Disease (MSUD)',
+          closestTwin: 'Isovaleric acidemia',
+          twinDiff: 'MSUD hits all 3 BCAAs (Val/Leu/Ile; 1 B1-responsive type) vs. Isovaleric = Leucine only (cheesy odor).',
+          snap: ['High Val, Leu, Ile &amp; α-keto acids', 'Branched-chain α-keto acid DH', 'Burnt sugar + Rothera (+)']
+        },
+        {
+          id: 'clue-isovaleric',
+          section: 'protein',
+          chapter: 'Protein L#8',
+          clue1: 'Cheesy odor in breath &amp; body fluids + acidosis (Leucine only)',
+          isShared: false,
+          clue2: null,
+          target: 'Isovaleric acidemia',
+          closestTwin: 'Hypervalinemia',
+          twinDiff: 'Isovaleric = Leucine only (cheesy odor) vs. Hypervalinemia = High Valine only (normal Leu &amp; Ile).',
+          snap: ['High Isovalerate (Leu only)', 'Isovaleryl-CoA dehydrogenase', 'Cheesy odor + acidosis']
+        },
+        {
+          id: 'clue-nh3',
+          section: 'protein',
+          chapter: 'Protein L#3',
+          clue1: 'Blood NH3 &gt; 50 µg/dL + NAG allosteric activator of CPS-I',
+          isShared: false,
+          clue2: null,
+          target: 'Hyperammonemia / Urea cycle defects',
+          closestTwin: 'Oxoprolinuria',
+          twinDiff: 'CPS-I (mito, +NAG) &amp; OTC (Type II) are early severe blocks depleting α-KG, ATP &amp; GABA (3 ATP; 2nd N = Aspartate).',
+          snap: ['High NH3 (&gt; 50 µg/dL)', 'CPS-I / OTC (Type II) / Arginase', 'Low α-KG, ATP &amp; GABA']
+        },
+        {
+          id: 'clue-glycinuria',
+          section: 'protein',
+          chapter: 'Protein L#4',
+          clue1: 'Elevated urinary glycine WITH normal serum glycine',
+          isShared: false,
+          clue2: null,
+          target: 'Glycinuria',
+          closestTwin: 'Hyperglycinemia',
+          twinDiff: 'Glycinuria = NORMAL serum glycine (renal defect) vs. Hyperglycinemia = High serum glycine + MR (glycine cleavage).',
+          snap: ['High urinary glycine', 'Renal reabsorption defect', 'Normal serum glycine']
+        },
+        {
+          id: 'clue-cystinosis',
+          section: 'protein',
+          chapter: 'Protein L#5',
+          clue1: 'Tissue &amp; organ cystine crystal deposition + fatal acute renal failure',
+          isShared: false,
+          clue2: null,
+          target: 'Cystinosis (Cysteine storage disease)',
+          closestTwin: 'Cystinuria',
+          twinDiff: 'Cystinosis = Cellular carrier transport defect (organ crystals &amp; early death) vs. Cystinuria = Urinary COLA stones.',
+          snap: ['High tissue cystine crystals', 'Carrier-mediated transport defect', 'Acute renal failure']
+        },
+        {
+          id: 'clue-tyrosinemia1',
+          section: 'protein',
+          chapter: 'Protein L#7',
+          clue1: 'Hepatorenal cirrhosis + shortened lifespan (Type I Tyrosine defect)',
+          isShared: false,
+          clue2: null,
+          target: 'Tyrosinemias (Type I)',
+          closestTwin: 'Alkaptonuria',
+          twinDiff: 'Type I = I: Fumarylacetoacetate hydrolase (cirrhosis, short lifespan) vs. Alkaptonuria = black urine, normal lifespan.',
+          snap: ['High Tyrosine catabolites', 'I: Fumarylacetoacetate hydrolase', 'Hepatic cirrhosis']
+        },
+        {
+          id: 'clue-flag-hair',
+          section: 'protein',
+          chapter: 'Protein L#7',
+          clue1: 'Flag-type alternating black &amp; white hair bands',
+          isShared: false,
+          clue2: null,
+          target: 'Intermittent Copper deficiency (Tyrosinase)',
+          closestTwin: 'Albinism',
+          twinDiff: 'Intermittent Cu2+ loss interrupts Cu-dependent Tyrosinase periodically; genetic Albinism is permanent.',
+          snap: ['Intermittent Low Cu2+', 'Tyrosinase (Cu-dependent)', 'Alternating hair pigment']
+        },
+        {
+          id: 'clue-pancreatitis',
+          section: 'protein',
+          chapter: 'Protein L#1',
+          clue1: 'Premature intrapancreatic zymogen activation → fatal autodigestion',
+          isShared: false,
+          clue2: null,
+          target: 'Acute pancreatitis',
+          closestTwin: 'Oxoprolinuria',
+          twinDiff: 'Normally prevented by secreting pancreatic proteolytic enzymes as inactive zymogens until luminal activation.',
+          snap: ['Low zymogen protection', 'Premature zymogen activation', 'High autodigestion']
+        },
+        {
+          id: 'clue-oxoprolinuria',
+          section: 'protein',
+          chapter: 'Protein L#1',
+          clue1: 'High 5-oxoproline accumulation (γ-glutamyl cycle enzyme defect)',
+          isShared: false,
+          clue2: null,
+          target: 'Oxoprolinuria',
+          closestTwin: 'Acute pancreatitis',
+          twinDiff: 'Oxoprolinuria = 5-oxoprolinase defect in the γ-glutamyl cycle (1 membrane-bound γ-GT + 4 cytosolic; 3 ATP/AA).',
+          snap: ['High 5-oxoproline', '5-oxoprolinase deficiency', 'Low Glutamate regeneration']
+        },
+        {
+          id: 'clue-creatinuria',
+          section: 'protein',
+          chapter: 'Protein L#4',
+          clue1: 'Serum creatine &gt; 0.6 mg/dL with urinary creatine excretion',
+          isShared: false,
+          clue2: null,
+          target: 'Creatinuria',
+          closestTwin: 'Hyperammonemia / Urea cycle defects',
+          twinDiff: 'Normal serum creatine does not exceed 0.2–0.6 mg/dL (built from Glycine + Arginine + Methionine).',
+          snap: ['Serum creatine &gt; 0.6 mg/dL', 'Physiologic / DM / Hyperthyroidism / Muscle disease', 'Urinary creatine excretion']
+        },
+
+        /* --- DNA / MOLECULAR MEDICINE (13 clues) --- */
+        {
+          id: 'clue-xp',
+          section: 'dna',
+          chapter: 'DNA L6',
+          clue1: 'Extreme photosensitivity + early-onset skin cancers',
+          isShared: true,
+          clue2: 'Defective repair of UV-induced thymine dimers (NER / XPA–XPG)',
+          target: 'Xeroderma pigmentosum',
+          closestTwin: 'HNPCC (Lynch syndrome)',
+          twinDiff: 'Xeroderma pigmentosum = Excinuclease / NER (thymine dimers, skin CA) vs. HNPCC = Mismatch repair (colon CA).',
+          snap: ['High UV thymine dimers', 'Excinuclease (NER)', 'Early skin cancers']
+        },
+        {
+          id: 'clue-lesch-shared',
+          section: 'dna',
+          chapter: 'DNA L3',
+          clue1: 'High serum uric acid &amp; gouty arthritis',
+          isShared: true,
+          clue2: 'X-linked boy with orange sand in diapers + intellectual disability + lip/finger biting',
+          target: 'Lesch-Nyhan syndrome',
+          closestTwin: 'Gout (Under-excretion)',
+          twinDiff: 'Lesch-Nyhan = X-linked HGPRT defect (High PRPP + self-mutilation) vs. Typical Gout = ~90% renal under-excretion.',
+          snap: ['High PRPP &amp; Uric acid', 'HGPRT deficiency', 'Orange sand + self-mutilation']
+        },
+        {
+          id: 'clue-gout-shared',
+          section: 'dna',
+          chapter: 'DNA L3',
+          clue1: 'High serum uric acid (&gt; 6.8 mg/dL) &amp; negatively birefringent needle crystals',
+          isShared: true,
+          clue2: 'Chronic alcohol use (lactate competes with urate; solubility drops at pH &lt; 4; Rx &lt; 6 mg/dL)',
+          target: 'Gout (Under-excretion)',
+          closestTwin: 'Lesch-Nyhan syndrome',
+          twinDiff: '~90% of gout is under-excretion (alcohol raises lactate); Allopurinol / Febuxostat target &lt; 6 mg/dL.',
+          snap: ['Low renal urate excretion', 'Lactate competition (pH &lt; 4)', 'High urate (&gt; 6.8 mg/dL)']
+        },
+        {
+          id: 'clue-hydroxyurea',
+          section: 'dna',
+          chapter: 'DNA L2',
+          clue1: 'Anticancer nucleotide-synthesis inhibitor',
+          isShared: true,
+          clue2: 'Inhibits Ribonucleotide reductase (blocks NDP → dNDP; also raises HbF in sickle cell)',
+          target: 'Hydroxyurea',
+          closestTwin: '5-Fluorouracil (5-FU)',
+          twinDiff: 'Hydroxyurea = Ribonucleotide reductase (NDP → dNDP) vs. 5-FU = Thymidylate synthase (dUMP → dTMP).',
+          snap: ['High unconverted NDPs', 'Ribonucleotide reductase (blocked)', 'Low dNDPs']
+        },
+        {
+          id: 'clue-5fu',
+          section: 'dna',
+          chapter: 'DNA L3',
+          clue1: 'Anticancer nucleotide-synthesis inhibitor',
+          isShared: true,
+          clue2: 'Inhibits Thymidylate synthase (blocks methylation of dUMP → dTMP)',
+          target: '5-Fluorouracil (5-FU)',
+          closestTwin: 'Hydroxyurea',
+          twinDiff: '5-FU = Thymidylate synthase (dUMP → dTMP) vs. Hydroxyurea = Ribonucleotide reductase (NDP → dNDP).',
+          snap: ['High dUMP', 'Thymidylate synthase (blocked)', 'Low dTMP']
+        },
+        {
+          id: 'clue-topotecan',
+          section: 'dna',
+          chapter: 'DNA L5',
+          clue1: 'Lung cancer DNA-replication inhibitor',
+          isShared: true,
+          clue2: 'Inhibits Topoisomerase (blocks supercoil relief → improper DNA unwinding)',
+          target: 'Hycamtin (Topotecan)',
+          closestTwin: 'Hydroxyurea',
+          twinDiff: 'Hycamtin (Topotecan) = Topoisomerase inhibitor vs. Helicase unwinds strands vs. SSBP keeps strands apart.',
+          snap: ['High DNA supercoiling', 'Topoisomerase (blocked)', 'Improper DNA unwinding']
+        },
+        {
+          id: 'clue-orange-sand',
+          section: 'dna',
+          chapter: 'DNA L3',
+          clue1: 'Orange sand in infant diapers + compulsive lip/finger biting',
+          isShared: false,
+          clue2: null,
+          target: 'Lesch-Nyhan syndrome',
+          closestTwin: 'Gout (Under-excretion)',
+          twinDiff: 'Orange urate sand + self-mutilation is pathognomonic for X-linked HGPRT deficiency (Lesch-Nyhan).',
+          snap: ['High PRPP → High uric acid', 'HGPRT deficiency', 'Low purine salvage']
+        },
+        {
+          id: 'clue-hypouricemia',
+          section: 'dna',
+          chapter: 'DNA L2',
+          clue1: 'High Hypoxanthine &amp; High Xanthine WITH Low blood uric acid',
+          isShared: false,
+          clue2: null,
+          target: 'Hypouricemia (Xanthine oxidase defect)',
+          closestTwin: 'Gout (Under-excretion)',
+          twinDiff: 'Xanthine oxidase defect blocks uric acid formation (mirrors Allopurinol effect) vs. Gout = High uric acid.',
+          snap: ['High Hypoxanthine &amp; Xanthine', 'Xanthine oxidase deficiency', 'Low uric acid']
+        },
+        {
+          id: 'clue-scid',
+          section: 'dna',
+          chapter: 'DNA L2',
+          clue1: 'T &amp; B lymphocyte immunodeficiency (blocked Adenosine → Inosine)',
+          isShared: false,
+          clue2: null,
+          target: 'SCID (ADA deficiency)',
+          closestTwin: 'Hereditary orotic aciduria',
+          twinDiff: 'Adenosine deaminase (ADA) deficiency causes ~15% of SCID cases (T &amp; B cell loss).',
+          snap: ['High Adenosine / dATP', 'Adenosine deaminase (ADA)', 'Low T &amp; B lymphocytes']
+        },
+        {
+          id: 'clue-orotic',
+          section: 'dna',
+          chapter: 'DNA L3',
+          clue1: 'Megaloblastic anemia unresponsive to B12/folate; Rx: oral uridine',
+          isShared: false,
+          clue2: null,
+          target: 'Hereditary orotic aciduria',
+          closestTwin: 'SCID (ADA deficiency)',
+          twinDiff: 'UMP synthase defect (steps 5 &amp; 6 of pyrimidine synthesis) responds to oral uridine, NOT B12/folate.',
+          snap: ['High urinary orotic acid', 'UMP synthase defect', 'Low UMP (Rx: oral uridine)']
+        },
+        {
+          id: 'clue-hnpcc',
+          section: 'dna',
+          chapter: 'DNA L6',
+          clue1: 'Hereditary non-polyposis colon cancer (Mismatch repair defect)',
+          isShared: false,
+          clue2: null,
+          target: 'HNPCC (Lynch syndrome)',
+          closestTwin: 'Xeroderma pigmentosum',
+          twinDiff: 'HNPCC = Mismatch repair (hereditary colon cancer) vs. Xeroderma pigmentosum = NER / Excinuclease (skin cancer).',
+          snap: ['High base mismatches', 'Mismatch repair defect', 'Hereditary colon cancer']
+        },
+        {
+          id: 'clue-ugg',
+          section: 'dna',
+          chapter: 'DNA L8',
+          clue1: 'UGG is NOT a stop codon (codes for Tryptophan)',
+          isShared: false,
+          clue2: null,
+          target: 'Stop Codon Trap (UAA / UAG / UGA)',
+          closestTwin: 'tRNA 3\' End (CCA vs. mRNA Poly-A)',
+          twinDiff: 'Stop codons are UAA, UAG, UGA (Start = AUG); UGG is a sense codon for Tryptophan.',
+          snap: ['Stop = UAA, UAG, UGA', 'UGG is NOT Stop', 'Codes for Tryptophan']
+        },
+        {
+          id: 'clue-cca',
+          section: 'dna',
+          chapter: 'DNA L7 &amp; L8',
+          clue1: '3\' CCA end for amino acid binding (absent on eukaryotic mRNA)',
+          isShared: false,
+          clue2: null,
+          target: 'tRNA 3\' End (CCA vs. mRNA Poly-A)',
+          closestTwin: 'Stop Codon Trap (UAA / UAG / UGA)',
+          twinDiff: '3\' CCA is on tRNA ONLY; eukaryotic mRNA has 5\' cap, 3\' poly(A) tail, and GU–AG intron splicing.',
+          snap: ['tRNA 3\' end = CCA', 'mRNA has NO CCA', 'mRNA = 5\' cap + 3\' poly(A)']
+        }
+      ];
+
+      /* =====================================================================
+         QUESTION GENERATORS (DETERMINISTIC IDs ACROSS ALL MECHANICS)
+         ===================================================================== */
+      function pickSameSectionDistractors(poolTexts, correctText, fallbackList) {
+        const targetNorm = normText(correctText);
+        const seen = new Set([targetNorm]);
+        const candidates = [];
+
+        poolTexts.forEach(function (t) {
+          const n = normText(t);
+          if (!n || seen.has(n)) return;
+          if (n.indexOf(targetNorm) !== -1 || targetNorm.indexOf(n) !== -1) return;
+          seen.add(n);
+          candidates.push(t);
+        });
+
+        const picked = shuffleArray(candidates).slice(0, 3);
+        if (picked.length < 3 && Array.isArray(fallbackList)) {
+          fallbackList.forEach(function (fb) {
+            const n = normText(fb);
+            if (picked.length < 3 && !seen.has(n)) {
+              seen.add(n);
+              picked.push(fb);
+            }
+          });
+        }
+        return picked;
+      }
+
+      function buildPathwayPool() {
+        const out = [];
+        LEGO_CARDS.forEach(function (card) {
+          const sameSec = LEGO_CARDS.filter(function (x) { return x.section === card.section; });
+          /* Mechanic A: Predict the Crash */
+          out.push({
+            id: 'crash:' + card.id,
+            kind: 'crash',
+            section: card.section,
+            card: card
+          });
+          /* Mechanic B: Snap the Broken Joint */
+          const distractors = pickSameSectionDistractors(
+            sameSec.map(function (x) { return x.enzyme; }),
+            card.enzyme,
+            card.section === 'carbs' ? CARB_FALLBACK_ENZYMES : []
+          );
+          out.push({
+            id: 'snap:' + card.id,
+            kind: 'snap',
+            section: card.section,
+            card: card,
+            correctText: card.enzyme,
+            distractors: distractors
+          });
+        });
+        return out;
+      }
+
+      function buildCluePool() {
+        return CLUE_CARDS.map(function (cl) {
+          const sameSecTargets = CLUE_CARDS
+            .filter(function (x) { return x.section === cl.section; })
+            .map(function (x) { return x.target; });
+
+          /* Prioritize putting closestTwin among distractors if it belongs to same section */
+          const preferred = [];
+          if (cl.closestTwin && sameSecTargets.some(function (t) { return normText(t) === normText(cl.closestTwin); })) {
+            preferred.push(cl.closestTwin);
+          }
+
+          const others = pickSameSectionDistractors(
+            sameSecTargets.filter(function (t) { return normText(t) !== normText(cl.closestTwin); }),
+            cl.target,
+            cl.section === 'carbs' ? CARB_FALLBACK_CLUE_TARGETS : []
+          );
+
+          const combined = [];
+          const seen = new Set([normText(cl.target)]);
+          preferred.concat(others).forEach(function (d) {
+            const n = normText(d);
+            if (combined.length < 3 && !seen.has(n)) {
+              seen.add(n);
+              combined.push(d);
+            }
+          });
+
+          /* Safety backfill if needed */
+          if (combined.length < 3 && cl.section === 'carbs') {
+            CARB_FALLBACK_CLUE_TARGETS.forEach(function (fb) {
+              const n = normText(fb);
+              if (combined.length < 3 && !seen.has(n)) {
+                seen.add(n);
+                combined.push(fb);
+              }
+            });
+          }
+
+          return {
+            id: 'clue:' + cl.id,
+            kind: 'clue',
+            section: cl.section,
+            clue: cl,
+            correctText: cl.target,
+            distractors: combined
+          };
+        });
+      }
+
+      function buildMasterMap() {
+        const map = new Map();
+        buildPathwayPool().forEach(function (q) { map.set(q.id, q); });
+        buildCluePool().forEach(function (q) { map.set(q.id, q); });
+        return map;
+      }
+
+      function materializeItem(raw) {
+        if (raw.kind === 'crash') {
+          return {
+            id: raw.id,
+            kind: 'crash',
+            section: raw.section,
+            card: raw.card
+          };
+        }
+        const opts = shuffleArray(
+          [{ text: raw.correctText, isCorrect: true }].concat(
+            raw.distractors.map(function (d) { return { text: d, isCorrect: false }; })
+          )
+        );
+        return {
+          id: raw.id,
+          kind: raw.kind,
+          section: raw.section,
+          card: raw.card || null,
+          clue: raw.clue || null,
+          options: opts.map(function (o) { return o.text; }),
+          answer: opts.findIndex(function (o) { return o.isCorrect; })
+        };
+      }
+
+      /* =====================================================================
+         APPLICATION STATE
+         ===================================================================== */
+      const savedMistakes = safeRead(STORAGE_KEYS.mistakesIds, []);
+      const state = {
+        view: 'hub',          /* 'hub' | 'game' */
+        theme: safeRead(STORAGE_KEYS.theme, 'light'),
+        mistakesIds: new Set(Array.isArray(savedMistakes) ? savedMistakes : []),
+        locked: false,
+        lockTimer: null,
+        game: {
+          mode: 'pathway',    /* 'pathway' | 'clue' | 'mistakes' */
+          phase: 'setup',     /* 'setup' | 'active' | 'summary' */
+          section: 'all',
+          length: '15',       /* '10' | '15' | 'all' */
+          fuseOn: false,      /* Strictly OFF by default */
+          fuseMs: 5000,
+          fuseExpired: false,
+          fuseHandle: null,
+          pool: [],
+          index: 0,
+          score: 0,
+          totalInitial: 0,
+          sectionStats: {},
+          /* Per-question interactive state */
+          answered: false,
+          outcome: null,      /* 'ok' | 'err' | 'slow' | 'unneeded-clue' */
+          selectedOpt: null,
+          pickUp: null,       /* 'high' | 'low' | null */
+          pickDown: null,     /* 'high' | 'low' | null */
+          clue2Shown: false
+        }
+      };
+
+      /* Prune any invalid persisted mistake IDs */
+      (function pruneMistakes() {
+        const master = buildMasterMap();
+        let changed = false;
+        state.mistakesIds.forEach(function (id) {
+          if (!master.has(id)) {
+            state.mistakesIds.delete(id);
+            changed = true;
+          }
+        });
+        if (changed) safeWrite(STORAGE_KEYS.mistakesIds, Array.from(state.mistakesIds));
+      })();
+
+      /* =====================================================================
+         DOM REFERENCES
+         ===================================================================== */
+      const els = {
+        topbarStart: document.getElementById('topbarStart'),
+        topbarEnd: document.getElementById('topbarEnd'),
+        viewHub: document.getElementById('view-hub'),
+        viewGame: document.getElementById('view-game'),
+        heroGrid: document.getElementById('heroGrid'),
+        mistakesBar: document.getElementById('mistakesBar'),
+        gameRoot: document.getElementById('gameRoot')
+      };
+
+      /* =====================================================================
+         TRANSITION LOCK & 5s SPEED FUSE TEARDOWN
+         ===================================================================== */
+      function clearLock() {
+        if (state.lockTimer !== null) {
+          clearTimeout(state.lockTimer);
+          state.lockTimer = null;
+        }
+        state.locked = false;
+      }
+
+      function lockBriefly(ms) {
+        clearLock();
+        state.locked = true;
+        state.lockTimer = setTimeout(function () {
+          state.locked = false;
+          state.lockTimer = null;
+        }, ms);
+      }
+
+      function stopFuse() {
+        if (state.game.fuseHandle !== null) {
+          clearInterval(state.game.fuseHandle);
+          state.game.fuseHandle = null;
+        }
+      }
+
+      function startFuse() {
+        stopFuse();
+        const cur = state.game.pool[state.game.index];
+        if (state.view !== 'game' || state.game.phase !== 'active') return;
+        if (!state.game.fuseOn || state.game.answered || !cur || cur.kind !== 'clue') return;
+
+        state.game.fuseMs = 5000;
+        state.game.fuseExpired = false;
+        updateFuseDom();
+
+        state.game.fuseHandle = setInterval(function () {
+          if (document.hidden || state.view !== 'game' || state.game.phase !== 'active' || state.game.answered) {
+            stopFuse();
+            return;
+          }
+          state.game.fuseMs = Math.max(0, state.game.fuseMs - 100);
+          if (state.game.fuseMs <= 0) {
+            state.game.fuseExpired = true;
+            stopFuse();
+          }
+          updateFuseDom();
+        }, 100);
+      }
+
+      function updateFuseDom() {
+        const fill = document.getElementById('fuseFill');
+        const label = document.getElementById('fuseTime');
+        if (!fill || !label) return;
+        const pct = (state.game.fuseMs / 5000) * 100;
+        fill.style.width = pct + '%';
+        if (state.game.fuseExpired) {
+          label.textContent = 'انتهى!';
+          label.className = 'fuse-time expired';
+        } else {
+          label.textContent = (state.game.fuseMs / 1000).toFixed(1) + 's';
+          label.className = 'fuse-time';
+        }
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          stopFuse();
+        }
+      });
+
+      /* =====================================================================
+         PERSISTENCE & THEME
+         ===================================================================== */
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        safeWrite(STORAGE_KEYS.theme, state.theme);
+        renderTopbar();
+      }
+
+      function persistMistakes() {
+        safeWrite(STORAGE_KEYS.mistakesIds, Array.from(state.mistakesIds));
+      }
+
+      function secBadgeHtml(secKey, sub) {
+        const s = SECTIONS[secKey];
+        return '<span class="sec-badge ' + s.cls + '">' + ltr(s.label + (sub ? ' · ' + sub : '')) + '</span>';
+      }
+
+      /* =====================================================================
+         TOPBAR & NAVIGATION
+         ===================================================================== */
+      function renderTopbar() {
+        const isDark = state.theme === 'dark';
+        const themeIcon = isDark ? '☀️' : '🌙';
+        const themeLabel = isDark ? 'التبديل للوضع الفاتح' : 'التبديل للوضع الداكن';
+
+        if (state.view === 'hub') {
+          els.topbarStart.innerHTML =
+            '<div class="brand">' +
+              '<span class="brand-icon" aria-hidden="true">' +
+                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none">' +
+                  '<rect x="4" y="5" width="6" height="3" rx="1" fill="#FFFFFF" opacity="0.9"/>' +
+                  '<rect x="14" y="5" width="6" height="3" rx="1" fill="#FFFFFF" opacity="0.9"/>' +
+                  '<rect x="2" y="8" width="20" height="12" rx="2.5" fill="#FFFFFF"/>' +
+                  '<rect x="6" y="12" width="12" height="4" rx="1" fill="#0F4C5C"/>' +
+                '</svg>' +
+              '</span>' +
+              '<span>' + ltr('Biochem Lego Lab — MED26') + '</span>' +
+            '</div>';
+
+          els.topbarEnd.innerHTML =
+            '<button type="button" class="theme-btn" id="themeToggle" aria-label="' + themeLabel + '" title="' + themeLabel + '">' + themeIcon + '</button>';
+        } else {
+          const titleMap = {
+            pathway: '🧱 ' + ltr('Lego Pathway Lab'),
+            clue: '🎯 ' + ltr('Clue Shot'),
+            mistakes: '🔁 مراجعة أخطاءك'
+          };
+          const showFuse = state.game.mode === 'clue' || (state.game.mode === 'mistakes' && state.game.phase === 'active' && state.game.pool[state.game.index] && state.game.pool[state.game.index].kind === 'clue');
+
+          els.topbarStart.innerHTML =
+            '<button type="button" class="home-back-btn" id="homeBackBtn">🏠 الرئيسية</button>' +
+            '<span class="mode-bar-title">' + titleMap[state.game.mode] + '</span>';
+
+          els.topbarEnd.innerHTML =
+            (showFuse
+              ? '<button type="button" class="fuse-toggle" id="fuseToggleBtn" aria-pressed="' + (state.game.fuseOn ? 'true' : 'false') + '">⏱️ وضع السرعة ' + ltr('5s') + '</button>'
+              : '') +
+            '<button type="button" class="theme-btn" id="themeToggle" aria-label="' + themeLabel + '" title="' + themeLabel + '">' + themeIcon + '</button>';
+        }
+      }
+
+      function goHome() {
+        stopFuse();
+        clearLock();
+        state.view = 'hub';
+        els.viewHub.classList.add('active');
+        els.viewGame.classList.remove('active');
+        renderTopbar();
+        renderHub();
+      }
+
+      function openMode(mode) {
+        stopFuse();
+        clearLock();
+        state.view = 'game';
+        state.game.mode = mode;
+        state.game.phase = 'setup';
+        state.game.section = 'all';
+        state.game.length = mode === 'mistakes' ? 'all' : '15';
+        els.viewHub.classList.remove('active');
+        els.viewGame.classList.add('active');
+        renderTopbar();
+        renderGameView();
+      }
+
+      /* =====================================================================
+         VIEW 1: CLEAN 2-CARD HOME HUB + CONDITIONAL MISTAKES PILL
+         ===================================================================== */
+      function renderHub() {
+        const pathwayCount = LEGO_CARDS.length * 2;
+        const clueCount = CLUE_CARDS.length;
+
+        els.heroGrid.innerHTML =
+          '<button type="button" class="lego-hero-card card-pathway" data-open-mode="pathway">' +
+            '<div class="hero-card-top">' +
+              '<h2 class="hero-card-title"><span>🧱</span>' + ltr('Lego Pathway Lab') + '</h2>' +
+              '<span class="hero-pill">' + pathwayCount + ' تحدّي</span>' +
+            '</div>' +
+            '<p class="hero-card-desc">اسحب الإنزيم وتوقّع وش يرتفع ووش ينقص، أو ركّب القطعة المكسورة بيدك.. تفهم المسار بدون حفظ أعمى.</p>' +
+            '<span class="hero-cta-hint">ادخل الساحة ←</span>' +
+          '</button>' +
+
+          '<button type="button" class="lego-hero-card card-clue" data-open-mode="clue">' +
+            '<div class="hero-card-top">' +
+              '<h2 class="hero-card-title"><span>🎯</span>' + ltr('Clue Shot') + '</h2>' +
+              '<span class="hero-pill">' + clueCount + ' بصمة</span>' +
+            '</div>' +
+            '<p class="hero-card-desc">اختبار سريع على كلمات الـ ' + ltr('KEY EXAM') + ' اللي بملخص الأمراض.. اصيد المرض من بصمته، ولو البصمة مشتركة اطلب الثانية قبل تطيح بالفخ.</p>' +
+            '<span class="hero-cta-hint">ادخل الساحة ←</span>' +
+          '</button>';
+
+        if (state.mistakesIds.size > 0) {
+          els.mistakesBar.innerHTML =
+            '<button type="button" class="mistakes-pill-btn" id="openMistakesBtn">🔁 راجع أخطاءك (' + state.mistakesIds.size + ')</button>';
+        } else {
+          els.mistakesBar.innerHTML = '';
+        }
+      }
+
+      /* =====================================================================
+         VIEW 2: GAME SETUP, ACTIVE STAGE & SUMMARY
+         ===================================================================== */
+      function getModePool(mode) {
+        if (mode === 'pathway') return buildPathwayPool();
+        if (mode === 'clue') return buildCluePool();
+        if (mode === 'mistakes') {
+          const master = buildMasterMap();
+          const list = [];
+          state.mistakesIds.forEach(function (id) {
+            if (master.has(id)) list.push(master.get(id));
+          });
+          return list;
+        }
+        return [];
+      }
+
+      function resetQuestionTurnState() {
+        state.game.answered = false;
+        state.game.outcome = null;
+        state.game.selectedOpt = null;
+        state.game.pickUp = null;
+        state.game.pickDown = null;
+        state.game.clue2Shown = false;
+        state.game.fuseExpired = false;
+        state.game.fuseMs = 5000;
+      }
+
+      function startGameRun() {
+        stopFuse();
+        clearLock();
+        const base = getModePool(state.game.mode);
+        const filtered = state.game.section === 'all'
+          ? base
+          : base.filter(function (x) { return x.section === state.game.section; });
+        if (!filtered.length) return;
+
+        let ordered;
+        if (state.game.mode === 'pathway') {
+          /* Alternate Mechanic A (crash) and Mechanic B (snap) for maximum engagement */
+          const crashes = shuffleArray(filtered.filter(function (x) { return x.kind === 'crash'; }));
+          const snaps = shuffleArray(filtered.filter(function (x) { return x.kind === 'snap'; }));
+          ordered = [];
+          const maxLen = Math.max(crashes.length, snaps.length);
+          for (let i = 0; i < maxLen; i++) {
+            if (i < crashes.length) ordered.push(crashes[i]);
+            if (i < snaps.length) ordered.push(snaps[i]);
+          }
+        } else {
+          ordered = shuffleArray(filtered);
+        }
+
+        const cap = state.game.length === '10' ? 10 : state.game.length === '15' ? 15 : ordered.length;
+        state.game.pool = ordered.slice(0, cap).map(materializeItem);
+        state.game.totalInitial = state.game.pool.length;
+        state.game.index = 0;
+        state.game.score = 0;
+        state.game.phase = 'active';
+        state.game.sectionStats = {
+          carbs: { ok: 0, total: 0 },
+          lipids: { ok: 0, total: 0 },
+          protein: { ok: 0, total: 0 },
+          dna: { ok: 0, total: 0 }
+        };
+        resetQuestionTurnState();
+        renderTopbar();
+        renderGameView();
+        startFuse();
+      }
+
+      function renderSetup() {
+        const base = getModePool(state.game.mode);
+        const counts = { all: base.length, carbs: 0, lipids: 0, protein: 0, dna: 0 };
+        base.forEach(function (item) { counts[item.section] += 1; });
+
+        if (state.game.section !== 'all' && counts[state.game.section] === 0) {
+          state.game.section = 'all';
+        }
+
+        const filteredCount = counts[state.game.section];
+        const runCount = state.game.length === '10'
+          ? Math.min(10, filteredCount)
+          : state.game.length === '15'
+            ? Math.min(15, filteredCount)
+            : filteredCount;
+
+        const secOrder = [
+          { key: 'all', label: 'الكل', isAr: true },
+          { key: 'carbs', label: 'Carbs', isAr: false },
+          { key: 'lipids', label: 'Lipids', isAr: false },
+          { key: 'protein', label: 'Protein', isAr: false },
+          { key: 'dna', label: 'DNA', isAr: false }
+        ];
+
+        const secHtml = secOrder.map(function (s) {
+          const active = state.game.section === s.key ? ' active' : '';
+          const dis = counts[s.key] === 0 ? ' disabled' : '';
+          return (
+            '<button type="button" class="sel-pill' + active + '" data-sec="' + s.key + '"' + dis + '>' +
+              (s.isAr ? s.label : ltr(s.label)) + ' <span class="cnt">' + counts[s.key] + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        const lenHtml = [
+          { key: '10', label: '10' },
+          { key: '15', label: '15' },
+          { key: 'all', label: 'الكل (' + filteredCount + ')' }
+        ].map(function (l) {
+          const active = state.game.length === l.key ? ' active' : '';
+          return '<button type="button" class="sel-pill' + active + '" data-len="' + l.key + '">' + l.label + '</button>';
+        }).join('');
+
+        const titles = {
+          pathway: '🧱 ' + ltr('Lego Pathway Lab'),
+          clue: '🎯 ' + ltr('Clue Shot'),
+          mistakes: '🔁 راجع أخطاءك'
+        };
+        const descs = {
+          pathway: 'يتبدّل بين توقّع الانهيار (ارفع ونقّص القطع بيدك) وتركيب القطعة المكسورة في مكانها.',
+          clue: 'اصيد المرض من بصمته.. وزر «أحتاج بصمة ثانية» موجود دايم عشان تختبر نفسك صح.',
+          mistakes: 'كل سؤال فاتك بأي ساحة يتجمّع هنا، وأول ما تجيبه صح ينشال تلقائي.'
+        };
+        const ctaCls = state.game.mode === 'clue' ? 'btn-3d burgundy' : 'btn-3d primary';
+
+        els.gameRoot.innerHTML =
+          '<div class="panel-card">' +
+            '<div>' +
+              '<h1 class="setup-title">' + titles[state.game.mode] + '</h1>' +
+              '<p class="setup-desc">' + descs[state.game.mode] + '</p>' +
+            '</div>' +
+
+            '<div class="setup-group">' +
+              '<span class="setup-label">القسم</span>' +
+              '<div class="pill-row">' + secHtml + '</div>' +
+            '</div>' +
+
+            '<div class="setup-group">' +
+              '<span class="setup-label">عدد الأسئلة</span>' +
+              '<div class="pill-row">' + lenHtml + '</div>' +
+            '</div>' +
+
+            '<div class="setup-footer">' +
+              (state.game.mode === 'mistakes' && state.mistakesIds.size > 0
+                ? '<button type="button" class="btn-3d danger-soft" id="clearMistakesBtn">مسح الأخطاء (' + state.mistakesIds.size + ')</button>'
+                : '<span></span>') +
+              '<button type="button" class="' + ctaCls + '" id="startRunBtn"' + (runCount === 0 ? ' disabled' : '') + '>' +
+                (runCount > 0 ? '▶ ابدأ الجولة (' + runCount + ')' : 'لا توجد أسئلة متاحة') +
+              '</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      /* =====================================================================
+         MECHANIC A (CRASH), MECHANIC B (SNAP), AND CLUE SHOT HANDLERS
+         ===================================================================== */
+      function toggleCrashBrick(side) {
+        if (state.game.answered || state.locked) return;
+        const prop = side === 'up' ? 'pickUp' : 'pickDown';
+        state.game[prop] = state.game[prop] === 'high' ? 'low' : 'high';
+        renderActiveQuestion();
+      }
+
+      function runCrashPathway() {
+        if (state.game.answered || state.locked) return;
+        if (!state.game.pickUp || !state.game.pickDown) return;
+
+        lockBriefly(360);
+        const cur = state.game.pool[state.game.index];
+        const ok = state.game.pickUp === cur.card.expectUp && state.game.pickDown === cur.card.expectDown;
+
+        state.game.answered = true;
+        state.game.outcome = ok ? 'ok' : 'err';
+        state.game.sectionStats[cur.section].total += 1;
+
+        if (ok) {
+          state.game.score += 1;
+          state.game.sectionStats[cur.section].ok += 1;
+          if (state.mistakesIds.has(cur.id)) {
+            state.mistakesIds.delete(cur.id);
+            persistMistakes();
+          }
+        } else {
+          state.mistakesIds.add(cur.id);
+          persistMistakes();
+        }
+        renderActiveQuestion();
+      }
+
+      function snapJointBrick(optIdx) {
+        if (state.game.answered || state.locked) return;
+        lockBriefly(360);
+
+        const cur = state.game.pool[state.game.index];
+        const ok = optIdx === cur.answer;
+
+        state.game.answered = true;
+        state.game.selectedOpt = optIdx;
+        state.game.outcome = ok ? 'ok' : 'err';
+        state.game.sectionStats[cur.section].total += 1;
+
+        if (ok) {
+          state.game.score += 1;
+          state.game.sectionStats[cur.section].ok += 1;
+          if (state.mistakesIds.has(cur.id)) {
+            state.mistakesIds.delete(cur.id);
+            persistMistakes();
+          }
+        } else {
+          state.mistakesIds.add(cur.id);
+          persistMistakes();
+        }
+        renderActiveQuestion();
+      }
+
+      function requestSecondClue() {
+        if (state.game.answered || state.locked) return;
+        const cur = state.game.pool[state.game.index];
+        if (!cur || cur.kind !== 'clue' || state.game.clue2Shown) return;
+
+        if (cur.clue.isShared) {
+          /* CORRECT tactical call on a SHARED clue: drop decisive 2nd clue */
+          lockBriefly(220);
+          state.game.clue2Shown = true;
+          stopFuse();
+          renderActiveQuestion();
+          if (state.game.fuseOn) startFuse();
+        } else {
+          /* MISS on a UNIQUE clue */
+          stopFuse();
+          lockBriefly(320);
+          state.game.answered = true;
+          state.game.outcome = 'unneeded-clue';
+          state.game.sectionStats[cur.section].total += 1;
+          state.mistakesIds.add(cur.id);
+          persistMistakes();
+          renderActiveQuestion();
+        }
+      }
+
+      function answerClueChoice(optIdx) {
+        if (state.game.answered || state.locked) return;
+        stopFuse();
+        lockBriefly(320);
+
+        const cur = state.game.pool[state.game.index];
+        const ok = optIdx === cur.answer;
+
+        state.game.answered = true;
+        state.game.selectedOpt = optIdx;
+        state.game.sectionStats[cur.section].total += 1;
+
+        if (ok && state.game.fuseOn && state.game.fuseExpired) {
+          /* Right but slow -> recycle card to the end of the run */
+          state.game.outcome = 'slow';
+          const master = buildMasterMap();
+          if (master.has(cur.id)) {
+            state.game.pool.push(materializeItem(master.get(cur.id)));
+          }
+        } else if (ok) {
+          state.game.outcome = 'ok';
+          state.game.score += 1;
+          state.game.sectionStats[cur.section].ok += 1;
+          if (state.mistakesIds.has(cur.id)) {
+            state.mistakesIds.delete(cur.id);
+            persistMistakes();
+          }
+        } else {
+          state.game.outcome = 'err';
+          state.mistakesIds.add(cur.id);
+          persistMistakes();
+        }
+        renderActiveQuestion();
+      }
+
+      function nextQuestion() {
+        if (state.locked) return;
+        stopFuse();
+        state.game.index += 1;
+        if (state.game.index >= state.game.pool.length) {
+          state.game.phase = 'summary';
+          renderTopbar();
+          renderGameView();
+          return;
+        }
+        resetQuestionTurnState();
+        renderTopbar();
+        renderActiveQuestion();
+        startFuse();
+      }
+
+      /* =====================================================================
+         ACTIVE QUESTION RENDERER
+         ===================================================================== */
+      function renderActiveQuestion() {
+        const cur = state.game.pool[state.game.index];
+        const total = state.game.pool.length;
+        const answered = state.game.answered;
+        const pct = Math.round(((state.game.index + (answered ? 1 : 0)) / total) * 100);
+
+        let kindArabic = 'توقّع الانهيار';
+        if (cur.kind === 'snap') kindArabic = 'ركّب القطعة المكسورة';
+        if (cur.kind === 'clue') kindArabic = 'Clue Shot';
+
+        let bodyHtml = '';
+        let revealHtml = '';
+
+        /* ---------- MECHANIC A: PREDICT THE CRASH ---------- */
+        if (cur.kind === 'crash') {
+          const c = cur.card;
+          const upWrong = answered && state.game.pickUp !== c.expectUp;
+          const downWrong = answered && state.game.pickDown !== c.expectDown;
+
+          function brickClasses(side, pick, expected, wasWrong) {
+            let cls = 'toggle-brick';
+            if (!answered) {
+              if (pick === 'high') cls += ' pick-high';
+              if (pick === 'low') cls += ' pick-low';
+            } else {
+              cls += expected === 'high' ? ' lego-tower' : ' lego-rubble';
+              if (wasWrong) cls += ' brick-flipped';
+            }
+            return cls;
+          }
+
+          function chipHtml(pick, expected, wasWrong) {
+            if (!answered) {
+              if (pick === 'high') return '<span class="state-chip is-high">' + ltr('High') + ' (يرتفع)</span>';
+              if (pick === 'low') return '<span class="state-chip is-low">' + ltr('Low') + ' (ينقص)</span>';
+              return '<span class="state-chip">اضغط لتحديد ' + ltr('High / Low') + '</span>';
+            }
+            const trueLbl = expected === 'high' ? ltr('High') + ' (يرتفع)' : ltr('Low') + ' (ينقص)';
+            if (wasWrong) {
+              return '<span class="state-chip is-fixed">الصح: ' + trueLbl + '</span>';
+            }
+            return '<span class="state-chip ' + (expected === 'high' ? 'is-high' : 'is-low') + '">✓ ' + trueLbl + '</span>';
+          }
+
+          const readyToRun = Boolean(state.game.pickUp && state.game.pickDown);
+
+          bodyHtml =
+            '<p class="prompt-heading">الإنزيم انكسر! اضغط على القطعتين وحدّد وش يرتفع ووش ينقص:</p>' +
+            '<div class="lego-stage">' +
+              '<div class="popped-defect">' +
+                '<div class="popped-tag">✂ ' + ltr('DEFECT') + '</div>' +
+                '<div class="popped-name" dir="ltr">' + ltr(c.enzyme + ' — ' + c.disease) + '</div>' +
+              '</div>' +
+
+              '<div class="pathway-row two-col">' +
+                '<button type="button" class="' + brickClasses('up', state.game.pickUp, c.expectUp, upWrong) + '" data-toggle-side="up"' + (answered ? ' disabled' : '') + '>' +
+                  '<span class="brick-role">' + ltr('Upstream') + '</span>' +
+                  '<span class="brick-chem">' + ltr(answered ? c.upstream : c.substrate) + '</span>' +
+                  chipHtml(state.game.pickUp, c.expectUp, upWrong) +
+                '</button>' +
+
+                '<div class="broken-gap" aria-hidden="true">✕</div>' +
+
+                '<button type="button" class="' + brickClasses('down', state.game.pickDown, c.expectDown, downWrong) + '" data-toggle-side="down"' + (answered ? ' disabled' : '') + '>' +
+                  '<span class="brick-role">' + ltr('Downstream') + '</span>' +
+                  '<span class="brick-chem">' + ltr(answered ? c.downstream : c.product) + '</span>' +
+                  chipHtml(state.game.pickDown, c.expectDown, downWrong) +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+
+            (!answered
+              ? '<button type="button" class="btn-3d run-btn" id="runPathwayBtn"' + (readyToRun ? '' : ' disabled') + '>▶ شغّل المسار</button>'
+              : '');
+
+          if (answered) {
+            revealHtml =
+              '<div class="reveal-meta-row">' +
+                '<span class="reveal-disease">' + ltr(c.disease) + '</span>' +
+                '<span class="key-pill">' + ltr('KEY EXAM: ' + c.key_exam) + '</span>' +
+                (c.plate ? '<span class="mini-plate">' + ltr(c.plate) + '</span>' : '') +
+              '</div>' +
+              '<p class="twin-diff-line"><span class="twin-diff-tag">الفرق الحاسم:</span>' + ltr(c.twinDiff) + '</p>';
+          }
+        }
+
+        /* ---------- MECHANIC B: SNAP THE BROKEN JOINT ---------- */
+        else if (cur.kind === 'snap') {
+          const c = cur.card;
+          const leftIsHigh = c.expectUp === 'high';
+          const rightIsHigh = c.expectDown === 'high';
+          const recessCls = 'joint-recess' + (answered ? (state.game.outcome === 'ok' ? ' snapped-ok' : ' snapped-err') : '');
+          const recessContent = answered
+            ? '<span class="brick-role">' + ltr(state.game.outcome === 'ok' ? 'SNAPPED' : 'DEFECT') + '</span><span class="brick-chem">' + ltr(c.enzyme) + '</span>'
+            : '<span class="brick-role">' + ltr('EMPTY JOINT') + '</span><span class="brick-chem" style="font-size:1.3rem;">?</span>';
+
+          const trayHtml = cur.options.map(function (optText, idx) {
+            let cls = 'tray-brick';
+            if (answered) {
+              if (idx === cur.answer) cls += ' correct';
+              else if (idx === state.game.selectedOpt) cls += ' wrong';
+            }
+            return (
+              '<button type="button" class="' + cls + '" data-snap-idx="' + idx + '"' + (answered ? ' disabled' : '') + '>' +
+                ltr(optText) +
+              '</button>'
+            );
+          }).join('');
+
+          bodyHtml =
+            '<p class="prompt-heading">شوف التراكم والنقص.. أي قطعة إنزيم تركب في المفصل المكسور؟</p>' +
+            '<div class="lego-stage">' +
+              '<div class="pathway-row">' +
+                '<div class="static-brick ' + (leftIsHigh ? 'lego-tower' : 'lego-rubble') + '">' +
+                  '<span class="brick-role">' + ltr(leftIsHigh ? 'HIGH BUILDUP' : 'LOW DEFICIT') + '</span>' +
+                  '<span class="brick-chem">' + ltr(c.upstream) + '</span>' +
+                '</div>' +
+
+                '<div class="flow-arrow" aria-hidden="true"></div>' +
+
+                '<div class="' + recessCls + '">' + recessContent + '</div>' +
+
+                '<div class="flow-arrow" aria-hidden="true"></div>' +
+
+                '<div class="static-brick ' + (rightIsHigh ? 'lego-tower' : 'lego-rubble') + '">' +
+                  '<span class="brick-role">' + ltr(rightIsHigh ? 'HIGH BUILDUP' : 'LOW DEFICIT') + '</span>' +
+                  '<span class="brick-chem">' + ltr(c.downstream) + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="tray-grid">' + trayHtml + '</div>';
+
+          if (answered) {
+            revealHtml =
+              '<div class="reveal-meta-row">' +
+                '<span class="reveal-disease">' + ltr(c.disease) + '</span>' +
+                '<span class="key-pill">' + ltr('KEY EXAM: ' + c.key_exam) + '</span>' +
+                (c.plate ? '<span class="mini-plate">' + ltr(c.plate) + '</span>' : '') +
+              '</div>' +
+              '<p class="twin-diff-line"><span class="twin-diff-tag">الفرق الحاسم:</span>' + ltr(c.twinDiff) + '</p>';
+          }
+        }
+
+        /* ---------- MODE 2: CLUE SHOT ---------- */
+        else if (cur.kind === 'clue') {
+          const cl = cur.clue;
+          const showClue2 = state.game.clue2Shown || (answered && cl.isShared && cl.clue2);
+
+          const choicesHtml = cur.options.map(function (optText, idx) {
+            let cls = 'choice-btn';
+            if (answered) {
+              if (idx === cur.answer) cls += ' correct';
+              else if (idx === state.game.selectedOpt) cls += ' wrong';
+            }
+            return (
+              '<button type="button" class="' + cls + '" data-clue-idx="' + idx + '"' + (answered ? ' disabled' : '') + '>' +
+                ltr(optText) +
+              '</button>'
+            );
+          }).join('');
+
+          bodyHtml =
+            '<div class="fuse-wrap' + (state.game.fuseOn ? ' show' : '') + '">' +
+              '<div class="fuse-track"><div class="fuse-fill" id="fuseFill"></div></div>' +
+              '<span class="fuse-time" id="fuseTime">' + (state.game.fuseMs / 1000).toFixed(1) + 's</span>' +
+            '</div>' +
+
+            '<div class="clue-hero-box">' +
+              '<span class="clue-tag">' + ltr('KEY EXAM CLUE') + '</span>' +
+              '<div class="clue-main-text">' + ltr(cl.clue1) + '</div>' +
+              (showClue2
+                ? '<div class="clue2-drop">' +
+                    '<span class="clue2-label">' + (state.game.clue2Shown && !answered ? '✓ اختيار ذكي! هذي البصمة الثانية الحاسمة:' : 'البصمة الثانية الحاسمة:') + '</span>' +
+                    '<span class="clue2-text">' + ltr(cl.clue2) + '</span>' +
+                  '</div>'
+                : '') +
+            '</div>' +
+
+            '<button type="button" class="need-clue-btn" id="needClueBtn"' + (answered || state.game.clue2Shown ? ' disabled' : '') + '>' +
+              (state.game.clue2Shown ? '✓ تم فتح البصمة الثانية — اختر الإجابة الآن' : '🔍 أحتاج بصمة ثانية') +
+            '</button>' +
+
+            '<div class="choice-list">' + choicesHtml + '</div>';
+
+          if (answered) {
+            const missed = state.game.outcome === 'err' || state.game.outcome === 'unneeded-clue';
+            const snapHtml =
+              '<div class="mini-snap">' +
+                '<div class="mini-part up">' + ltr(cl.snap[0]) + '</div>' +
+                '<div class="mini-arrow" aria-hidden="true"></div>' +
+                '<div class="mini-part mid">✕ ' + ltr(cl.snap[1]) + '</div>' +
+                '<div class="mini-arrow" aria-hidden="true"></div>' +
+                '<div class="mini-part down">' + ltr(cl.snap[2]) + '</div>' +
+              '</div>';
+
+            const twinFlashHtml = missed
+              ? '<div class="twin-flash">' +
+                  '<div class="twin-box target-box">' +
+                    '<span class="twin-box-lbl">✓ الإجابة الصحيحة</span>' +
+                    '<span class="twin-box-name">' + ltr(cl.target) + '</span>' +
+                  '</div>' +
+                  '<div class="twin-box foil-box">' +
+                    '<span class="twin-box-lbl">⚡ التوأم الأقرب (انتبه منه)</span>' +
+                    '<span class="twin-box-name">' + ltr(cl.closestTwin) + '</span>' +
+                  '</div>' +
+                '</div>'
+              : '';
+
+            revealHtml =
+              twinFlashHtml +
+              snapHtml +
+              '<p class="twin-diff-line"><span class="twin-diff-tag">الفرق الحاسم:</span>' + ltr(cl.twinDiff) + '</p>';
+          }
+        }
+
+        /* Verdict Banner Text */
+        let verdictCls = 'is-ok';
+        let verdictText = 'كفو! ركبت صح';
+        if (state.game.outcome === 'ok' && cur.kind === 'clue') {
+          verdictText = 'كفو! صدتها صح';
+        } else if (state.game.outcome === 'err') {
+          verdictCls = 'is-err';
+          verdictText = 'راحت عليك.. حفظناها لك بالأخطاء';
+        } else if (state.game.outcome === 'unneeded-clue') {
+          verdictCls = 'is-err';
+          verdictText = 'ما تحتاج! ذي بصمة حاسمة لحالها — حفظناها لك بالأخطاء';
+        } else if (state.game.outcome === 'slow') {
+          verdictCls = 'is-slow';
+          verdictText = 'صح بس بطيء! بنرجّعها لك بآخر الجولة';
+        }
+
+        const isLast = state.game.index === total - 1;
+
+        els.gameRoot.innerHTML =
+          '<article class="panel-card">' +
+            '<div class="game-meta">' +
+              '<div class="meta-group">' +
+                secBadgeHtml(cur.section, cur.kind === 'clue' ? cur.clue.chapter : cur.card.chapter) +
+                '<span class="mini-plate">' + (cur.kind === 'clue' ? ltr(kindArabic) : kindArabic) + '</span>' +
+              '</div>' +
+              '<span class="progress-label">سؤال ' + (state.game.index + 1) + ' / ' + total + ' &middot; صح ' + state.game.score + '</span>' +
+            '</div>' +
+
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+
+            bodyHtml +
+
+            '<div class="reveal-strip' + (answered ? ' show' : '') + '">' +
+              '<div class="verdict-banner ' + verdictCls + '"><span>' + verdictText + '</span></div>' +
+              revealHtml +
+              '<div class="next-row">' +
+                '<button type="button" class="btn-3d primary" id="nextQBtn">' + (isLast ? 'عرض النتيجة ←' : 'السؤال التالي ←') + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+
+        if (cur.kind === 'clue' && state.game.fuseOn) {
+          updateFuseDom();
+        }
+      }
+
+      function renderSummary() {
+        const total = state.game.totalInitial || state.game.pool.length;
+        const pct = total ? Math.round((state.game.score / total) * 100) : 0;
+
+        const tiles = Object.keys(SECTIONS).map(function (k) {
+          const st = state.game.sectionStats[k];
+          if (!st || st.total === 0) return '';
+          return '<div class="stat-tile">' + secBadgeHtml(k, '') + '<div style="margin-top:6px;">' + st.ok + ' / ' + st.total + '</div></div>';
+        }).join('');
+
+        const msg = pct >= 85
+          ? 'وحش! مستواك بالبايو جاهز للفاينل'
+          : pct >= 60
+            ? 'شغل ممتاز.. راجع الأخطاء وبتقفلها كاملة'
+            : 'بداية حلوة! راجع الأخطاء وبتثبت معك المسارات بسرعة';
+
+        els.gameRoot.innerHTML =
+          '<div class="panel-card summary-box">' +
+            '<p class="score-num">' + state.game.score + ' / ' + total + ' (' + pct + '%)</p>' +
+            '<p class="summary-sub">' + msg + '</p>' +
+            '<div class="summary-stats">' + tiles + '</div>' +
+            '<div class="summary-actions">' +
+              (state.mistakesIds.size > 0
+                ? '<button type="button" class="btn-3d danger-soft" id="summaryMistakesBtn">🔁 راجع أخطاءك (' + state.mistakesIds.size + ')</button>'
+                : '') +
+              '<button type="button" class="btn-3d primary" id="summaryAgainBtn">▶ جولة جديدة</button>' +
+              '<button type="button" class="btn-3d" id="summaryHomeBtn">🏠 الرئيسية</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderGameView() {
+        if (state.game.phase === 'setup') renderSetup();
+        else if (state.game.phase === 'active') renderActiveQuestion();
+        else renderSummary();
+      }
+
+      /* =====================================================================
+         EVENT DELEGATION
+         ===================================================================== */
+      document.querySelector('.topbar').addEventListener('click', function (e) {
+        if (e.target.closest('#themeToggle')) {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+          return;
+        }
+        if (e.target.closest('#homeBackBtn')) {
+          goHome();
+          return;
+        }
+        if (e.target.closest('#fuseToggleBtn')) {
+          state.game.fuseOn = !state.game.fuseOn;
+          stopFuse();
+          renderTopbar();
+          if (state.game.phase === 'active') {
+            state.game.fuseMs = 5000;
+            state.game.fuseExpired = false;
+            renderActiveQuestion();
+            if (state.game.fuseOn && !state.game.answered) {
+              startFuse();
+            }
+          }
+        }
+      });
+
+      els.heroGrid.addEventListener('click', function (e) {
+        const card = e.target.closest('[data-open-mode]');
+        if (!card) return;
+        openMode(card.dataset.openMode);
+      });
+
+      els.mistakesBar.addEventListener('click', function (e) {
+        if (e.target.closest('#openMistakesBtn')) {
+          openMode('mistakes');
+        }
+      });
+
+      els.gameRoot.addEventListener('click', function (e) {
+        const secPill = e.target.closest('[data-sec]');
+        if (secPill && !secPill.disabled) {
+          state.game.section = secPill.dataset.sec;
+          renderSetup();
+          return;
+        }
+
+        const lenPill = e.target.closest('[data-len]');
+        if (lenPill) {
+          state.game.length = lenPill.dataset.len;
+          renderSetup();
+          return;
+        }
+
+        if (e.target.closest('#startRunBtn')) {
+          startGameRun();
+          return;
+        }
+
+        if (e.target.closest('#clearMistakesBtn')) {
+          state.mistakesIds.clear();
+          persistMistakes();
+          renderSetup();
+          return;
+        }
+
+        const toggleBrick = e.target.closest('[data-toggle-side]');
+        if (toggleBrick && !toggleBrick.disabled) {
+          toggleCrashBrick(toggleBrick.dataset.toggleSide);
+          return;
+        }
+
+        if (e.target.closest('#runPathwayBtn')) {
+          runCrashPathway();
+          return;
+        }
+
+        const snapBtn = e.target.closest('[data-snap-idx]');
+        if (snapBtn && !snapBtn.disabled) {
+          snapJointBrick(parseInt(snapBtn.dataset.snapIdx, 10));
+          return;
+        }
+
+        if (e.target.closest('#needClueBtn')) {
+          requestSecondClue();
+          return;
+        }
+
+        const clueChoice = e.target.closest('[data-clue-idx]');
+        if (clueChoice && !clueChoice.disabled) {
+          answerClueChoice(parseInt(clueChoice.dataset.clueIdx, 10));
+          return;
+        }
+
+        if (e.target.closest('#nextQBtn')) {
+          nextQuestion();
+          return;
+        }
+
+        if (e.target.closest('#summaryMistakesBtn')) {
+          openMode('mistakes');
+          return;
+        }
+
+        if (e.target.closest('#summaryAgainBtn')) {
+          state.game.phase = 'setup';
+          renderTopbar();
+          renderSetup();
+          return;
+        }
+
+        if (e.target.closest('#summaryHomeBtn')) {
+          goHome();
+        }
+      });
+
+      /* Keyboard shortcuts (1-4 to pick in Snap/Clue, Enter for Next/Run) */
+      document.addEventListener('keydown', function (e) {
+        if (state.view !== 'game' || state.game.phase !== 'active' || state.locked) return;
+        const cur = state.game.pool[state.game.index];
+        if (!cur) return;
+
+        if (state.game.answered && e.key === 'Enter') {
+          nextQuestion();
+          return;
+        }
+
+        if (!state.game.answered && cur.kind === 'crash' && e.key === 'Enter') {
+          if (state.game.pickUp && state.game.pickDown) runCrashPathway();
+          return;
+        }
+
+        if (!state.game.answered && (cur.kind === 'snap' || cur.kind === 'clue') && e.key >= '1' && e.key <= '4') {
+          const idx = parseInt(e.key, 10) - 1;
+          if (idx < cur.options.length) {
+            if (cur.kind === 'snap') snapJointBrick(idx);
+            else answerClueChoice(idx);
+          }
+        }
+      });
+
+      /* =====================================================================
+         BOOT
+         ===================================================================== */
+      applyTheme();
+      renderHub();
+    })();
+  </script>
+</body>
+</html>
