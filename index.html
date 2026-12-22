@@ -674,16 +674,14 @@
     }
 
     .sel-pill.active[data-sec="all"],
-    .sel-pill.active[data-psec="all"],
-    .sel-pill.active[data-len] {
+    .sel-pill.active[data-psec="all"] {
       background: var(--text);
       color: var(--surface);
       border-color: var(--text);
     }
 
     .sel-pill.active[data-sec="all"] .cnt,
-    .sel-pill.active[data-psec="all"] .cnt,
-    .sel-pill.active[data-len] .cnt {
+    .sel-pill.active[data-psec="all"] .cnt {
       background: rgba(255, 255, 255, 0.22);
       border-color: transparent;
       color: inherit;
@@ -697,7 +695,7 @@
     .sel-pill.active[data-psec="protein"] { background: var(--protein); color: #FFF; border-color: var(--protein); }
     .sel-pill.active[data-sec="dna"],
     .sel-pill.active[data-psec="dna"] { background: var(--dna); color: #FFF; border-color: var(--dna); }
-    .sel-pill.active:not([data-sec="all"]):not([data-psec="all"]):not([data-len]) .cnt {
+    .sel-pill.active:not([data-sec="all"]):not([data-psec="all"]) .cnt {
       background: rgba(255, 255, 255, 0.24);
       border-color: transparent;
       color: #FFFFFF;
@@ -2555,7 +2553,6 @@
           mode: 'clue',        /* 'clue' | 'mistakes' */
           phase: 'setup',      /* 'setup' | 'active' | 'summary' */
           section: 'all',
-          length: 'all',
           pool: [],
           index: 0,
           score: 0,
@@ -3194,7 +3191,6 @@
         state.clue.mode = mode;
         state.clue.phase = 'setup';
         state.clue.section = 'all';
-        state.clue.length = 'all';
         setActiveView('clue');
         renderClueView();
       }
@@ -3233,9 +3229,8 @@
         if (!filtered.length) return;
 
         const shuffled = shuffleArray(filtered);
-        const cap = state.clue.length === '10' ? 10 : state.clue.length === '15' ? 15 : shuffled.length;
 
-        state.clue.pool = shuffled.slice(0, cap).map(materializeClue);
+        state.clue.pool = shuffled.map(materializeClue);
         state.clue.phase = 'active';
         state.clue.index = 0;
         state.clue.score = 0;
@@ -3298,11 +3293,7 @@
         }
 
         const filteredCount = counts[state.clue.section];
-        const runCount = state.clue.length === '10'
-          ? Math.min(10, filteredCount)
-          : state.clue.length === '15'
-            ? Math.min(15, filteredCount)
-            : filteredCount;
+        const runCount = filteredCount;
 
         const secOrder = [
           { key: 'all', label: 'الكل', isAr: true },
@@ -3322,15 +3313,6 @@
           );
         }).join('');
 
-        const lenHtml = [
-          { key: '10', label: '10' },
-          { key: '15', label: '15' },
-          { key: 'all', label: 'الكل (' + filteredCount + ')' }
-        ].map(function (l) {
-          const active = state.clue.length === l.key ? ' active' : '';
-          return '<button type="button" class="sel-pill' + active + '" data-len="' + l.key + '">' + l.label + '</button>';
-        }).join('');
-
         const title = state.clue.mode === 'mistakes' ? '🔁 راجع أخطاءك' : '🎯 ' + ltr('Clue Shot') + ' — بصمات الإنزيمات فقط';
         const desc = state.clue.mode === 'mistakes'
           ? 'البصمات اللي أخطأت فيها تتجمع هنا، وأول ما تجاوبها صح تنمسح تلقائي.'
@@ -3346,11 +3328,6 @@
             '<div class="setup-group">' +
               '<span class="setup-label">القسم</span>' +
               '<div class="pill-row">' + secHtml + '</div>' +
-            '</div>' +
-
-            '<div class="setup-group">' +
-              '<span class="setup-label">عدد البصمات</span>' +
-              '<div class="pill-row">' + lenHtml + '</div>' +
             '</div>' +
 
             '<div class="setup-footer">' +
@@ -3585,13 +3562,6 @@
         const secPill = e.target.closest('[data-sec]');
         if (secPill && !secPill.disabled) {
           state.clue.section = secPill.dataset.sec;
-          renderClueSetup();
-          return;
-        }
-
-        const lenPill = e.target.closest('[data-len]');
-        if (lenPill) {
-          state.clue.length = lenPill.dataset.len;
           renderClueSetup();
           return;
         }
