@@ -1379,6 +1379,131 @@
       88% { transform: translateX(3px); }
     }
 
+    /* Mode 1 Post-Completion Collapsible Proof Drawer */
+    .proof-drawer {
+      padding: 12px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .proof-drawer-head {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .proof-drawer-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .proof-drawer-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+
+    .proof-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .proof-item {
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .proof-summary {
+      list-style: none;
+      min-height: 44px;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 140ms ease;
+    }
+
+    .proof-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .proof-summary::after {
+      content: '▾';
+      font-size: 0.9rem;
+      color: var(--text-subtle);
+      flex-shrink: 0;
+      transition: transform 160ms ease;
+    }
+
+    .proof-item[open] .proof-summary {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .proof-item[open] .proof-summary::after {
+      transform: rotate(180deg);
+    }
+
+    .proof-summary-main {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .proof-slot-name {
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .proof-badges {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .proof-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 800;
+    }
+
+    .proof-badge.is-enz {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-text);
+    }
+
+    .proof-badge.is-tb {
+      background: var(--carbs-bg);
+      border: 1px solid var(--carbs-border);
+      color: var(--carbs-text);
+    }
+
     /* =====================================================================
        MODE 2: CLUE SHOT (STRICTLY Featured in الإنزيمات FROM MASTER GUIDE PDF)
        ===================================================================== */
@@ -2062,12 +2187,25 @@
               slotId: 'p01-b1',
               role: 'Enzyme',
               label: 'Sucrase-isomaltase',
-              hint: 'Sweetened cereals vignette; Lactase drops post-weaning'
+              hint: 'Sweetened cereals vignette; Lactase drops post-weaning',
+              testBankRef: 'A child presents with diarrhea after starting sweetened cereals (was breastfed without problems). What dietary advice would you recommend?'
             },
             { kind: 'fixed', label: 'Luminal Glucose' },
-            { kind: 'blank', slotId: 'p01-b2', role: 'Carrier', label: 'SGLT-1' },
+            {
+              kind: 'blank',
+              slotId: 'p01-b2',
+              role: 'Carrier',
+              label: 'SGLT-1',
+              testBankRef: 'Which transporter mediates active glucose absorption in the small intestine using a sodium gradient?'
+            },
             { kind: 'fixed', label: 'Enterocyte' },
-            { kind: 'blank', slotId: 'p01-b3', role: 'Carrier', label: 'GLUT-2' }
+            {
+              kind: 'blank',
+              slotId: 'p01-b3',
+              role: 'Carrier',
+              label: 'GLUT-2',
+              testBankRef: 'At the basal border of intestinal cells, sugars are transported by:'
+            }
           ],
           distractors: ['GLUT-4', 'GLUT-5', 'Hyaluronidase']
         },
@@ -2078,15 +2216,29 @@
           title: 'Carnitine Shuttle &amp; β-Oxidation',
           nodes: [
             { kind: 'fixed', label: 'LCFA' },
-            { kind: 'blank', slotId: 'p02-b1', role: 'Location', label: 'Cytosol' },
+            {
+              kind: 'blank',
+              slotId: 'p02-b1',
+              role: 'Location',
+              label: 'Cytosol',
+              testBankRef: 'Long-chain fatty acids are first activated to acyl-CoA in:'
+            },
             {
               kind: 'blank',
               slotId: 'p02-b2',
               role: 'Carrier',
               label: 'Carnitine',
-              hint: 'CPT-I liver inability to use LCFA during fasting; Carnitine palmitoyltransferase II muscle High CK &amp; myoglobinuria; MCAD &le; 12C'
+              hint: 'CPT-I liver inability to use LCFA during fasting; Carnitine palmitoyltransferase II muscle High CK &amp; myoglobinuria; MCAD &le; 12C',
+              testBankRef: 'A 5-year-old boy presents with altered mental status, heart failure, and muscle weakness. His serum level of ketones and glucose are abnormally low. He is diagnosed with primary carnitine deficiency. In which of the following is carnitine directly involved?',
+              enzimatProof: 'A 25-year-old man presents with recurrent episodes of muscle pain, weakness, and dark-colored urine after fasting or prolonged exercise. Lab tests show elevated creatine kinase (CK), myoglobinuria, and hypoketotic hypoglycemia. Muscle biopsy reveals accumulation of long-chain fatty acids. Genetic testing confirms CPT-II deficiency. The patient’s symptoms are most likely due to:'
             },
-            { kind: 'blank', slotId: 'p02-b3', role: 'Cofactor', label: 'FAD and NAD+' }
+            {
+              kind: 'blank',
+              slotId: 'p02-b3',
+              role: 'Cofactor',
+              label: 'FAD and NAD+',
+              testBankRef: 'In Beta-oxidation of fatty acid, which of the following are utilized as co-enzymes?'
+            }
           ],
           distractors: ['Microsomes', 'Citrate', 'NAD+ and NADP+']
         },
@@ -2097,10 +2249,30 @@
           title: 'Ketogenesis &amp; Ketolysis',
           nodes: [
             { kind: 'fixed', label: 'Acetyl-CoA (Liver Mito)' },
-            { kind: 'blank', slotId: 'p03-b1', role: 'Rate-limiting enzyme', label: 'HMG-CoA synthase' },
-            { kind: 'blank', slotId: 'p03-b2', role: 'Compound', label: 'Beta-hydroxybutyrate' },
+            {
+              kind: 'blank',
+              slotId: 'p03-b1',
+              role: 'Rate-limiting enzyme',
+              label: 'HMG-CoA synthase',
+              testBankRef: 'The rate-limiting enzyme in ketone body synthesis is:',
+              enzimatProof: 'Which of the following is the rate-limiting enzyme in ketone body synthesis?'
+            },
+            {
+              kind: 'blank',
+              slotId: 'p03-b2',
+              role: 'Compound',
+              label: 'Beta-hydroxybutyrate',
+              testBankRef: 'A 30-year-old man has been fasting for several days. His brain has reduced its need for glucose by using which of the following substances as an alternate source of energy?',
+              enzimatProof: 'A 30-year-old man has been fasting for several days. His brain has reduced its need for glucose by utilizing which of the following substances as an alternative energy source?'
+            },
             { kind: 'fixed', label: 'Acetoacetate' },
-            { kind: 'blank', slotId: 'p03-b3', role: 'Enzyme', label: 'Thiophorase' },
+            {
+              kind: 'blank',
+              slotId: 'p03-b3',
+              role: 'Enzyme',
+              label: 'Thiophorase',
+              testBankRef: 'Liver cannot utilize ketone bodies because it lacks:'
+            },
             { kind: 'fixed', label: '2 Acetyl-CoA' }
           ],
           distractors: ['Acetyl-CoA carboxylase', 'Oxaloacetate', 'HMG-CoA lyase']
@@ -2114,9 +2286,28 @@
             { kind: 'fixed', label: 'Cytosolic Citrate' },
             { kind: 'step', label: 'ATP-citrate lyase' },
             { kind: 'fixed', label: 'Acetyl-CoA' },
-            { kind: 'blank', slotId: 'p04-b1', role: 'Rate-limiting enzyme', label: 'Acetyl-CoA carboxylase' },
-            { kind: 'blank', slotId: 'p04-b2', role: 'Compound', label: 'Malonyl-CoA' },
-            { kind: 'blank', slotId: 'p04-b3', role: 'Cofactor', label: 'NADPH', stepPrefix: 'FA synthase +' },
+            {
+              kind: 'blank',
+              slotId: 'p04-b1',
+              role: 'Rate-limiting enzyme',
+              label: 'Acetyl-CoA carboxylase',
+              testBankRef: 'The rate-limiting enzyme in fatty acid synthesis is:'
+            },
+            {
+              kind: 'blank',
+              slotId: 'p04-b2',
+              role: 'Compound',
+              label: 'Malonyl-CoA',
+              testBankRef: 'Which of the following supplies the 2-carbon units that are added to the elongation of fatty acid chain?'
+            },
+            {
+              kind: 'blank',
+              slotId: 'p04-b3',
+              role: 'Cofactor',
+              label: 'NADPH',
+              stepPrefix: 'FA synthase +',
+              testBankRef: 'NADPH is required for:'
+            },
             { kind: 'fixed', label: 'Palmitate (16C, No double bond)' }
           ],
           distractors: ['HMG-CoA synthase', 'Propionyl-CoA', 'NADH']
@@ -2128,12 +2319,34 @@
           title: 'Urea Cycle Core',
           nodes: [
             { kind: 'fixed', label: 'NH3 + CO2' },
-            { kind: 'blank', slotId: 'p05-b1', role: 'Activator', label: 'N-Acetylglutamate (NAG)', connector: '+' },
-            { kind: 'blank', slotId: 'p05-b2', role: 'Rate-limiting enzyme', label: 'CPS-I' },
+            {
+              kind: 'blank',
+              slotId: 'p05-b1',
+              role: 'Activator',
+              label: 'N-Acetylglutamate (NAG)',
+              connector: '+',
+              testBankRef: 'A patient with a high-protein diet has increased hepatic urea production. Which of the following mechanisms contributes most directly to activation of the urea cycle?',
+              enzimatProof: 'The key regulator of Carbamoyl Phosphate Synthetase I in the urea cycle is:'
+            },
+            {
+              kind: 'blank',
+              slotId: 'p05-b2',
+              role: 'Rate-limiting enzyme',
+              label: 'CPS-I',
+              testBankRef: 'Which enzyme catalyzes the first step of the urea cycle and is located in the mitochondria?'
+            },
             { kind: 'fixed', label: 'Carbamoyl phosphate' },
             { kind: 'step', label: 'OTC' },
             { kind: 'fixed', label: 'Citrulline' },
-            { kind: 'blank', slotId: 'p05-b3', role: 'Compound', label: 'Aspartate', connector: '+' },
+            {
+              kind: 'blank',
+              slotId: 'p05-b3',
+              role: 'Compound',
+              label: 'Aspartate',
+              connector: '+',
+              testBankRef: 'In urea synthesis, the first nitrogen is derived from ammonia; the second nitrogen atom is derived from:',
+              enzimatProof: 'The first nitrogen comes from ammonia; the second nitrogen in the urea cycle comes from?'
+            },
             { kind: 'fixed', label: 'Urea + Ornithine' }
           ],
           distractors: ['Glutamate', 'Arginase', 'Glutamine']
@@ -2151,9 +2364,17 @@
               role: 'Cofactor',
               label: 'Tetrahydrobiopterin (BH4)',
               connector: '+',
-              hint: 'Regenerated with NADPH, NOT NADH — L#7 slide'
+              hint: 'Regenerated with NADPH, NOT NADH — L#7 slide',
+              testBankRef: 'Which of the following is NOT participating during conversion of phenylalanine to tyrosine?'
             },
-            { kind: 'blank', slotId: 'p06-b2', role: 'Enzyme', label: 'Phenylalanine hydroxylase (I) / DHBR (II)' },
+            {
+              kind: 'blank',
+              slotId: 'p06-b2',
+              role: 'Enzyme',
+              label: 'Phenylalanine hydroxylase (I) / DHBR (II)',
+              testBankRef: 'A deficiency of phenylalanine hydroxylase leads to:',
+              enzimatProof: 'Which of the following will affect the tyrosine?'
+            },
             { kind: 'fixed', label: 'Tyrosine', fixedHint: 'Tyrosinase Cu2+ ➔ Melanin / Albinism' },
             { kind: 'fixed', label: 'Homogentisate' },
             {
@@ -2161,7 +2382,8 @@
               slotId: 'p06-b3',
               role: 'Enzyme',
               label: 'Homogentisate oxidase',
-              hint: 'Alkaptonuria = black urine on standing; Tyrosinemia Type I = I: Fumarylacetoacetate hydrolase'
+              hint: 'Alkaptonuria = black urine on standing; Tyrosinemia Type I = I: Fumarylacetoacetate hydrolase',
+              testBankRef: 'Alkaptonuria is caused by deficiency of which enzyme?'
             },
             { kind: 'fixed', label: 'Fumarate + Acetoacetate' }
           ],
@@ -2174,16 +2396,35 @@
           title: 'Homocysteine &amp; Cysteine',
           nodes: [
             { kind: 'fixed', label: 'Homocysteine + Serine' },
-            { kind: 'blank', slotId: 'p07-b1', role: 'Enzyme', label: 'Cystathionine β-synthase' },
+            {
+              kind: 'blank',
+              slotId: 'p07-b1',
+              role: 'Enzyme',
+              label: 'Cystathionine β-synthase',
+              testBankRef: 'A patient presents with elevated plasma homocysteine, elevated methionine, and markedly reduced cysteine levels. Which enzyme deficiency best explains these findings?'
+            },
             { kind: 'fixed', label: 'Cystathionine' },
-            { kind: 'blank', slotId: 'p07-b2', role: 'Enzyme', label: 'Cystathionase' },
+            {
+              kind: 'blank',
+              slotId: 'p07-b2',
+              role: 'Enzyme',
+              label: 'Cystathionase',
+              testBankRef: 'A child presents with elevated plasma cystathionine and increased urinary cystathionine excretion. Plasma cysteine is reduced. Which enzyme deficiency is most likely?'
+            },
             { kind: 'fixed', label: 'Cysteine' }
           ],
           branch: {
             title: 'Side Branch: Homocysteine ➔ Methionine',
             nodes: [
               { kind: 'fixed', label: 'Homocysteine' },
-              { kind: 'blank', slotId: 'p07-b3', role: 'Vitamin', label: 'Folate', stepSuffix: '+ B12' },
+              {
+                kind: 'blank',
+                slotId: 'p07-b3',
+                role: 'Vitamin',
+                label: 'Folate',
+                stepSuffix: '+ B12',
+                testBankRef: 'A patient with elevated plasma homocysteine is advised to increase folic acid intake. What is the main biochemical rationale?'
+              },
               { kind: 'fixed', label: 'Methionine' }
             ]
           },
@@ -2196,11 +2437,32 @@
           title: 'Pyrimidine &amp; Nucleotide Blockers',
           nodes: [
             { kind: 'fixed', label: 'Dihydroorotate' },
-            { kind: 'blank', slotId: 'p08-b1', role: 'Enzyme', label: 'Dihydroorotate dehydrogenase' },
+            {
+              kind: 'blank',
+              slotId: 'p08-b1',
+              role: 'Enzyme',
+              label: 'Dihydroorotate dehydrogenase',
+              testBankRef: 'Which of the following is a mitochondrial enzyme in the de novo pathway of pyrimidine synthesis?',
+              enzimatProof: 'Which of the following is the correct match? A) CPS1: Cytosol B) CPS2: Mitochondria C) Dihydroorotate dehydrogenase: Mitochondria'
+            },
             { kind: 'fixed', label: 'Orotate' },
-            { kind: 'blank', slotId: 'p08-b2', role: 'Drug-Rx', label: 'Oral uridine', stepPrefix: 'UMP synthase —' },
+            {
+              kind: 'blank',
+              slotId: 'p08-b2',
+              role: 'Drug-Rx',
+              label: 'Oral uridine',
+              stepPrefix: 'UMP synthase —',
+              testBankRef: 'If a patient takes oral uridine for megaloblastic anemia, this treats:'
+            },
             { kind: 'fixed', label: 'NDP' },
-            { kind: 'blank', slotId: 'p08-b3', role: 'Drug-Rx', label: 'Hydroxyurea', stepPrefix: 'Ribonucleotide reductase —' },
+            {
+              kind: 'blank',
+              slotId: 'p08-b3',
+              role: 'Drug-Rx',
+              label: 'Hydroxyurea',
+              stepPrefix: 'Ribonucleotide reductase —',
+              testBankRef: 'Ribonucleotide reductase (formation of deoxyribonucleoside 5\'-diphosphates) is inhibited by:'
+            },
             { kind: 'fixed', label: 'dNDP' }
           ],
           distractors: ['CPS-II', 'Vitamin B12', 'Allopurinol']
@@ -2212,17 +2474,36 @@
           title: 'Purine Synthesis, Salvage &amp; Gout',
           nodes: [
             { kind: 'fixed', label: 'PRPP' },
-            { kind: 'blank', slotId: 'p09-b1', role: 'Compound', label: 'IMP' },
+            {
+              kind: 'blank',
+              slotId: 'p09-b1',
+              role: 'Compound',
+              label: 'IMP',
+              testBankRef: 'Which of the following is the first purine nucleotide formed during de novo purine synthesis?'
+            },
             { kind: 'fixed', label: 'Hypoxanthine' },
             { kind: 'fixed', label: 'Xanthine' },
-            { kind: 'blank', slotId: 'p09-b2', role: 'Enzyme', label: 'Xanthine oxidase' },
+            {
+              kind: 'blank',
+              slotId: 'p09-b2',
+              role: 'Enzyme',
+              label: 'Xanthine oxidase',
+              testBankRef: 'Which inhibition reduces uric acid production and is used in the treatment of gout?'
+            },
             { kind: 'fixed', label: 'Uric acid' }
           ],
           branch: {
             title: 'Salvage Branch: Hypoxanthine ➔ IMP',
             nodes: [
               { kind: 'fixed', label: 'Hypoxanthine' },
-              { kind: 'blank', slotId: 'p09-b3', role: 'Salvage enzyme', label: 'HGPRT' },
+              {
+                kind: 'blank',
+                slotId: 'p09-b3',
+                role: 'Salvage enzyme',
+                label: 'HGPRT',
+                testBankRef: 'Which of the following enzymes is deficient in Lesch-Nyhan syndrome?',
+                enzimatProof: 'aggressive behavior and self-mutilation, including biting his lips and fingers. The most likely enzyme deficiency in this patient is:'
+              },
               { kind: 'fixed', label: 'IMP' }
             ]
           },
@@ -2235,9 +2516,28 @@
           title: 'DNA Replication Fork',
           nodes: [
             { kind: 'fixed', label: 'dsDNA' },
-            { kind: 'blank', slotId: 'p10-b1', role: 'Fork protein', label: 'Helicase' },
-            { kind: 'blank', slotId: 'p10-b2', role: 'Fork protein', label: 'SSBP' },
-            { kind: 'blank', slotId: 'p10-b3', role: 'Fork protein', label: 'Topoisomerase' }
+            {
+              kind: 'blank',
+              slotId: 'p10-b1',
+              role: 'Fork protein',
+              label: 'Helicase',
+              testBankRef: 'The enzyme responsible for unwinding the DNA double strand is:'
+            },
+            {
+              kind: 'blank',
+              slotId: 'p10-b2',
+              role: 'Fork protein',
+              label: 'SSBP',
+              testBankRef: 'Which of the following is a function of single-strand binding protein (SSBP) during DNA replication?'
+            },
+            {
+              kind: 'blank',
+              slotId: 'p10-b3',
+              role: 'Fork protein',
+              label: 'Topoisomerase',
+              testBankRef: 'Which of the following describes the function of topoisomerase?',
+              enzimatProof: 'A 62-year-old man has been diagnosed with stage II lung cancer and is undergoing chemotherapy treatment. His treatment regimen includes the drug Hycamtin (Topotecan), which is known to target specific enzymes involved in DNA replication. The mechanism of action of this drug impacts DNA processes in cancer cells, ultimately inhibiting their growth and division. What is the mechanism of action of Hycamtin (Topotecan) in treating lung cancer?'
+            }
           ],
           distractors: ['DNA ligase', 'Telomerase', 'Excinuclease']
         }
@@ -3117,6 +3417,54 @@
             '</div>'
           : '';
 
+        const proofBlanks = isComplete
+          ? blanks.filter(function (b) {
+              return Boolean((b.enzimatProof && String(b.enzimatProof).trim()) || (b.testBankRef && String(b.testBankRef).trim()));
+            })
+          : [];
+
+        const proofDrawerHtml = proofBlanks.length
+          ? '<div class="proof-drawer">' +
+              '<div class="proof-drawer-head">' +
+                '<span class="proof-drawer-title">📚 إثباتات الإنزيمات والتيست بنك (اختياري)</span>' +
+                '<span class="proof-drawer-sub">افتح أي خانة للمراجعة الحرفية أو كمل للمسار التالي مباشرة</span>' +
+              '</div>' +
+              '<div class="proof-list">' +
+                proofBlanks.map(function (b) {
+                  const hasEnz = Boolean(b.enzimatProof && String(b.enzimatProof).trim());
+                  const hasTB = Boolean(b.testBankRef && String(b.testBankRef).trim());
+                  return (
+                    '<details class="proof-item">' +
+                      '<summary class="proof-summary">' +
+                        '<span class="proof-summary-main">' +
+                          '<span class="proof-slot-name">' + ltr(b.label) + '</span>' +
+                          '<span class="proof-badges">' +
+                            (hasEnz ? '<span class="proof-badge is-enz">★ الإنزيمات</span>' : '') +
+                            (hasTB ? '<span class="proof-badge is-tb">تيست بنك</span>' : '') +
+                          '</span>' +
+                        '</span>' +
+                      '</summary>' +
+                      '<div class="evidence-body">' +
+                        (hasEnz
+                          ? '<div class="evidence-item is-enzimat">' +
+                              '<span class="evidence-label">صيغة الإنزيمات</span>' +
+                              '<p class="evidence-q">' + ltr(b.enzimatProof) + '</p>' +
+                            '</div>'
+                          : '') +
+                        (hasTB
+                          ? '<div class="evidence-item">' +
+                              '<span class="evidence-label">صيغة التيست بنك</span>' +
+                              '<p class="evidence-q">' + ltr(b.testBankRef) + '</p>' +
+                            '</div>'
+                          : '') +
+                      '</div>' +
+                    '</details>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>'
+          : '';
+
         const completeHtml = isComplete
           ? '<div class="complete-banner">' +
               '<p class="complete-title">' + (state.builder.revealedAll ? '👁️ تم كشف الحل الكامل (لا يُحتسب ضمن التقدم — أعد المسار وركّبه بنفسك)' : '🎉 كفو! قفّلت المسار كامل') + '</p>' +
@@ -3173,6 +3521,7 @@
               '<div class="bank-grid">' + bankHtml + '</div>' +
             '</div>' +
 
+            proofDrawerHtml +
             completeHtml +
             allTenBanner +
             bottomNavHtml +
