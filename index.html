@@ -261,28 +261,6 @@
       flex-shrink: 0;
     }
 
-    .timer-toggle {
-      min-height: 44px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface-2);
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-      transition: all 0.14s ease;
-    }
-
-    .timer-toggle[aria-pressed="true"] {
-      background: var(--amber);
-      border-color: var(--amber);
-      color: #FFFFFF;
-    }
-
     .theme-btn {
       width: 44px;
       height: 44px;
@@ -686,7 +664,7 @@
       padding-top: 4px;
     }
 
-    /* Active Question Meta & Timer */
+    /* Active Question Meta */
     .quiz-meta {
       display: flex;
       align-items: center;
@@ -720,43 +698,6 @@
       height: 100%;
       background: var(--carbs);
       transition: width 0.22s ease;
-    }
-
-    .timer-wrap {
-      display: none;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .timer-wrap.show {
-      display: flex;
-    }
-
-    .timer-track {
-      flex: 1;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .timer-fill {
-      height: 100%;
-      width: 100%;
-      background: var(--carbs);
-      transition: width 0.25s linear, background 0.25s ease;
-    }
-
-    .timer-fill.warn { background: var(--amber); }
-    .timer-fill.crit { background: var(--crimson); }
-
-    .timer-num {
-      font-size: 0.82rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      min-width: 34px;
-      text-align: left;
     }
 
     /* =====================================================================
@@ -1393,12 +1334,8 @@
         font-size: 0.78rem;
       }
       .mode-bar-title {
-        font-size: 0.78rem;
-        max-width: 165px;
-      }
-      .timer-toggle {
-        padding: 0 9px;
-        font-size: 0.75rem;
+        font-size: 0.82rem;
+        max-width: 210px;
       }
       main {
         padding: 18px 10px 28px;
@@ -2429,15 +2366,11 @@
           phase: 'setup',     /* 'setup' | 'active' | 'summary' */
           section: 'all',
           length: '15',       /* '10' | '15' | 'all' */
-          timerOn: false,     /* Strictly OFF by default */
-          timerSec: 20,
-          timerHandle: null,
           pool: [],
           index: 0,
           score: 0,
           answered: false,
           selectedOpt: null,
-          timedOut: false,
           sectionStats: {}
         }
       };
@@ -2467,52 +2400,6 @@
         mistakesBar: document.getElementById('mistakesBar'),
         quizRoot: document.getElementById('quizRoot')
       };
-
-      /* =====================================================================
-         TIMER TEARDOWN (Strict clearInterval across all transitions)
-         ===================================================================== */
-      function stopTimer() {
-        if (state.quiz.timerHandle !== null) {
-          clearInterval(state.quiz.timerHandle);
-          state.quiz.timerHandle = null;
-        }
-      }
-
-      function startTimer() {
-        stopTimer();
-        if (state.view !== 'quiz' || state.quiz.phase !== 'active') return;
-        if (!state.quiz.timerOn || state.quiz.answered) return;
-        if (state.quiz.index >= state.quiz.pool.length) return;
-
-        state.quiz.timerSec = 20;
-        updateTimerDom();
-        state.quiz.timerHandle = setInterval(function () {
-          if (document.hidden || state.view !== 'quiz' || state.quiz.phase !== 'active' || state.quiz.answered) {
-            stopTimer();
-            return;
-          }
-          state.quiz.timerSec -= 1;
-          updateTimerDom();
-          if (state.quiz.timerSec <= 0) {
-            stopTimer();
-            recordAnswer(-1, true);
-          }
-        }, 1000);
-      }
-
-      function updateTimerDom() {
-        const fill = document.getElementById('timerFill');
-        const num = document.getElementById('timerNum');
-        if (!fill || !num) return;
-        const sec = Math.max(0, state.quiz.timerSec);
-        fill.style.width = ((sec / 20) * 100) + '%';
-        fill.className = 'timer-fill' + (sec <= 5 ? ' crit' : sec <= 10 ? ' warn' : '');
-        num.textContent = sec + 's';
-      }
-
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) stopTimer();
-      });
 
       /* =====================================================================
          PERSISTENCE, THEME & TOPBAR
@@ -2555,7 +2442,7 @@
             '<button type="button" class="theme-btn" id="themeToggle" aria-label="' + themeLabel + '" title="' + themeLabel + '">' + themeIcon + '</button>';
         } else {
           const titleMap = {
-            lego: '🧱 ' + ltr('Top 30'),
+            lego: '🧱 ' + ltr('Top 30 Lego Quiz'),
             clue: '🎯 ' + ltr('Clue Shot'),
             mistakes: '🔁 راجع أخطاءك'
           };
@@ -2564,13 +2451,11 @@
             '<span class="mode-bar-title">' + titleMap[state.quiz.mode] + '</span>';
 
           els.topbarEnd.innerHTML =
-            '<button type="button" class="timer-toggle" id="timerToggleBtn" aria-pressed="' + (state.quiz.timerOn ? 'true' : 'false') + '">⏱️ مؤقت ' + ltr('20s') + '</button>' +
             '<button type="button" class="theme-btn" id="themeToggle" aria-label="' + themeLabel + '" title="' + themeLabel + '">' + themeIcon + '</button>';
         }
       }
 
       function goHome() {
-        stopTimer();
         state.view = 'hub';
         els.viewHub.classList.add('active');
         els.viewQuiz.classList.remove('active');
@@ -2579,7 +2464,6 @@
       }
 
       function openMode(mode) {
-        stopTimer();
         state.view = 'quiz';
         state.quiz.mode = mode;
         state.quiz.phase = 'setup';
@@ -2640,7 +2524,6 @@
       }
 
       function startQuizRun() {
-        stopTimer();
         const base = getModePool(state.quiz.mode);
         const filtered = state.quiz.section === 'all'
           ? base
@@ -2656,7 +2539,6 @@
         state.quiz.score = 0;
         state.quiz.answered = false;
         state.quiz.selectedOpt = null;
-        state.quiz.timedOut = false;
         state.quiz.sectionStats = {
           carbs: { ok: 0, total: 0 },
           lipids: { ok: 0, total: 0 },
@@ -2665,19 +2547,16 @@
         };
 
         renderQuizView();
-        if (state.quiz.timerOn) startTimer();
       }
 
-      function recordAnswer(chosenIdx, timedOut) {
+      function recordAnswer(chosenIdx) {
         if (state.quiz.answered) return;
-        stopTimer();
 
         const q = state.quiz.pool[state.quiz.index];
         state.quiz.answered = true;
         state.quiz.selectedOpt = chosenIdx;
-        state.quiz.timedOut = Boolean(timedOut);
 
-        const isCorrect = !timedOut && chosenIdx === q.answer;
+        const isCorrect = chosenIdx === q.answer;
         state.quiz.sectionStats[q.section].total += 1;
 
         if (isCorrect) {
@@ -2696,11 +2575,9 @@
       }
 
       function nextQuestion() {
-        stopTimer();
         state.quiz.index += 1;
         state.quiz.answered = false;
         state.quiz.selectedOpt = null;
-        state.quiz.timedOut = false;
 
         if (state.quiz.index >= state.quiz.pool.length) {
           state.quiz.phase = 'summary';
@@ -2709,7 +2586,6 @@
         }
 
         renderActiveQuestion();
-        if (state.quiz.timerOn) startTimer();
       }
 
       function renderSetup() {
@@ -2799,7 +2675,7 @@
         const q = state.quiz.pool[state.quiz.index];
         const total = state.quiz.pool.length;
         const answered = state.quiz.answered;
-        const isCorrect = answered && !state.quiz.timedOut && state.quiz.selectedOpt === q.answer;
+        const isCorrect = answered && state.quiz.selectedOpt === q.answer;
         const pct = Math.round(((state.quiz.index + (answered ? 1 : 0)) / total) * 100);
         const letters = ['A', 'B', 'C', 'D'];
 
@@ -2908,11 +2784,9 @@
 
         const verdictText = !answered
           ? ''
-          : state.quiz.timedOut
-            ? '⏱️ انتهى الوقت.. حفظناها لك بالأخطاء'
-            : isCorrect
-              ? (q.chain ? '✓ كفو! ركبت صح' : '✓ كفو! إجابة صحيحة')
-              : '✕ راحت عليك.. حفظناها لك بالأخطاء';
+          : isCorrect
+            ? (q.chain ? '✓ كفو! ركبت صح' : '✓ كفو! إجابة صحيحة')
+            : '✕ راحت عليك.. حفظناها لك بالأخطاء';
 
         const isLast = state.quiz.index === total - 1;
 
@@ -2928,11 +2802,6 @@
 
             '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
 
-            '<div class="timer-wrap' + (state.quiz.timerOn ? ' show' : '') + '">' +
-              '<div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>' +
-              '<span class="timer-num" id="timerNum">' + state.quiz.timerSec + 's</span>' +
-            '</div>' +
-
             stimulusHtml +
             choicesHtml +
 
@@ -2944,8 +2813,6 @@
               '</div>' +
             '</div>' +
           '</article>';
-
-        if (state.quiz.timerOn) updateTimerDom();
       }
 
       function renderSummary() {
@@ -2996,17 +2863,6 @@
         }
         if (e.target.closest('#homeBackBtn')) {
           goHome();
-          return;
-        }
-        if (e.target.closest('#timerToggleBtn')) {
-          state.quiz.timerOn = !state.quiz.timerOn;
-          stopTimer();
-          renderTopbar();
-          if (state.quiz.phase === 'active') {
-            state.quiz.timerSec = 20;
-            renderActiveQuestion();
-            if (state.quiz.timerOn && !state.quiz.answered) startTimer();
-          }
         }
       });
 
@@ -3051,7 +2907,7 @@
 
         const optBtn = e.target.closest('[data-opt-idx]');
         if (optBtn && !optBtn.disabled) {
-          recordAnswer(parseInt(optBtn.dataset.optIdx, 10), false);
+          recordAnswer(parseInt(optBtn.dataset.optIdx, 10));
           return;
         }
 
@@ -3082,7 +2938,7 @@
         if (!state.quiz.answered && e.key >= '1' && e.key <= '4') {
           const idx = parseInt(e.key, 10) - 1;
           if (idx < state.quiz.pool[state.quiz.index].options.length) {
-            recordAnswer(idx, false);
+            recordAnswer(idx);
           }
         } else if (state.quiz.answered && e.key === 'Enter') {
           nextQuestion();
