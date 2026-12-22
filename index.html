@@ -1344,6 +1344,21 @@
       background: var(--surface-2);
     }
 
+    .lego-bank-brick:disabled:not(.used) {
+      opacity: 0.48;
+      cursor: default;
+      box-shadow: 0 2px 0 var(--border-strong);
+    }
+
+    .stage-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
     .lego-bank-brick.shake-err {
       border-color: var(--crimson);
       background: var(--crimson-bg);
@@ -2696,6 +2711,7 @@
         state.builder.subview = 'picker';
         setActiveView('builder');
         renderBuilderView();
+        window.scrollTo(0, 0);
       }
 
       function initPathwayStage(pathwayId) {
@@ -2732,6 +2748,7 @@
 
         setActiveView('builder');
         renderBuilderView();
+        window.scrollTo(0, 0);
       }
 
       function findNextEmptySlotId(p, afterSlotId) {
@@ -2985,9 +3002,16 @@
           ? '<div class="complete-banner">' +
               '<p class="complete-title">' + (state.builder.revealedAll ? '👁️ تم كشف الحل الكامل (لا يُحتسب ضمن التقدم — أعد المسار وركّبه بنفسك)' : '🎉 كفو! قفّلت المسار كامل') + '</p>' +
               '<div class="complete-actions">' +
-                '<button type="button" class="btn-primary" id="completeRandomBtn">🎲 مسار عشوائي</button>' +
+                '<button type="button" class="btn-primary" id="completeRandomBtn">🎲 المسار التالي ←</button>' +
                 '<button type="button" class="btn-neutral" id="completePickerBtn">📋 كل المسارات</button>' +
               '</div>' +
+            '</div>'
+          : '';
+
+        const bottomNavHtml = !isComplete
+          ? '<div class="stage-bottom-bar">' +
+              '<button type="button" class="btn-primary" id="bottomRandomBtn">🎲 المسار التالي ←</button>' +
+              '<button type="button" class="btn-neutral" id="bottomPickerBtn">📋 كل المسارات</button>' +
             '</div>'
           : '';
 
@@ -3020,9 +3044,6 @@
               '</div>' +
             '</div>' +
 
-            allTenBanner +
-            completeHtml +
-
             '<div class="chain-board">' + mainChainHtml + branchHtml + '</div>' +
 
             '<div class="bank-box">' +
@@ -3032,6 +3053,10 @@
               '</div>' +
               '<div class="bank-grid">' + bankHtml + '</div>' +
             '</div>' +
+
+            completeHtml +
+            allTenBanner +
+            bottomNavHtml +
           '</article>';
       }
 
@@ -3367,12 +3392,12 @@
           return;
         }
 
-        if (e.target.closest('#randomPathwayBtn') || e.target.closest('#completeRandomBtn') || e.target.closest('#allDoneRandomBtn')) {
+        if (e.target.closest('#randomPathwayBtn') || e.target.closest('#completeRandomBtn') || e.target.closest('#allDoneRandomBtn') || e.target.closest('#bottomRandomBtn')) {
           openRandomPathway();
           return;
         }
 
-        if (e.target.closest('#stagePickerBtn') || e.target.closest('#completePickerBtn')) {
+        if (e.target.closest('#stagePickerBtn') || e.target.closest('#completePickerBtn') || e.target.closest('#bottomPickerBtn')) {
           openBuilderPicker();
           return;
         }
