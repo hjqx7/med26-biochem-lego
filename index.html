@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="author" content="Anas Alharthi">
-  <meta name="description" content="Biochem Lego Lab — MED26 Micro-Pathway Lego Assembler (2–3 Blanks Max) &amp; Featured in الإنزيمات Clue Shot (22 Final Chapters).">
-  <title>Biochem Lego Lab — MED26</title>
+  <meta name="description" content="Biochem Lego — MED26 Unified Biochemical Pathway Builder &amp; Featured in الإنزيمات Clue Shot (22 Final Chapters).">
+  <title>Biochem Lego — MED26</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Inter:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
@@ -157,6 +157,10 @@
       line-height: 1.5;
     }
 
+    body.modal-open {
+      overflow: hidden;
+    }
+
     bdi[dir="ltr"] {
       direction: ltr;
       unicode-bidi: isolate;
@@ -186,7 +190,18 @@
       z-index: 50;
       background: var(--surface);
       border-bottom: 1.5px solid var(--border);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    @supports ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
+      .topbar {
+        background: rgba(255, 255, 255, 0.9);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+      [data-theme="dark"] .topbar {
+        background: rgba(21, 31, 50, 0.88);
+      }
     }
 
     .topbar-inner {
@@ -196,7 +211,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       min-height: 64px;
     }
 
@@ -205,6 +220,7 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
+      flex: 1;
     }
 
     .brand {
@@ -225,23 +241,23 @@
       place-items: center;
       flex-shrink: 0;
       color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 76, 92, 0.25);
     }
 
     .nav-btn {
       min-height: 44px;
-      padding: 0 12px;
+      padding: 0 11px;
       border-radius: 10px;
       border: 1.5px solid var(--border-strong);
       background: var(--surface-2);
       color: var(--text);
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      white-space: nowrap;
       flex-shrink: 0;
-      transition: background 0.14s ease;
+      transition: background 140ms ease;
     }
 
     .nav-btn:hover {
@@ -250,11 +266,19 @@
 
     .mode-bar-title {
       font-weight: 800;
-      font-size: 0.92rem;
-      white-space: nowrap;
+      font-size: 0.9rem;
       overflow: hidden;
       text-overflow: ellipsis;
       min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .nav-btn,
+      .mode-bar-title,
+      .brand,
+      .twins-btn {
+        white-space: nowrap;
+      }
     }
 
     .topbar-end {
@@ -262,6 +286,34 @@
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
+    }
+
+    .twins-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: filter 140ms ease, transform 100ms ease;
+    }
+
+    .twins-btn:hover {
+      filter: brightness(0.97);
+    }
+
+    .twins-btn:active {
+      transform: translateY(1px);
+    }
+
+    .twins-btn-short {
+      display: none;
     }
 
     .theme-btn {
@@ -275,7 +327,7 @@
       place-items: center;
       font-size: 1.12rem;
       flex-shrink: 0;
-      transition: background 0.14s ease;
+      transition: background 140ms ease;
     }
 
     .theme-btn:hover {
@@ -344,7 +396,23 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    .hero-fx {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.18) 0%, transparent 52%),
+        linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 45%);
+    }
+
+    .hero-card > *:not(.hero-fx) {
+      position: relative;
+      z-index: 1;
     }
 
     .hero-card::before,
@@ -463,7 +531,7 @@
       align-items: center;
       gap: 8px;
       box-shadow: 0 4px 0 var(--crimson-border);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      transition: transform 100ms ease, box-shadow 100ms ease;
     }
 
     .mistakes-pill-btn:active {
@@ -588,7 +656,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.12s ease;
+      transition: all 120ms ease;
     }
 
     .sel-pill:disabled {
@@ -648,7 +716,7 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: transform 0.1s ease, filter 0.12s ease;
+      transition: transform 100ms ease, filter 120ms ease;
     }
 
     .btn-primary {
@@ -724,7 +792,7 @@
       justify-content: space-between;
       gap: 10px;
       box-shadow: 0 5px 0 var(--slate-lip);
-      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
     }
 
     .pathway-card::before,
@@ -787,7 +855,7 @@
     }
 
     /* =====================================================================
-       MODE 1B: MICRO-PATHWAY LEGO ASSEMBLER STAGE (2–3 BLANKS MAX)
+       MODE 1B: UNIFIED PATHWAY LEGO BUILDER STAGE (3 BLANKS + 6 BRICKS)
        ===================================================================== */
     .assembler-top {
       display: flex;
@@ -810,37 +878,16 @@
       line-height: 1.35;
     }
 
-    .mode-switch {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .progress-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      padding: 5px;
-      border-radius: 13px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      border-radius: 11px;
       background: var(--surface-2);
       border: 1.5px solid var(--border);
-    }
-
-    .mode-switch-btn {
-      min-height: 44px;
-      padding: 6px 12px;
-      border-radius: 9px;
-      border: 1.5px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.14s ease;
-    }
-
-    .mode-switch-btn.active {
-      background: var(--carbs);
-      border-color: var(--carbs-lip);
-      color: #FFFFFF;
-      box-shadow: 0 3px 0 var(--carbs-lip);
     }
 
     .assembler-controls {
@@ -875,7 +922,7 @@
     .progress-fill {
       height: 100%;
       background: var(--ok);
-      transition: width 0.24s ease;
+      transition: width 240ms ease;
     }
 
     .complete-banner {
@@ -887,6 +934,12 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+
+    .complete-banner.all-done {
+      background: var(--amber-bg);
+      border-color: var(--amber);
+      color: var(--amber-text);
     }
 
     .complete-title {
@@ -929,8 +982,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       padding: 2px 0;
       color: var(--text-subtle);
+      font-weight: 800;
     }
 
     .down-arrow {
@@ -940,6 +995,21 @@
       font-weight: 800;
       line-height: 1;
       user-select: none;
+    }
+
+    .plus-connector {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1;
     }
 
     .node-block {
@@ -963,37 +1033,76 @@
       box-shadow: 0 3px 0 var(--slate-lip);
     }
 
-    .node-enzyme-fixed {
-      position: relative;
-      margin-top: 7px;
+    .node-step-fixed {
       background: var(--protein-bg);
-      border: 2px solid var(--protein-border);
+      border: 1.5px solid var(--protein-border);
       color: var(--protein-text);
-      box-shadow: 0 4px 0 var(--protein-border);
+      border-radius: 999px;
+      padding: 7px 16px;
+      max-width: 460px;
+      font-size: 0.84rem;
+      font-weight: 800;
     }
 
-    .node-enzyme-fixed::before,
-    .node-enzyme-fixed::after {
-      content: "";
-      position: absolute;
-      top: -8px;
-      width: 22px;
-      height: 7px;
-      border-radius: 4px 4px 0 0;
+    .nested-step-box {
+      width: 100%;
+      max-width: 560px;
+      padding: 10px 12px 12px;
+      border-radius: 13px;
       background: var(--protein-bg);
-      border: 2px solid var(--protein-border);
-      border-bottom: none;
-      pointer-events: none;
+      border: 1.5px solid var(--protein-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
     }
 
-    .node-enzyme-fixed::before { left: 22px; }
-    .node-enzyme-fixed::after { left: 52px; }
+    .nested-step-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--protein-text);
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .branch-box {
+      margin-top: 10px;
+      padding: 12px 12px 14px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1.5px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .branch-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .branch-flow {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
 
     .slot-btn {
       position: relative;
       width: 100%;
       max-width: 560px;
-      min-height: 54px;
+      min-height: 56px;
       margin-top: 6px;
       padding: 10px 14px;
       border-radius: 12px;
@@ -1005,10 +1114,10 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 3px;
+      gap: 4px;
       min-width: 0;
       overflow-wrap: anywhere;
-      transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
     }
 
     .slot-btn.slot-active {
@@ -1016,7 +1125,7 @@
       background: var(--amber-bg);
       color: var(--amber-text);
       box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.24);
-      animation: slotPulse 1.6s ease-in-out infinite;
+      animation: slotPulse 1600ms ease-in-out infinite;
     }
 
     @keyframes slotPulse {
@@ -1031,7 +1140,7 @@
       color: var(--ok-text);
       box-shadow: 0 5px 0 var(--ok);
       cursor: default;
-      animation: legoSnap 0.32s cubic-bezier(0.22, 1.28, 0.36, 1) both;
+      animation: legoSnap 320ms cubic-bezier(0.22, 1.28, 0.36, 1) both;
     }
 
     .slot-btn.slot-filled::before,
@@ -1057,11 +1166,20 @@
       100% { transform: scale(1, 1); }
     }
 
-    .node-kind {
-      font-size: 0.66rem;
+    .role-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      font-size: 0.68rem;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      opacity: 0.85;
+      letter-spacing: 0.03em;
+    }
+
+    [data-theme="dark"] .role-chip {
+      background: rgba(255, 255, 255, 0.1);
     }
 
     .node-label {
@@ -1087,13 +1205,29 @@
       overflow-wrap: anywhere;
     }
 
+    .fixed-hint-tag {
+      width: 100%;
+      max-width: 560px;
+      margin-top: 2px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
     .hit-badge {
       font-weight: 800;
       margin-left: 5px;
       white-space: nowrap;
     }
 
-    /* Shuffled 3D Lego Brick Bank */
+    /* Shuffled 3D Lego Brick Bank (6 Bricks: 3 Correct + 3 Distractors) */
     .bank-box {
       padding: 14px 14px 16px;
       border-radius: 14px;
@@ -1132,7 +1266,7 @@
     .bank-grid {
       direction: ltr;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px 10px;
       padding-top: 4px;
       min-width: 0;
@@ -1159,7 +1293,7 @@
       min-width: 0;
       overflow-wrap: anywhere;
       box-shadow: 0 5px 0 var(--carbs-lip), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease, opacity 0.16s ease;
+      transition: transform 100ms ease, box-shadow 100ms ease, background 120ms ease, opacity 160ms ease;
     }
 
     .lego-bank-brick::before,
@@ -1215,7 +1349,7 @@
       background: var(--crimson-bg);
       color: var(--crimson-text);
       box-shadow: 0 5px 0 var(--crimson);
-      animation: brickShake 0.36s ease;
+      animation: brickShake 360ms ease;
     }
 
     .lego-bank-brick.shake-err::before,
@@ -1316,7 +1450,7 @@
       gap: 11px;
       min-width: 0;
       overflow-wrap: anywhere;
-      transition: background 0.12s ease, border-color 0.12s ease;
+      transition: background 120ms ease, border-color 120ms ease;
     }
 
     .opt-btn:hover:not(:disabled) {
@@ -1486,6 +1620,146 @@
       width: 100%;
     }
 
+    /* =====================================================================
+       COMPACT TWINS COMPARISON MODAL (3 CARDS ONLY)
+       ===================================================================== */
+    .twins-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    @supports ((-webkit-backdrop-filter: blur(6px)) or (backdrop-filter: blur(6px))) {
+      .twins-backdrop {
+        background: rgba(15, 23, 42, 0.56);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+      }
+    }
+
+    .twins-backdrop[hidden] {
+      display: none;
+    }
+
+    .twins-dialog {
+      width: 100%;
+      max-width: 940px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .twins-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .twins-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .twins-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 120ms ease;
+    }
+
+    .twins-close:hover {
+      background: var(--surface-hover);
+    }
+
+    .twins-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    @media (min-width: 900px) {
+      .twins-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .twin-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .twin-card-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .twin-side {
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .twin-side-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--carbs-text);
+    }
+
+    .twin-side.is-alt .twin-side-tag {
+      color: var(--dna-text);
+    }
+
+    .twin-side-text {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
     /* Footer */
     footer {
       border-top: 1.5px solid var(--border);
@@ -1510,15 +1784,17 @@
         gap: 6px;
       }
       .brand {
-        font-size: 0.88rem;
+        font-size: 0.86rem;
       }
       .nav-btn {
         padding: 0 9px;
         font-size: 0.78rem;
       }
       .mode-bar-title {
-        font-size: 0.8rem;
-        max-width: 155px;
+        font-size: 0.78rem;
+      }
+      #pickerBackBtn ~ .mode-bar-title {
+        display: none;
       }
       main {
         padding: 16px 10px 28px;
@@ -1545,6 +1821,19 @@
         justify-content: space-between;
       }
     }
+
+    @media (max-width: 420px) {
+      .twins-btn {
+        padding: 0 9px;
+        font-size: 0.76rem;
+      }
+      .twins-btn-full {
+        display: none;
+      }
+      .twins-btn-short {
+        display: inline;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1559,8 +1848,8 @@
     <!-- HOME HUB -->
     <section id="view-hub" class="view active" aria-label="الساحة الرئيسية">
       <div class="hub-hero">
-        <h1 class="hub-title"><bdi dir="ltr">Biochem Lego Lab — MED26</bdi></h1>
-        <p class="hub-subtitle">مسارات قصيرة مركّزة (2–3 فراغات بس) + بصمات الإنزيمات المضمونة.. وخلّ البايو بالجيب</p>
+        <h1 class="hub-title"><bdi dir="ltr">Biochem Lego — MED26</bdi></h1>
+        <p class="hub-subtitle">ركّب الـ 10 مسارات المضمونة واصيد بصمات الإنزيمات.. وخلّ البايو بالجيب</p>
       </div>
       <div id="heroGrid" class="hero-grid"></div>
       <div id="mistakesBar" class="mistakes-bar"></div>
@@ -1581,6 +1870,17 @@
     <bdi dir="ltr">Made by anas alharthi &bull; MED26 Clinical Biochemistry (22 Final Chapters — Carbs L1–L4 Only)</bdi>
   </footer>
 
+  <!-- COMPACT TWINS COMPARISON MODAL (3 CARDS ONLY) -->
+  <div id="twinsModal" class="twins-backdrop" role="dialog" aria-modal="true" aria-labelledby="twinsModalTitle" hidden>
+    <div class="twins-dialog">
+      <div class="twins-head">
+        <h2 id="twinsModalTitle" class="twins-title">⚖️ مقارنة التوائم</h2>
+        <button type="button" class="twins-close" id="closeTwinsBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="twinsGrid" class="twins-grid"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -1591,8 +1891,12 @@
       const STORAGE_KEYS = {
         theme: 'med26_exam_lab_theme',
         mistakesIds: 'med26_enzimat_clue_mistakes',
-        completedPaths: 'med26_micro_pathways_completed'
+        completedPaths: 'med26_unified_pathways_completed'
       };
+
+      try {
+        window.localStorage.removeItem('med26_micro_pathways_completed');
+      } catch (e) {}
 
       function safeRead(key, fallback) {
         try {
@@ -1638,283 +1942,227 @@
       };
 
       /* =====================================================================
-         MODE 1: 10 SHORT MICRO-PATHWAYS (STRICT HARD CAP: 2–3 BLANKS MAX)
-         In 'enzyme' mode -> all enzyme nodes (2 or 3) are blanks.
-         In 'compound' mode -> node[0] is anchored as starting substrate;
-         remaining compound nodes (2 or 3) are blanks.
+         MODE 1: 10 UNIFIED PATHWAYS (3 BLANKS + 3 SAME-SECTION DISTRACTORS)
+         22 Final Chapters Only — Carbs (1), Lipids (3), Protein (3), DNA (3)
          ===================================================================== */
       const PATHWAYS = [
         {
-          id: 'mp1-carb-abs',
+          id: 'p01',
           section: 'carbs',
           chapter: 'Carbs L4',
-          title: 'Carb Absorption',
+          title: 'Carb Absorption &amp; Transporters',
           nodes: [
-            { type: 'compound', label: 'Dietary Sucrose / Lactose' },
+            { kind: 'fixed', label: 'Dietary Sucrose' },
             {
-              type: 'enzyme',
-              label: 'Sucrase-isomaltase / Lactase',
-              hit: 'Brush border; sweetened cereals vs dairy.'
+              kind: 'blank',
+              slotId: 'p01-b1',
+              role: 'Enzyme',
+              label: 'Sucrase-isomaltase',
+              hint: 'Sweetened cereals vignette; Lactase drops post-weaning'
             },
-            { type: 'compound', label: 'Luminal Glucose' },
-            {
-              type: 'enzyme',
-              label: 'SGLT-1',
-              hit: 'Apical active Na+ uptake.'
-            },
-            { type: 'compound', label: 'Enterocyte' },
-            {
-              type: 'enzyme',
-              label: 'GLUT-2',
-              hit: 'Basal border exit; GLUT-4 = insulin-dependent.'
-            },
-            { type: 'compound', label: 'Blood Glucose' }
-          ]
+            { kind: 'fixed', label: 'Luminal Glucose' },
+            { kind: 'blank', slotId: 'p01-b2', role: 'Carrier', label: 'SGLT-1' },
+            { kind: 'fixed', label: 'Enterocyte' },
+            { kind: 'blank', slotId: 'p01-b3', role: 'Carrier', label: 'GLUT-2' }
+          ],
+          distractors: ['GLUT-4', 'GLUT-5', 'Hyaluronidase']
         },
         {
-          id: 'mp2-carnitine',
+          id: 'p02',
           section: 'lipids',
           chapter: 'Lipids L2',
-          title: 'Carnitine Shuttle',
+          title: 'Carnitine Shuttle &amp; β-Oxidation',
           nodes: [
-            { type: 'compound', label: 'LCFA' },
+            { kind: 'fixed', label: 'LCFA' },
+            { kind: 'blank', slotId: 'p02-b1', role: 'Location', label: 'Cytosol' },
             {
-              type: 'enzyme',
-              label: 'Acyl-CoA synthetase',
-              hit: 'First activated in Cytosol.'
+              kind: 'blank',
+              slotId: 'p02-b2',
+              role: 'Carrier',
+              label: 'Carnitine',
+              hint: 'CPT-I liver inability to use LCFA during fasting; Carnitine palmitoyltransferase II muscle High CK &amp; myoglobinuria; MCAD &le; 12C'
             },
-            { type: 'compound', label: 'Acyl-CoA' },
-            {
-              type: 'enzyme',
-              label: 'Carnitine palmitoyltransferase I',
-              hit: 'Rate-limiting; Liver defect = inability to use LCFA during fasting &amp; fasting hypoglycemia.'
-            },
-            { type: 'compound', label: 'Acylcarnitine' },
-            {
-              type: 'enzyme',
-              label: 'Carnitine palmitoyltransferase II',
-              hit: 'Muscle defect = High CK, myoglobinuria.'
-            },
-            {
-              type: 'compound',
-              label: 'Matrix Acyl-CoA',
-              hit: 'β-Oxidation uses FAD and NAD+; MCAD defect affects &le; 12C medium-chain FAs.'
-            }
-          ]
+            { kind: 'blank', slotId: 'p02-b3', role: 'Cofactor', label: 'FAD and NAD+' }
+          ],
+          distractors: ['Microsomes', 'Citrate', 'NAD+ and NADP+']
         },
         {
-          id: 'mp3-ketogenesis',
+          id: 'p03',
           section: 'lipids',
           chapter: 'Lipids L2',
           title: 'Ketogenesis &amp; Ketolysis',
           nodes: [
-            { type: 'compound', label: 'Acetyl-CoA (Liver Mito)' },
-            {
-              type: 'enzyme',
-              label: 'HMG-CoA synthase',
-              hit: 'Rate-limiting; no OAA needed.'
-            },
-            {
-              type: 'compound',
-              label: 'β-Hydroxybutyrate',
-              hit: 'Brain alternate fuel in fasting.'
-            },
-            {
-              type: 'enzyme',
-              label: 'Thiophorase',
-              hit: 'Extrahepatic ONLY — absent in liver.'
-            },
-            { type: 'compound', label: '2 Acetyl-CoA' }
-          ]
+            { kind: 'fixed', label: 'Acetyl-CoA (Liver Mito)' },
+            { kind: 'blank', slotId: 'p03-b1', role: 'Rate-limiting enzyme', label: 'HMG-CoA synthase' },
+            { kind: 'blank', slotId: 'p03-b2', role: 'Compound', label: 'Beta-hydroxybutyrate' },
+            { kind: 'fixed', label: 'Acetoacetate' },
+            { kind: 'blank', slotId: 'p03-b3', role: 'Enzyme', label: 'Thiophorase' },
+            { kind: 'fixed', label: '2 Acetyl-CoA' }
+          ],
+          distractors: ['Acetyl-CoA carboxylase', 'Oxaloacetate', 'HMG-CoA lyase']
         },
         {
-          id: 'mp4-fa-synth',
+          id: 'p04',
           section: 'lipids',
           chapter: 'Lipids L2',
-          title: 'De Novo FA Synthesis',
+          title: 'De Novo Fatty Acid Synthesis',
           nodes: [
-            { type: 'compound', label: 'Cytosolic Citrate' },
-            {
-              type: 'enzyme',
-              label: 'ATP-citrate lyase',
-              hit: 'Produces cytosolic Acetyl-CoA.'
-            },
-            { type: 'compound', label: 'Acetyl-CoA' },
-            {
-              type: 'enzyme',
-              label: 'Acetyl-CoA carboxylase',
-              hit: 'Rate-limiting; Biotin + ATP; +Insulin.'
-            },
-            { type: 'compound', label: 'Malonyl-CoA' },
-            {
-              type: 'enzyme',
-              label: 'Fatty acid synthase',
-              hit: 'Uses NADPH, ACP = Pantothenic acid.'
-            },
-            { type: 'compound', label: 'Palmitate (16C, No double bond)' }
-          ]
+            { kind: 'fixed', label: 'Cytosolic Citrate' },
+            { kind: 'step', label: 'ATP-citrate lyase' },
+            { kind: 'fixed', label: 'Acetyl-CoA' },
+            { kind: 'blank', slotId: 'p04-b1', role: 'Rate-limiting enzyme', label: 'Acetyl-CoA carboxylase' },
+            { kind: 'blank', slotId: 'p04-b2', role: 'Compound', label: 'Malonyl-CoA' },
+            { kind: 'blank', slotId: 'p04-b3', role: 'Cofactor', label: 'NADPH', stepPrefix: 'FA synthase +' },
+            { kind: 'fixed', label: 'Palmitate (16C, No double bond)' }
+          ],
+          distractors: ['HMG-CoA synthase', 'Propionyl-CoA', 'NADH']
         },
         {
-          id: 'mp5-urea',
+          id: 'p05',
           section: 'protein',
           chapter: 'Protein L#3',
-          title: 'Urea Cycle (High-Yield Core)',
+          title: 'Urea Cycle Core',
           nodes: [
-            { type: 'compound', label: 'NH3 + CO2' },
-            {
-              type: 'enzyme',
-              label: 'CPS-I',
-              hit: 'Mitochondria, rate-limiting, +NAG.'
-            },
-            { type: 'compound', label: 'Carbamoyl-P' },
-            {
-              type: 'enzyme',
-              label: 'OTC',
-              hit: 'Mitochondria; Hyperammonemia Type II.'
-            },
-            {
-              type: 'compound',
-              label: 'Citrulline (+ Aspartate = 2nd N; 3 ATP total)',
-              hit: 'Aspartate donates 2nd N; Urea cycle costs 3 ATP total.'
-            },
-            {
-              type: 'enzyme',
-              label: 'Arginase',
-              hit: 'Cytosol, liver only.'
-            },
-            { type: 'compound', label: 'Urea + Ornithine' }
-          ]
+            { kind: 'fixed', label: 'NH3 + CO2' },
+            { kind: 'blank', slotId: 'p05-b1', role: 'Activator', label: 'N-Acetylglutamate (NAG)', connector: '+' },
+            { kind: 'blank', slotId: 'p05-b2', role: 'Rate-limiting enzyme', label: 'CPS-I' },
+            { kind: 'fixed', label: 'Carbamoyl phosphate' },
+            { kind: 'step', label: 'OTC' },
+            { kind: 'fixed', label: 'Citrulline' },
+            { kind: 'blank', slotId: 'p05-b3', role: 'Compound', label: 'Aspartate', connector: '+' },
+            { kind: 'fixed', label: 'Urea + Ornithine' }
+          ],
+          distractors: ['Glutamate', 'Arginase', 'Glutamine']
         },
         {
-          id: 'mp6-phe-tyr',
+          id: 'p06',
           section: 'protein',
           chapter: 'Protein L#7',
           title: 'Phe &amp; Tyr Classic Blocks',
           nodes: [
-            { type: 'compound', label: 'Phenylalanine' },
+            { kind: 'fixed', label: 'Phenylalanine' },
             {
-              type: 'enzyme',
-              label: 'Phenylalanine hydroxylase (I) / DHBR (II)',
-              hit: 'BH4 + NADPH; PKU = mousy odor, FeCl3 blue-green.'
+              kind: 'blank',
+              slotId: 'p06-b1',
+              role: 'Cofactor',
+              label: 'Tetrahydrobiopterin (BH4)',
+              connector: '+',
+              hint: 'Regenerated with NADPH, NOT NADH — L#7 slide'
             },
-            { type: 'compound', label: 'Tyrosine' },
+            { kind: 'blank', slotId: 'p06-b2', role: 'Enzyme', label: 'Phenylalanine hydroxylase (I) / DHBR (II)' },
+            { kind: 'fixed', label: 'Tyrosine', fixedHint: 'Tyrosinase Cu2+ ➔ Melanin / Albinism' },
+            { kind: 'fixed', label: 'Homogentisate' },
             {
-              type: 'enzyme',
+              kind: 'blank',
+              slotId: 'p06-b3',
+              role: 'Enzyme',
               label: 'Homogentisate oxidase',
-              hit: 'Alkaptonuria = black urine on standing.'
+              hint: 'Alkaptonuria = black urine on standing; Tyrosinemia Type I = I: Fumarylacetoacetate hydrolase'
             },
-            { type: 'compound', label: 'Fumarylacetoacetate' },
-            {
-              type: 'enzyme',
-              label: 'I: Fumarylacetoacetate hydrolase',
-              hit: 'Tyrosinemia Type I = cirrhosis, short lifespan.'
-            },
-            { type: 'compound', label: 'Fumarate + Acetoacetate' }
-          ]
+            { kind: 'fixed', label: 'Fumarate + Acetoacetate' }
+          ],
+          distractors: ['NADH + H+', 'Tyrosinase', 'I: Fumarylacetoacetate hydrolase']
         },
         {
-          id: 'mp7-homocysteine',
+          id: 'p07',
           section: 'protein',
           chapter: 'Protein L#6',
-          title: 'Homocysteine Crossroads',
+          title: 'Homocysteine &amp; Cysteine',
           nodes: [
-            { type: 'compound', label: 'Homocysteine + Serine' },
-            {
-              type: 'enzyme',
-              label: 'Cystathionine β-synthase (B6)',
-              hit: 'Defect = Homocystinuria Type I: High Hcy + High Met.'
-            },
-            { type: 'compound', label: 'Cystathionine' },
-            {
-              type: 'enzyme',
-              label: 'Cystathionase (B6)',
-              hit: 'Defect = Cystathionuria.'
-            },
-            {
-              type: 'compound',
-              label: 'Cysteine',
-              hit: 'Remethylation back to Met needs B12 + Folate; defect = High Hcy + Low Met.'
-            }
-          ]
+            { kind: 'fixed', label: 'Homocysteine + Serine' },
+            { kind: 'blank', slotId: 'p07-b1', role: 'Enzyme', label: 'Cystathionine β-synthase' },
+            { kind: 'fixed', label: 'Cystathionine' },
+            { kind: 'blank', slotId: 'p07-b2', role: 'Enzyme', label: 'Cystathionase' },
+            { kind: 'fixed', label: 'Cysteine' }
+          ],
+          branch: {
+            title: 'Side Branch: Homocysteine ➔ Methionine',
+            nodes: [
+              { kind: 'fixed', label: 'Homocysteine' },
+              { kind: 'blank', slotId: 'p07-b3', role: 'Vitamin', label: 'Folate', stepSuffix: '+ B12' },
+              { kind: 'fixed', label: 'Methionine' }
+            ]
+          },
+          distractors: ['Methionine synthase', 'Glutamate dehydrogenase', 'Vitamin C']
         },
         {
-          id: 'mp8-bcaa',
-          section: 'protein',
-          chapter: 'Protein L#8',
-          title: 'BCAA Blocks',
-          nodes: [
-            { type: 'compound', label: 'Val, Leu, Ile (α-Ketoacids)' },
-            {
-              type: 'enzyme',
-              label: 'Branched-chain α-keto acid dehydrogenase (BCKDH)',
-              hit: 'B1; MSUD = burnt sugar + Rothera positive.'
-            },
-            { type: 'compound', label: 'Acyl-CoAs' },
-            {
-              type: 'enzyme',
-              label: 'Isovaleryl-CoA dehydrogenase',
-              hit: 'Leu only; Isovaleric acidemia = cheesy odor.'
-            },
-            { type: 'compound', label: 'Propionyl-CoA / HMG-CoA' }
-          ]
-        },
-        {
-          id: 'mp9-pyrimidine',
+          id: 'p08',
           section: 'dna',
           chapter: 'DNA L3',
-          title: 'Pyrimidine High-Yield Steps',
+          title: 'Pyrimidine &amp; Nucleotide Blockers',
           nodes: [
-            { type: 'compound', label: 'Glutamine + CO2' },
-            {
-              type: 'enzyme',
-              label: 'CPS-II',
-              hit: 'Cytosol, rate-limiting.'
-            },
-            { type: 'compound', label: 'Dihydroorotate' },
-            {
-              type: 'enzyme',
-              label: 'Dihydroorotate dehydrogenase',
-              hit: 'ONLY mitochondrial pyrimidine enzyme.'
-            },
-            { type: 'compound', label: 'Orotate' },
-            {
-              type: 'enzyme',
-              label: 'UMP synthase (+PRPP)',
-              hit: 'Orotic aciduria; Rx: oral uridine.'
-            },
-            {
-              type: 'compound',
-              label: 'UMP',
-              hit: '5-FU blocks Thymidylate synthase; Hydroxyurea blocks Ribonucleotide reductase.'
-            }
-          ]
+            { kind: 'fixed', label: 'Dihydroorotate' },
+            { kind: 'blank', slotId: 'p08-b1', role: 'Enzyme', label: 'Dihydroorotate dehydrogenase' },
+            { kind: 'fixed', label: 'Orotate' },
+            { kind: 'blank', slotId: 'p08-b2', role: 'Drug-Rx', label: 'Oral uridine', stepPrefix: 'UMP synthase —' },
+            { kind: 'fixed', label: 'NDP' },
+            { kind: 'blank', slotId: 'p08-b3', role: 'Drug-Rx', label: 'Hydroxyurea', stepPrefix: 'Ribonucleotide reductase —' },
+            { kind: 'fixed', label: 'dNDP' }
+          ],
+          distractors: ['CPS-II', 'Vitamin B12', 'Allopurinol']
         },
         {
-          id: 'mp10-purine',
+          id: 'p09',
           section: 'dna',
           chapter: 'DNA L2–L3',
-          title: 'Purine Salvage &amp; Gout',
+          title: 'Purine Synthesis, Salvage &amp; Gout',
           nodes: [
-            { type: 'compound', label: 'Adenosine' },
-            {
-              type: 'enzyme',
-              label: 'Adenosine deaminase (ADA)',
-              hit: 'SCID: T &amp; B immunodeficiency.'
-            },
-            { type: 'compound', label: 'Hypoxanthine' },
-            {
-              type: 'enzyme',
-              label: 'HGPRT (+PRPP)',
-              hit: 'Salvage to IMP; Lesch-Nyhan = orange sand + self-mutilation.'
-            },
-            { type: 'compound', label: 'Xanthine' },
-            {
-              type: 'enzyme',
-              label: 'Xanthine oxidase',
-              hit: 'Blocked by Allopurinol; defect = Hypouricemia; Gout &gt; 6.8 mg/dL, pH &lt; 4.'
-            },
-            { type: 'compound', label: 'Uric acid' }
-          ]
+            { kind: 'fixed', label: 'PRPP' },
+            { kind: 'blank', slotId: 'p09-b1', role: 'Compound', label: 'IMP' },
+            { kind: 'fixed', label: 'Hypoxanthine' },
+            { kind: 'fixed', label: 'Xanthine' },
+            { kind: 'blank', slotId: 'p09-b2', role: 'Enzyme', label: 'Xanthine oxidase' },
+            { kind: 'fixed', label: 'Uric acid' }
+          ],
+          branch: {
+            title: 'Salvage Branch: Hypoxanthine ➔ IMP',
+            nodes: [
+              { kind: 'fixed', label: 'Hypoxanthine' },
+              { kind: 'blank', slotId: 'p09-b3', role: 'Salvage enzyme', label: 'HGPRT' },
+              { kind: 'fixed', label: 'IMP' }
+            ]
+          },
+          distractors: ['XMP', 'Adenosine deaminase (ADA)', 'PRPP synthetase']
+        },
+        {
+          id: 'p10',
+          section: 'dna',
+          chapter: 'DNA L5',
+          title: 'DNA Replication Fork',
+          nodes: [
+            { kind: 'fixed', label: 'dsDNA' },
+            { kind: 'blank', slotId: 'p10-b1', role: 'Fork protein', label: 'Helicase' },
+            { kind: 'blank', slotId: 'p10-b2', role: 'Fork protein', label: 'SSBP' },
+            { kind: 'blank', slotId: 'p10-b3', role: 'Fork protein', label: 'Topoisomerase' }
+          ],
+          distractors: ['DNA ligase', 'Telomerase', 'Excinuclease']
+        }
+      ];
+
+      /* =====================================================================
+         COMPACT TWINS COMPARISON DATA (EXACTLY 3 CARDS)
+         ===================================================================== */
+      const TWINS = [
+        {
+          title: 'CPT-I vs CPT-II',
+          leftLabel: 'CPT-I',
+          leftText: 'Liver — inability to use LCFA during fasting',
+          rightLabel: 'CPT-II',
+          rightText: 'Muscle — High CK + myoglobinuria'
+        },
+        {
+          title: 'Homocystinuria Type I vs Remethylation defect',
+          leftLabel: 'Homocystinuria Type I',
+          leftText: 'High Homocysteine + High Methionine (Low Cysteine)',
+          rightLabel: 'Remethylation defect',
+          rightText: 'High Homocysteine + Low Methionine'
+        },
+        {
+          title: 'Starvation vs DKA',
+          leftLabel: 'Starvation',
+          leftText: 'Ketonuria without glycosuria',
+          rightLabel: 'DKA',
+          rightText: 'Ketonuria with glycosuria'
         }
       ];
 
@@ -2157,13 +2405,13 @@
         mistakesIds: new Set(Array.isArray(savedMistakes) ? savedMistakes : []),
         completedPaths: new Set(Array.isArray(savedCompleted) ? savedCompleted : []),
         builder: {
-          subview: 'picker',   /* 'picker' | 'stage' */
+          subview: 'stage',    /* 'picker' | 'stage' */
           secFilter: 'all',
           pathwayId: null,
-          buildMode: 'enzyme', /* 'enzyme' | 'compound' */
-          filledIndices: new Set(),
-          activeSlotIdx: null,
-          bank: [],            /* [{ bid, label, used }] */
+          prevPathwayId: null,
+          filledSlotIds: new Set(),
+          activeSlotId: null,
+          bank: [],            /* [{ bid, targetSlotId, label, used }] */
           wrongBid: null,
           wrongMsg: false,
           revealedAll: false
@@ -2182,11 +2430,30 @@
         }
       };
 
-      /* Helper: determine if node index is an interactive blank in current buildMode.
-         HARD CAP 2–3 BLANKS MAX: in 'compound' mode, node[0] stays anchored as given substrate! */
-      function isTargetSlot(node, idx, mode) {
-        if (mode === 'enzyme') return node.type === 'enzyme';
-        return node.type === 'compound' && idx > 0;
+      /* Prune stored Mode 1 pathway IDs strictly to p01-p10 */
+      (function pruneCompletedPaths() {
+        const valid = new Set(PATHWAYS.map(function (p) { return p.id; }));
+        let changed = false;
+        state.completedPaths.forEach(function (id) {
+          if (!valid.has(id)) {
+            state.completedPaths.delete(id);
+            changed = true;
+          }
+        });
+        if (changed) safeWrite(STORAGE_KEYS.completedPaths, Array.from(state.completedPaths));
+      })();
+
+      function getPathwayBlanks(p) {
+        const out = [];
+        p.nodes.forEach(function (n) {
+          if (n.kind === 'blank') out.push(n);
+        });
+        if (p.branch && Array.isArray(p.branch.nodes)) {
+          p.branch.nodes.forEach(function (n) {
+            if (n.kind === 'blank') out.push(n);
+          });
+        }
+        return out;
       }
 
       function buildCluePool() {
@@ -2245,7 +2512,9 @@
         heroGrid: document.getElementById('heroGrid'),
         mistakesBar: document.getElementById('mistakesBar'),
         builderRoot: document.getElementById('builderRoot'),
-        clueRoot: document.getElementById('clueRoot')
+        clueRoot: document.getElementById('clueRoot'),
+        twinsModal: document.getElementById('twinsModal'),
+        twinsGrid: document.getElementById('twinsGrid')
       };
 
       /* =====================================================================
@@ -2298,13 +2567,13 @@
                   '<rect x="3" y="7.5" width="18" height="12.5" rx="2.5" fill="#FFFFFF" fill-opacity="0.95"/>' +
                 '</svg>' +
               '</span>' +
-              '<span>' + ltr('Biochem Lego Lab — MED26') + '</span>' +
+              '<span>' + ltr('Biochem Lego — MED26') + '</span>' +
             '</div>';
         } else if (state.view === 'builder') {
           if (state.builder.subview === 'stage') {
             els.topbarStart.innerHTML =
               '<button type="button" class="nav-btn" id="homeBackBtn">🏠 الرئيسية</button>' +
-              '<button type="button" class="nav-btn" id="pickerBackBtn">🧱 المسارات</button>' +
+              '<button type="button" class="nav-btn" id="pickerBackBtn">🧱 كل المسارات</button>' +
               '<span class="mode-bar-title">' + ltr('Pathway Builder') + '</span>';
           } else {
             els.topbarStart.innerHTML =
@@ -2319,7 +2588,41 @@
         }
 
         els.topbarEnd.innerHTML =
+          '<button type="button" class="twins-btn" id="openTwinsBtn" aria-label="مقارنة التوائم">' +
+            '<span aria-hidden="true">⚖️</span>' +
+            '<span class="twins-btn-full">مقارنة التوائم</span>' +
+            '<span class="twins-btn-short">التوائم</span>' +
+          '</button>' +
           '<button type="button" class="theme-btn" id="themeToggle" aria-label="' + themeLabel + '" title="' + themeLabel + '">' + themeIcon + '</button>';
+      }
+
+      function renderTwinsModal() {
+        els.twinsGrid.innerHTML = TWINS.map(function (t) {
+          return (
+            '<div class="twin-card">' +
+              '<h3 class="twin-card-title">' + ltr(t.title) + '</h3>' +
+              '<div class="twin-side">' +
+                '<span class="twin-side-tag">' + ltr(t.leftLabel) + '</span>' +
+                '<span class="twin-side-text">' + ltr(t.leftText) + '</span>' +
+              '</div>' +
+              '<div class="twin-side is-alt">' +
+                '<span class="twin-side-tag">' + ltr(t.rightLabel) + '</span>' +
+                '<span class="twin-side-text">' + ltr(t.rightText) + '</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function openTwinsModal() {
+        renderTwinsModal();
+        els.twinsModal.hidden = false;
+        document.body.classList.add('modal-open');
+      }
+
+      function closeTwinsModal() {
+        els.twinsModal.hidden = true;
+        document.body.classList.remove('modal-open');
       }
 
       function goHome() {
@@ -2331,17 +2634,20 @@
          VIEW 1: HOME HUB (2 CHUNKY 3D LEGO CARDS + CONDITIONAL MISTAKES PILL)
          ===================================================================== */
       function renderHub() {
+        const doneCount = state.completedPaths.size;
         els.heroGrid.innerHTML =
           '<button type="button" class="hero-card card-builder" data-open-mode="builder">' +
+            '<span class="hero-fx" aria-hidden="true"></span>' +
             '<div class="hero-card-top">' +
               '<h2 class="hero-card-title">🧱 ' + ltr('Lego Pathway Builder') + '</h2>' +
-              '<span class="hero-pill">' + PATHWAYS.length + ' مسارات قصيرة</span>' +
+              '<span class="hero-pill">' + doneCount + ' / ' + PATHWAYS.length + ' مسار</span>' +
             '</div>' +
-            '<p class="hero-card-desc">10 مسارات مركّزة (2–3 فراغات بس) بوضعين: ركّب الإنزيمات أو ركّب المركبات، مع موضع السؤال لكل خطوة.</p>' +
+            '<p class="hero-card-desc">10 مسارات موحّدة (3 فراغات و6 قطع ليقو لكل مسار) تبدأ عشوائي وتكشف مواضع الأسئلة.</p>' +
             '<span class="hero-cta">ابدأ التركيب ←</span>' +
           '</button>' +
 
           '<button type="button" class="hero-card card-clue" data-open-mode="clue">' +
+            '<span class="hero-fx" aria-hidden="true"></span>' +
             '<div class="hero-card-top">' +
               '<h2 class="hero-card-title">🎯 ' + ltr('Clue Shot') + '</h2>' +
               '<span class="hero-pill">★ ' + CLUE_SHOTS.length + ' بصمة من الإنزيمات</span>' +
@@ -2359,10 +2665,31 @@
       }
 
       /* =====================================================================
-         MODE 1: MICRO-PATHWAY LEGO BUILDER (STRICT 2–3 BLANKS MAX)
+         MODE 1: UNIFIED LEGO PATHWAY BUILDER (10 PATHWAYS, 3 BLANKS + 6 BRICKS)
          ===================================================================== */
       function getPathwayById(pid) {
         return PATHWAYS.find(function (p) { return p.id === pid; }) || PATHWAYS[0];
+      }
+
+      function pickRandomPathwayId() {
+        const allIds = PATHWAYS.map(function (p) { return p.id; });
+        const prev = state.builder.prevPathwayId;
+        const unfinished = allIds.filter(function (id) { return !state.completedPaths.has(id); });
+        let pool = unfinished.filter(function (id) { return id !== prev; });
+        if (!pool.length && unfinished.length) {
+          pool = unfinished;
+        }
+        if (!pool.length) {
+          pool = allIds.filter(function (id) { return id !== prev; });
+        }
+        if (!pool.length) {
+          pool = allIds;
+        }
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function openRandomPathway() {
+        initPathwayStage(pickRandomPathwayId());
       }
 
       function openBuilderPicker() {
@@ -2371,62 +2698,72 @@
         renderBuilderView();
       }
 
-      function initPathwayStage(pathwayId, buildMode) {
+      function initPathwayStage(pathwayId) {
         const p = getPathwayById(pathwayId);
-        const mode = buildMode || 'enzyme';
         state.builder.subview = 'stage';
         state.builder.pathwayId = p.id;
-        state.builder.buildMode = mode;
-        state.builder.filledIndices = new Set();
+        state.builder.prevPathwayId = p.id;
+        state.builder.filledSlotIds = new Set();
         state.builder.wrongBid = null;
         state.builder.wrongMsg = false;
         state.builder.revealedAll = false;
 
-        const targetIndices = [];
+        const blanks = getPathwayBlanks(p);
         const bricks = [];
-        p.nodes.forEach(function (node, idx) {
-          if (isTargetSlot(node, idx, mode)) {
-            targetIndices.push(idx);
-            bricks.push({ bid: p.id + '-' + mode + '-' + idx, label: node.label, used: false });
-          }
+        blanks.forEach(function (slot) {
+          bricks.push({
+            bid: 'b-' + slot.slotId,
+            targetSlotId: slot.slotId,
+            label: slot.label,
+            used: false
+          });
+        });
+        p.distractors.forEach(function (dist, i) {
+          bricks.push({
+            bid: 'd-' + p.id + '-' + i,
+            targetSlotId: null,
+            label: dist,
+            used: false
+          });
         });
 
-        state.builder.activeSlotIdx = targetIndices.length ? targetIndices[0] : null;
+        state.builder.activeSlotId = blanks.length ? blanks[0].slotId : null;
         state.builder.bank = shuffleArray(bricks);
 
         setActiveView('builder');
         renderBuilderView();
       }
 
-      function findNextEmptySlot(p, mode, afterIdx) {
-        for (let i = afterIdx + 1; i < p.nodes.length; i += 1) {
-          if (isTargetSlot(p.nodes[i], i, mode) && !state.builder.filledIndices.has(i)) return i;
+      function findNextEmptySlotId(p, afterSlotId) {
+        const blanks = getPathwayBlanks(p);
+        const curPos = blanks.findIndex(function (s) { return s.slotId === afterSlotId; });
+        for (let i = curPos + 1; i < blanks.length; i += 1) {
+          if (!state.builder.filledSlotIds.has(blanks[i].slotId)) return blanks[i].slotId;
         }
-        for (let i = 0; i < p.nodes.length; i += 1) {
-          if (isTargetSlot(p.nodes[i], i, mode) && !state.builder.filledIndices.has(i)) return i;
+        for (let i = 0; i < blanks.length; i += 1) {
+          if (!state.builder.filledSlotIds.has(blanks[i].slotId)) return blanks[i].slotId;
         }
         return null;
       }
 
       function handleBankBrickTap(bid) {
         const p = getPathwayById(state.builder.pathwayId);
-        const mode = state.builder.buildMode;
-        const activeIdx = state.builder.activeSlotIdx;
-        if (activeIdx === null || state.builder.revealedAll) return;
+        const activeId = state.builder.activeSlotId;
+        if (!activeId || state.builder.revealedAll) return;
 
         const brick = state.builder.bank.find(function (b) { return b.bid === bid; });
         if (!brick || brick.used) return;
 
-        const targetNode = p.nodes[activeIdx];
-        if (normText(brick.label) === normText(targetNode.label)) {
+        /* Strictly match brick to active slot by ID, never by label */
+        if (brick.targetSlotId !== null && brick.targetSlotId === activeId) {
           brick.used = true;
-          state.builder.filledIndices.add(activeIdx);
+          state.builder.filledSlotIds.add(activeId);
           state.builder.wrongBid = null;
           state.builder.wrongMsg = false;
-          state.builder.activeSlotIdx = findNextEmptySlot(p, mode, activeIdx);
+          state.builder.activeSlotId = findNextEmptySlotId(p, activeId);
 
-          if (state.builder.activeSlotIdx === null) {
-            state.completedPaths.add(p.id + ':' + mode);
+          if (state.builder.activeSlotId === null) {
+            state.completedPaths.add(p.id);
             persistCompleted();
           }
           renderBuilderStage();
@@ -2439,16 +2776,26 @@
 
       function revealPathwaySolution() {
         const p = getPathwayById(state.builder.pathwayId);
-        const mode = state.builder.buildMode;
-        p.nodes.forEach(function (node, idx) {
-          if (isTargetSlot(node, idx, mode)) state.builder.filledIndices.add(idx);
+        const blanks = getPathwayBlanks(p);
+        blanks.forEach(function (slot) {
+          state.builder.filledSlotIds.add(slot.slotId);
         });
-        state.builder.bank.forEach(function (b) { b.used = true; });
-        state.builder.activeSlotIdx = null;
+        state.builder.bank.forEach(function (b) {
+          if (b.targetSlotId !== null) b.used = true;
+        });
+        state.builder.activeSlotId = null;
         state.builder.wrongBid = null;
         state.builder.wrongMsg = false;
         state.builder.revealedAll = true;
+        /* Reveal Solution intentionally does NOT add p.id to completedPaths */
         renderBuilderStage();
+      }
+
+      function resetAllProgress() {
+        state.completedPaths.clear();
+        persistCompleted();
+        if (state.builder.subview === 'picker') renderBuilderPicker();
+        else renderBuilderStage();
       }
 
       function renderBuilderPicker() {
@@ -2476,15 +2823,20 @@
           ? PATHWAYS
           : PATHWAYS.filter(function (p) { return p.section === state.builder.secFilter; });
 
+        const doneCount = state.completedPaths.size;
+        const allDoneBanner = doneCount === PATHWAYS.length
+          ? '<div class="complete-banner all-done">' +
+              '<p class="complete-title">🏆 كفو! أنجزت ' + doneCount + ' / ' + PATHWAYS.length + ' مسار بالكامل</p>' +
+              '<div class="complete-actions">' +
+                '<button type="button" class="btn-primary" id="randomPathwayBtn">🎲 مسار عشوائي</button>' +
+                '<button type="button" class="btn-danger" id="resetProgressBtn">🗑️ تصفير التقدم</button>' +
+              '</div>' +
+            '</div>'
+          : '';
+
         const cardsHtml = visible.map(function (p) {
-          const blankCount = p.nodes.filter(function (n, idx) { return isTargetSlot(n, idx, 'enzyme'); }).length;
-          const doneEnz = state.completedPaths.has(p.id + ':enzyme');
-          const doneCmp = state.completedPaths.has(p.id + ':compound');
-          const doneBadge = (doneEnz && doneCmp)
-            ? '<span class="done-pill">✓ مكتمل بالكامل</span>'
-            : (doneEnz || doneCmp)
-              ? '<span class="done-pill">✓ ' + (doneEnz ? 'إنزيمات' : 'مركبات') + '</span>'
-              : '';
+          const isDone = state.completedPaths.has(p.id);
+          const doneBadge = isDone ? '<span class="done-pill">✓ مكتمل</span>' : '';
 
           return (
             '<button type="button" class="pathway-card ' + SECTIONS[p.section].stripe + '" data-open-pathway="' + p.id + '">' +
@@ -2494,7 +2846,7 @@
               '</div>' +
               '<h2 class="pcard-title">' + ltr(p.title) + '</h2>' +
               '<div class="pcard-foot">' +
-                '<span>' + blankCount + ' فراغات فقط</span>' +
+                '<span>3 فراغات &middot; 6 قطع</span>' +
                 '<span>ابدأ التركيب ←</span>' +
               '</div>' +
             '</button>'
@@ -2504,82 +2856,109 @@
         els.builderRoot.innerHTML =
           '<div class="panel-card">' +
             '<div class="picker-header">' +
-              '<div>' +
+              '<div class="assembler-head-row">' +
                 '<h1 class="setup-title">🧱 ' + ltr('Lego Pathway Builder') + '</h1>' +
-                '<p class="setup-desc">10 مسارات سريعة ومركّزة (2 إلى 3 فراغات فقط بكل وضع) بدون حشو.</p>' +
+                '<span class="progress-label">التقدم: ' + doneCount + ' / ' + PATHWAYS.length + '</span>' +
+              '</div>' +
+              '<p class="setup-desc">10 مسارات موحّدة (3 فراغات و6 قطع ليقو لكل مسار) مع موضع السؤال لكل خطوة.</p>' +
+              '<div class="ctrl-group">' +
+                '<button type="button" class="btn-primary" id="randomPathwayBtn">🎲 مسار عشوائي</button>' +
+                (doneCount > 0 ? '<button type="button" class="btn-danger" id="resetProgressBtn">🗑️ تصفير التقدم</button>' : '') +
               '</div>' +
               '<div class="pill-row">' + secHtml + '</div>' +
             '</div>' +
+            allDoneBanner +
             '<div class="pathway-grid">' + cardsHtml + '</div>' +
           '</div>';
       }
 
-      function renderBuilderStage() {
-        const p = getPathwayById(state.builder.pathwayId);
-        const mode = state.builder.buildMode;
-        const totalSlots = p.nodes.filter(function (n, idx) { return isTargetSlot(n, idx, mode); }).length;
-        const filledCount = state.builder.filledIndices.size;
-        const isComplete = filledCount === totalSlots;
-        const pct = totalSlots ? Math.round((filledCount / totalSlots) * 100) : 0;
+      function renderPathwayNode(node, idx) {
+        let connectorHtml = '';
+        if (idx > 0) {
+          if (node.connector === '+') {
+            connectorHtml = '<div class="chain-connector"><span class="plus-connector" aria-hidden="true">+</span></div>';
+          } else {
+            connectorHtml = '<div class="chain-connector"><span class="down-arrow" aria-hidden="true">➔</span></div>';
+          }
+        }
 
-        const curIdx = PATHWAYS.findIndex(function (x) { return x.id === p.id; });
-        const nextPathway = PATHWAYS[(curIdx + 1) % PATHWAYS.length];
-        const altMode = mode === 'enzyme' ? 'compound' : 'enzyme';
-        const altLabel = altMode === 'enzyme' ? '🧩 جرّب ركّب الإنزيمات' : '🧪 جرّب ركّب المركبات';
+        let nodeHtml = '';
+        let hintHtml = '';
 
-        const chainHtml = p.nodes.map(function (node, idx) {
-          const connectorHtml = idx === 0
-            ? ''
-            : '<div class="chain-connector"><span class="down-arrow" aria-hidden="true">➔</span></div>';
+        if (node.kind === 'blank') {
+          const isFilled = state.builder.filledSlotIds.has(node.slotId);
+          const isActive = state.builder.activeSlotId === node.slotId;
+          let slotInner = '';
 
-          let nodeHtml = '';
-          let showHit = false;
-
-          if (isTargetSlot(node, idx, mode)) {
-            const isFilled = state.builder.filledIndices.has(idx);
-            const isActive = state.builder.activeSlotIdx === idx;
-            if (isFilled) {
-              showHit = Boolean(node.hit);
-              nodeHtml =
-                '<div class="slot-btn slot-filled">' +
-                  '<span class="node-kind">' + (mode === 'enzyme' ? '✓ ENZYME' : '✓ COMPOUND') + '</span>' +
-                  '<span class="node-label">' + ltr(node.label) + '</span>' +
-                '</div>';
-            } else {
-              const slotCls = isActive ? 'slot-btn slot-active' : 'slot-btn';
-              const prompt = isActive
-                ? '؟ — اضغط القطعة الصح من البنك تحت'
-                : '؟ — اضغط لتحديد هذه الخانة';
-              nodeHtml =
-                '<button type="button" class="' + slotCls + '" data-select-slot="' + idx + '">' +
-                  '<span class="node-kind">' + (mode === 'enzyme' ? 'EMPTY ENZYME SLOT' : 'EMPTY COMPOUND SLOT') + '</span>' +
-                  '<span class="node-label">' + prompt + '</span>' +
-                '</button>';
+          if (isFilled) {
+            slotInner =
+              '<div class="slot-btn slot-filled">' +
+                '<span class="role-chip">✓ ' + ltr(node.role) + '</span>' +
+                '<span class="node-label">' + ltr(node.label) + '</span>' +
+              '</div>';
+            if (node.hint) {
+              hintHtml = '<div class="exam-hit-tag"><span class="hit-badge">🔥 موضع سؤال:</span>' + ltr(node.hint) + '</div>';
             }
           } else {
-            showHit = Boolean(node.hit) && (isComplete || state.builder.revealedAll);
-            if (node.type === 'compound') {
-              const kindLbl = idx === 0 && mode === 'compound' ? 'START SUBSTRATE' : 'COMPOUND';
-              nodeHtml =
-                '<div class="node-block node-compound-fixed">' +
-                  '<span class="node-kind">' + ltr(kindLbl) + '</span>' +
-                  '<span class="node-label">' + ltr(node.label) + '</span>' +
-                '</div>';
-            } else {
-              nodeHtml =
-                '<div class="node-block node-enzyme-fixed">' +
-                  '<span class="node-kind">' + ltr('ENZYME') + '</span>' +
-                  '<span class="node-label">' + ltr(node.label) + '</span>' +
-                '</div>';
-            }
+            const slotCls = isActive ? 'slot-btn slot-active' : 'slot-btn';
+            const prompt = isActive
+              ? '؟ — اضغط القطعة الصح من البنك تحت'
+              : '؟ — اضغط لتحديد هذه الخانة';
+            slotInner =
+              '<button type="button" class="' + slotCls + '" data-select-slot="' + node.slotId + '">' +
+                '<span class="role-chip">' + ltr(node.role) + '</span>' +
+                '<span class="node-label">' + prompt + '</span>' +
+              '</button>';
           }
 
-          const hitHtml = showHit
-            ? '<div class="exam-hit-tag"><span class="hit-badge">🔥 موضع سؤال:</span>' + ltr(node.hit) + '</div>'
-            : '';
+          if (node.stepPrefix || node.stepSuffix) {
+            nodeHtml =
+              '<div class="nested-step-box">' +
+                (node.stepPrefix ? '<span class="nested-step-label">' + ltr(node.stepPrefix) + '</span>' : '') +
+                slotInner +
+                (node.stepSuffix ? '<span class="nested-step-label">' + ltr(node.stepSuffix) + '</span>' : '') +
+              '</div>';
+          } else {
+            nodeHtml = slotInner;
+          }
+        } else if (node.kind === 'step') {
+          nodeHtml = '<div class="node-step-fixed">' + ltr(node.label) + '</div>';
+        } else {
+          nodeHtml =
+            '<div class="node-block node-compound-fixed">' +
+              '<span class="node-label">' + ltr(node.label) + '</span>' +
+            '</div>';
+          if (node.fixedHint) {
+            hintHtml = '<div class="fixed-hint-tag">' + ltr(node.fixedHint) + '</div>';
+          }
+        }
 
-          return '<div class="chain-step">' + connectorHtml + nodeHtml + hitHtml + '</div>';
+        return '<div class="chain-step">' + connectorHtml + nodeHtml + hintHtml + '</div>';
+      }
+
+      function renderBuilderStage() {
+        const p = getPathwayById(state.builder.pathwayId);
+        const blanks = getPathwayBlanks(p);
+        const totalSlots = blanks.length;
+        const filledCount = state.builder.filledSlotIds.size;
+        const isComplete = filledCount === totalSlots;
+        const pct = totalSlots ? Math.round((filledCount / totalSlots) * 100) : 0;
+        const doneCount = state.completedPaths.size;
+
+        const mainChainHtml = p.nodes.map(function (node, idx) {
+          return renderPathwayNode(node, idx);
         }).join('');
+
+        const branchHtml = p.branch
+          ? '<div class="branch-box">' +
+              '<span class="branch-title">' + ltr(p.branch.title) + '</span>' +
+              '<div class="branch-flow">' +
+                p.branch.nodes.map(function (bnode, bidx) {
+                  return renderPathwayNode(bnode, bidx);
+                }).join('') +
+              '</div>' +
+            '</div>'
+          : '';
 
         const bankHtml = state.builder.bank.map(function (b) {
           let cls = 'lego-bank-brick';
@@ -2592,13 +2971,22 @@
           );
         }).join('');
 
+        const allTenBanner = doneCount === PATHWAYS.length
+          ? '<div class="complete-banner all-done">' +
+              '<p class="complete-title">🏆 كفو! خلّصت الـ 10 / 10 مسارات كاملة</p>' +
+              '<div class="complete-actions">' +
+                '<button type="button" class="btn-primary" id="allDoneRandomBtn">🎲 مسار عشوائي</button>' +
+                '<button type="button" class="btn-danger" id="resetProgressBtn">🗑️ تصفير التقدم</button>' +
+              '</div>' +
+            '</div>'
+          : '';
+
         const completeHtml = isComplete
           ? '<div class="complete-banner">' +
-              '<p class="complete-title">' + (state.builder.revealedAll ? '👁️ تم كشف الحل الكامل للمسار — راجع مواضع الأسئلة الصفراء' : '🎉 كفو! قفّلت المسار كامل') + '</p>' +
+              '<p class="complete-title">' + (state.builder.revealedAll ? '👁️ تم كشف الحل الكامل (لا يُحتسب ضمن التقدم — أعد المسار وركّبه بنفسك)' : '🎉 كفو! قفّلت المسار كامل') + '</p>' +
               '<div class="complete-actions">' +
-                '<button type="button" class="btn-primary" data-switch-build="' + altMode + '">' + altLabel + '</button>' +
-                '<button type="button" class="btn-neutral" data-open-pathway="' + nextPathway.id + '">المسار التالي ←</button>' +
-                '<button type="button" class="btn-neutral" id="completePickerBtn">كل المسارات</button>' +
+                '<button type="button" class="btn-primary" id="completeRandomBtn">🎲 مسار عشوائي</button>' +
+                '<button type="button" class="btn-neutral" id="completePickerBtn">📋 كل المسارات</button>' +
               '</div>' +
             '</div>'
           : '';
@@ -2612,15 +3000,19 @@
               '</div>' +
               '<h1 class="assembler-title">' + ltr(p.title) + '</h1>' +
 
-              '<div class="mode-switch" role="tablist" aria-label="وضع التركيب">' +
-                '<button type="button" class="mode-switch-btn' + (mode === 'enzyme' ? ' active' : '') + '" data-switch-build="enzyme">🧩 ركّب الإنزيمات</button>' +
-                '<button type="button" class="mode-switch-btn' + (mode === 'compound' ? ' active' : '') + '" data-switch-build="compound">🧪 ركّب المركبات</button>' +
+              '<div class="progress-ribbon">' +
+                '<span class="progress-label">إنجاز المسارات: ' + doneCount + ' / ' + PATHWAYS.length + '</span>' +
+                '<div class="ctrl-group">' +
+                  '<button type="button" class="btn-primary" id="randomPathwayBtn">🎲 مسار عشوائي</button>' +
+                  '<button type="button" class="btn-neutral" id="stagePickerBtn">📋 كل المسارات</button>' +
+                  (doneCount > 0 ? '<button type="button" class="btn-danger" id="resetProgressBtn">🗑️ تصفير التقدم</button>' : '') +
+                '</div>' +
               '</div>' +
 
               '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
 
               '<div class="assembler-controls">' +
-                '<span class="source-tag">' + (mode === 'enzyme' ? 'اضغط أي خانة إنزيم فاضية ثم اختر القطعة الصح' : 'المركب الأول ثابت.. ركّب النواتج بالترتيب') + '</span>' +
+                '<span class="source-tag">اضغط أي خانة فاضية ثم اختر القطعة الصح من الـ 6 قطع تحت</span>' +
                 '<div class="ctrl-group">' +
                   '<button type="button" class="btn-neutral" id="resetPathwayBtn">🔄 إعادة المسار</button>' +
                   '<button type="button" class="btn-neutral" id="revealPathwayBtn"' + (isComplete ? ' disabled' : '') + '>👁️ كشف الحل</button>' +
@@ -2628,13 +3020,14 @@
               '</div>' +
             '</div>' +
 
+            allTenBanner +
             completeHtml +
 
-            '<div class="chain-board">' + chainHtml + '</div>' +
+            '<div class="chain-board">' + mainChainHtml + branchHtml + '</div>' +
 
             '<div class="bank-box">' +
               '<div class="bank-head">' +
-                '<span class="bank-title">🧱 بنك قطع الليقو (' + (mode === 'enzyme' ? 'الإنزيمات' : 'المركبات') + ')</span>' +
+                '<span class="bank-title">🧱 بنك قطع الليقو (6 قطع: 3 صح + 3 تمويه)</span>' +
                 (state.builder.wrongMsg ? '<span class="wrong-toast">✕ مو هنا.. جرّب غيرها</span>' : '') +
               '</div>' +
               '<div class="bank-grid">' + bankHtml + '</div>' +
@@ -2923,6 +3316,10 @@
          EVENT DELEGATION
          ===================================================================== */
       document.querySelector('.topbar').addEventListener('click', function (e) {
+        if (e.target.closest('#openTwinsBtn')) {
+          openTwinsModal();
+          return;
+        }
         if (e.target.closest('#themeToggle')) {
           state.theme = state.theme === 'dark' ? 'light' : 'dark';
           applyTheme();
@@ -2937,10 +3334,16 @@
         }
       });
 
+      els.twinsModal.addEventListener('click', function (e) {
+        if (e.target === els.twinsModal || e.target.closest('#closeTwinsBtn')) {
+          closeTwinsModal();
+        }
+      });
+
       els.heroGrid.addEventListener('click', function (e) {
         const card = e.target.closest('[data-open-mode]');
         if (!card) return;
-        if (card.dataset.openMode === 'builder') openBuilderPicker();
+        if (card.dataset.openMode === 'builder') openRandomPathway();
         else openClueMode('clue');
       });
 
@@ -2960,21 +3363,30 @@
 
         const pathCard = e.target.closest('[data-open-pathway]');
         if (pathCard) {
-          initPathwayStage(pathCard.dataset.openPathway, 'enzyme');
+          initPathwayStage(pathCard.dataset.openPathway);
           return;
         }
 
-        const switchBtn = e.target.closest('[data-switch-build]');
-        if (switchBtn) {
-          initPathwayStage(state.builder.pathwayId, switchBtn.dataset.switchBuild);
+        if (e.target.closest('#randomPathwayBtn') || e.target.closest('#completeRandomBtn') || e.target.closest('#allDoneRandomBtn')) {
+          openRandomPathway();
+          return;
+        }
+
+        if (e.target.closest('#stagePickerBtn') || e.target.closest('#completePickerBtn')) {
+          openBuilderPicker();
+          return;
+        }
+
+        if (e.target.closest('#resetProgressBtn')) {
+          resetAllProgress();
           return;
         }
 
         const slotBtn = e.target.closest('[data-select-slot]');
         if (slotBtn) {
-          const idx = parseInt(slotBtn.dataset.selectSlot, 10);
-          if (!state.builder.filledIndices.has(idx)) {
-            state.builder.activeSlotIdx = idx;
+          const slotId = slotBtn.dataset.selectSlot;
+          if (!state.builder.filledSlotIds.has(slotId)) {
+            state.builder.activeSlotId = slotId;
             state.builder.wrongBid = null;
             state.builder.wrongMsg = false;
             renderBuilderStage();
@@ -2989,17 +3401,12 @@
         }
 
         if (e.target.closest('#resetPathwayBtn')) {
-          initPathwayStage(state.builder.pathwayId, state.builder.buildMode);
+          initPathwayStage(state.builder.pathwayId);
           return;
         }
 
         if (e.target.closest('#revealPathwayBtn')) {
           revealPathwaySolution();
-          return;
-        }
-
-        if (e.target.closest('#completePickerBtn')) {
-          openBuilderPicker();
         }
       });
 
@@ -3057,8 +3464,12 @@
         }
       });
 
-      /* Keyboard shortcuts in Clue Shot (1-4 to answer, Enter for Next) */
+      /* Keyboard shortcuts in Clue Shot (1-4 to answer, Enter for Next) + Twins Modal Esc */
       document.addEventListener('keydown', function (e) {
+        if (!els.twinsModal.hidden) {
+          if (e.key === 'Escape') closeTwinsModal();
+          return;
+        }
         if (state.view !== 'clue' || state.clue.phase !== 'active') return;
         if (!state.clue.answered && e.key >= '1' && e.key <= '4') {
           const idx = parseInt(e.key, 10) - 1;
