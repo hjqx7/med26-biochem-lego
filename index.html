@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="author" content="Anas Alharthi">
-  <meta name="description" content="Biochem Lego Lab — MED26 Exam-Night 1-Tap Lego Pathway Lab &amp; KEY EXAM Clue Shot (22 Final Chapters).">
+  <meta name="description" content="Biochem Lego Lab — MED26 Top 30 Guaranteed Final Exam Lego Quiz &amp; Top 25 KEY EXAM Clue Shot (22 Final Chapters).">
   <title>Biochem Lego Lab — MED26</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -760,19 +760,25 @@
     }
 
     /* =====================================================================
-       MODE 1: 1-TAP 3-BRICK 3D LEGO PATHWAY CHAIN & 2x2 LEGO BRICKS
+       MODE 1: DIRECT EXAM STEM + OPTIONAL 3-BRICK LEGO DIAGRAM + 3D BRICKS
        ===================================================================== */
-    .lego-prompt {
+    .q-stem {
       margin: 0;
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--text-muted);
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      font-family: 'Inter', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--text);
+      overflow-wrap: anywhere;
     }
 
     .lego-board {
       direction: ltr;
       unicode-bidi: isolate;
-      padding: 20px 14px 16px;
+      padding: 18px 13px 14px;
       border-radius: 14px;
       background-color: var(--surface-2);
       background-image:
@@ -785,7 +791,7 @@
 
     .lego-chain {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.18fr) auto minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr) auto minmax(0, 1fr);
       align-items: stretch;
       gap: 8px;
       min-width: 0;
@@ -794,7 +800,7 @@
     .chain-arrow {
       display: grid;
       place-items: center;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: var(--text-subtle);
       user-select: none;
@@ -803,14 +809,14 @@
     .lego-brick {
       position: relative;
       margin-top: 8px;
-      padding: 12px 11px 11px;
+      padding: 11px 10px 10px;
       border-radius: 11px;
       border: 2px solid var(--border-strong);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 4px;
-      min-height: 76px;
+      gap: 3px;
+      min-height: 70px;
       min-width: 0;
       text-align: left;
       overflow-wrap: anywhere;
@@ -890,15 +896,31 @@
       border-color: var(--crimson);
     }
 
+    .brick-slot.is-snapped {
+      border-style: solid;
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      box-shadow: 0 5px 0 var(--ok);
+      animation: legoSnap 0.32s cubic-bezier(0.22, 1.28, 0.36, 1) both;
+    }
+
+    .brick-slot.is-snapped::before,
+    .brick-slot.is-snapped::after {
+      display: block;
+      background: var(--ok-bg);
+      border-color: var(--ok);
+    }
+
     @keyframes legoSnap {
-      0% { transform: scale(0.86, 1.14); }
-      55% { transform: scale(1.04, 0.96); }
+      0% { transform: scale(0.88, 1.12); }
+      55% { transform: scale(1.03, 0.97); }
       100% { transform: scale(1, 1); }
     }
 
     .brick-eyebrow {
       font-family: 'Inter', sans-serif;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -907,7 +929,7 @@
 
     .brick-text {
       font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 800;
       line-height: 1.32;
       overflow-wrap: anywhere;
@@ -915,7 +937,7 @@
 
     .slot-qmark {
       font-family: 'Inter', sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 800;
       line-height: 1;
     }
@@ -933,7 +955,7 @@
     .lego-choice {
       position: relative;
       width: 100%;
-      min-height: 60px;
+      min-height: 58px;
       margin-top: 7px;
       padding: 12px 12px 11px;
       border-radius: 12px;
@@ -1230,22 +1252,16 @@
       color: var(--crimson-text);
     }
 
-    .disease-reveal-strip {
+    .key-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 10px;
       background: var(--surface);
       border: 1.5px solid var(--border);
       min-width: 0;
-    }
-
-    .disease-name-badge {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--text);
     }
 
     .key-exam-pill {
@@ -1357,7 +1373,10 @@
         padding: 2px 0;
       }
       .lego-brick {
-        min-height: 62px;
+        min-height: 58px;
+      }
+      .brick-grid.single-col-sm {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1395,7 +1414,7 @@
       }
       .lego-choice {
         padding: 10px 9px;
-        font-size: 0.8rem;
+        font-size: 0.82rem;
         gap: 7px;
       }
       .lego-choice .opt-letter {
@@ -1423,7 +1442,7 @@
     <section id="view-hub" class="view active" aria-label="الساحة الرئيسية">
       <div class="hub-hero">
         <h1 class="hub-title"><bdi dir="ltr">Biochem Lego Lab — MED26</bdi></h1>
-        <p class="hub-subtitle">ملخص ليلة الفاينل.. ركّب المسار واصيد البصمة وخلّ البايو بالجيب</p>
+        <p class="hub-subtitle">الزبدة الحقيقية للفاينل.. أهم 30 سؤال مضمون + 25 بصمة وخلّ البايو بالجيب</p>
       </div>
       <div id="heroGrid" class="hero-grid"></div>
       <div id="mistakesBar" class="mistakes-bar"></div>
@@ -1448,7 +1467,7 @@
          ===================================================================== */
       const STORAGE_KEYS = {
         theme: 'med26_exam_lab_theme',
-        mistakesIds: 'med26_lego_exam_night_mistakesIds'
+        mistakesIds: 'med26_top30_lego_mistakesIds'
       };
 
       function safeRead(key, fallback) {
@@ -1495,470 +1514,872 @@
       };
 
       /* =====================================================================
-         30 RAZOR-SHARP EXAM-NIGHT HIGH-YIELD MED26 PATHWAYS & CLUES
-         22 Final Chapters Only — Zero Filler, Zero Merged Entries
+         MODE 1: TOP 30 MOST-GUARANTEED MED26 FINAL EXAM QUESTIONS
+         3 Carbs | 8 Lipids | 10 Protein | 9 DNA = 30 EXACT
+         Option index 0 is canonical correct answer (shuffled dynamically)
          ===================================================================== */
-      const HIGH_YIELD_CARDS = [
-        /* ---------- CARBOHYDRATES (L1–L4) — 2 GUARANTEED PATHWAYS ---------- */
+      const TOP30_QUIZ = [
+        /* ---------- CARBS (3) ---------- */
         {
-          id: 'c-sucrase',
+          id: 't-c-sucrase',
           section: 'carbs',
-          src: 'Carbs L4',
-          slotLabel: '✂ DEFECT',
-          disease: 'Inherited sucrase-isomaltase deficiency',
-          enzyme: 'Sucrase-isomaltase',
-          upstream: 'High Sucrose (unabsorbed in lumen)',
-          downstream: 'Low Glucose + Fructose uptake',
-          keyExam: 'Table sugar &amp; starch intolerance → osmotic diarrhea',
-          clue: 'Intolerance to table sugar &amp; starch causing osmotic diarrhea in infants',
-          twinDiff: 'Sucrase-isomaltase deficiency = table sugar intolerance vs. Lactose intolerance = dairy milk sugar.',
-          enzymeDistractors: ['Lactase drop after weaning', 'SGLT-1 transporter', 'Hyaluronidase'],
-          diseaseDistractors: ['Lactose intolerance', 'Glucose-galactose malabsorption', 'Bacterial spread (Hyaluronidase)']
+          src: 'Med24 · Carbs L4',
+          stem: 'An infant develops watery osmotic diarrhea and bloating shortly after introducing sweetened cereals and table sugar. Which intestinal brush-border enzyme is deficient?',
+          chain: {
+            up: 'High Sucrose (sweetened cereals)',
+            slot: 'Sucrase-isomaltase',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low Glucose + Fructose uptake'
+          },
+          options: ['Sucrase-isomaltase', 'Lactase drop after weaning', 'SGLT-1 transporter', 'Hyaluronidase'],
+          keyExam: 'Sweetened cereals / table sugar → Sucrase-isomaltase',
+          twinDiff: 'Sucrase-isomaltase = table sugar &amp; sweetened cereals vs. Lactase drop = dairy milk sugar.'
         },
         {
-          id: 'c-lactase',
+          id: 't-c-hyaluronic',
           section: 'carbs',
-          src: 'Carbs L4',
-          slotLabel: '✂ DEFECT',
-          disease: 'Lactose intolerance',
-          enzyme: 'Lactase drop after weaning',
-          upstream: 'High Lactose (colonic fermentation)',
-          downstream: 'Low Glucose + Galactose uptake',
-          keyExam: 'Cramps, flatulence &amp; watery diarrhea after dairy',
-          clue: 'Abdominal cramps, flatulence &amp; watery diarrhea after dairy (post-weaning brush-border drop)',
-          twinDiff: 'Lactose intolerance = dairy milk sugar (β-1,4 bond) vs. Sucrase-isomaltase = table sugar.',
-          enzymeDistractors: ['Sucrase-isomaltase', 'SGLT-1 transporter', 'Hyaluronidase'],
-          diseaseDistractors: ['Inherited sucrase-isomaltase deficiency', 'Glucose-galactose malabsorption', 'Bacterial spread (Hyaluronidase)']
+          src: 'Med24 · Carbs L3',
+          stem: 'Which glycosaminoglycan (GAG) is completely sulfate-free, not covalently attached to a core protein, and hydrolyzed by bacterial hyaluronidase?',
+          chain: null,
+          options: ['Hyaluronic acid', 'Chondroitin sulfate', 'Heparan sulfate', 'Dermatan sulfate'],
+          keyExam: 'Sulfate-free GAG + bacterial spreading factor (hyaluronidase)',
+          twinDiff: 'Hyaluronic acid = nonsulfated &amp; protein-free vs. all other GAGs = sulfated.'
+        },
+        {
+          id: 't-c-sglt1',
+          section: 'carbs',
+          src: 'Med24 · Carbs L4',
+          stem: 'Glucose and galactose enter intestinal enterocytes across the apical brush-border membrane via which active Na+-dependent transporter?',
+          chain: {
+            up: 'Lumen Glucose &amp; Galactose + Na+',
+            slot: 'SGLT-1',
+            slotLabel: '★ ACTIVE UPTAKE',
+            isDefect: false,
+            down: 'Enterocyte Na+-coupled absorption'
+          },
+          options: ['SGLT-1', 'GLUT-5', 'GLUT-2', 'GLUT-4'],
+          keyExam: 'Apical active Na+-dependent glucose &amp; galactose uptake',
+          twinDiff: 'SGLT-1 = apical Na+-dependent active (glucose/galactose) vs. GLUT-5 = facilitated fructose uptake.'
         },
 
-        /* ---------- LIPIDS (L1–L2) — 8 GUARANTEED PATHWAYS ---------- */
+        /* ---------- LIPIDS (8) ---------- */
         {
-          id: 'l-niemann',
+          id: 't-l-niemann',
           section: 'lipids',
-          src: 'Lipids L1',
-          slotLabel: '✂ DEFECT',
-          disease: 'Niemann-Pick disease',
-          enzyme: 'Sphingomyelinase',
-          upstream: 'High Sphingomyelin (lysosomal storage)',
-          downstream: 'Low Ceramide + Phosphocholine',
-          keyExam: 'Cherry-red spot + Zebra bodies + Hepatosplenomegaly',
-          clue: 'Cherry-red macula + Zebra bodies + Hepatosplenomegaly (lysosomal sphingomyelin buildup)',
-          twinDiff: 'Niemann-Pick = Sphingomyelinase defect (cherry-red spot + zebra bodies + organomegaly).',
-          diseaseDistractors: ["Gaucher's disease", 'Tay-Sachs disease', 'Fabry disease']
+          src: 'Med24 · Lipids L1',
+          stem: 'An infant presents with hepatosplenomegaly, cherry-red macula, zebra bodies, and lysosomal sphingomyelin buildup due to sphingomyelinase deficiency. What is the diagnosis?',
+          chain: {
+            up: 'High Sphingomyelin (lysosomes)',
+            slot: 'Sphingomyelinase',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low Ceramide + Phosphocholine'
+          },
+          options: ['Niemann-Pick disease', "Gaucher's disease", 'Tay-Sachs disease', 'Fabry disease'],
+          keyExam: 'Sphingomyelinase defect + Cherry-red spot + Zebra bodies',
+          twinDiff: 'Niemann-Pick = Sphingomyelinase defect causing lysosomal sphingomyelin storage.'
         },
         {
-          id: 'l-carnitine',
+          id: 't-l-hmgcoa',
           section: 'lipids',
-          src: 'Lipids L2',
-          slotLabel: '✂ DEFECT',
-          disease: 'Primary carnitine deficiency',
-          enzyme: 'Plasma membrane carnitine transporter',
-          upstream: 'High Urinary carnitine loss',
-          downstream: 'Low Tissue carnitine &amp; Low LCFA oxidation',
-          keyExam: 'Low muscle &amp; liver carnitine; responds to oral carnitine',
-          clue: 'Severe renal loss of LCFA shuttle carrier (Low muscle &amp; liver stores); responds to oral supplement',
+          src: 'Med24 · Lipids L2',
+          stem: 'Which mitochondrial enzyme catalyzes the rate-limiting step of hepatic ketogenesis?',
+          chain: {
+            up: 'Acetoacetyl-CoA + Acetyl-CoA',
+            slot: 'HMG-CoA synthase',
+            slotLabel: '★ RATE-LIMITING',
+            isDefect: false,
+            down: 'HMG-CoA → Ketone bodies'
+          },
+          options: ['HMG-CoA synthase', 'HMG-CoA lyase', 'Thiolase', 'Thiophorase'],
+          keyExam: 'Mitochondrial HMG-CoA synthase = rate-limiting ketogenesis',
+          twinDiff: 'Mitochondrial HMG-CoA synthase = ketogenesis rate-limiting vs. Cytosolic = cholesterol synthesis.'
+        },
+        {
+          id: 't-l-thiophorase',
+          section: 'lipids',
+          src: 'Med24 · Lipids L2',
+          stem: 'Why does the liver export ketone bodies to extrahepatic tissues instead of oxidizing them for its own fuel?',
+          chain: null,
+          options: [
+            'Liver lacks thiophorase (succinyl-CoA transferase)',
+            'Liver lacks mitochondrial HMG-CoA synthase',
+            'Ketogenesis requires oxaloacetate inside hepatocytes',
+            'Liver lacks carnitine palmitoyltransferase I'
+          ],
+          keyExam: 'Liver lacks Thiophorase; ketogenesis does NOT require OAA',
+          twinDiff: 'Liver synthesizes ketones (no OAA required) but cannot oxidize them because it lacks Thiophorase.'
+        },
+        {
+          id: 't-l-cpt2',
+          section: 'lipids',
+          src: 'Med24 · Lipids L2',
+          stem: 'A young adult develops severe skeletal muscle weakness and dark myoglobinuria after prolonged fasting and vigorous exercise. Which inner mitochondrial enzyme is deficient?',
+          chain: {
+            up: 'High Acylcarnitine (inner mito)',
+            slot: 'Carnitine palmitoyltransferase II',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low Mitochondrial LCFA-CoA'
+          },
+          options: [
+            'Carnitine palmitoyltransferase II',
+            'Carnitine palmitoyltransferase I',
+            'Medium-chain acyl-CoA dehydrogenase',
+            'Phytanoyl-CoA α-hydroxylase'
+          ],
+          keyExam: 'Exercise myoglobinuria + muscle weakness (inner mito)',
+          twinDiff: 'Carnitine palmitoyltransferase II = muscle myoglobinuria vs. CPT-I = liver hypoketotic coma.'
+        },
+        {
+          id: 't-l-carnitine',
+          section: 'lipids',
+          src: 'Med24 · Lipids L2',
+          stem: 'A child presents with hypoketotic hypoglycemia, skeletal myopathy, and cardiomyopathy (heart failure) with Low muscle and liver carnitine that improves on oral carnitine. What is the diagnosis?',
+          chain: {
+            up: 'High Urinary carnitine loss',
+            slot: 'Carnitine membrane transporter',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low Tissue carnitine &amp; Low LCFA oxidation'
+          },
+          options: [
+            'Primary carnitine deficiency',
+            'Genetic CPT-I deficiency',
+            'MCAD deficiency',
+            "Refsum's disease"
+          ],
+          keyExam: 'Hypoketotic hypoglycemia + heart failure; oral carnitine Rx',
           twinDiff: 'Primary carnitine = membrane transporter defect (oral-responsive) vs. CPT-I/II = transferase defect.'
         },
         {
-          id: 'l-cpt2',
+          id: 't-l-acc',
           section: 'lipids',
-          src: 'Lipids L2',
-          slotLabel: '✂ DEFECT',
-          disease: 'CPT-II deficiency',
-          enzyme: 'Carnitine palmitoyltransferase II',
-          upstream: 'High Acylcarnitine (inner mito membrane)',
-          downstream: 'Low Mitochondrial LCFA-CoA',
-          keyExam: 'Exercise-induced myoglobinuria &amp; muscle weakness',
-          clue: 'Exercise-induced myoglobinuria &amp; muscle weakness (inner mitochondrial membrane defect)',
-          twinDiff: 'CPT-II = skeletal muscle myoglobinuria after exercise vs. CPT-I = liver hypoketotic coma.'
+          src: 'Med24 · Lipids L2',
+          stem: 'Which biotin-dependent, citrate-activated enzyme catalyzes the rate-limiting step of de novo fatty acid synthesis?',
+          chain: {
+            up: 'Acetyl-CoA + CO2 (Biotin + ATP)',
+            slot: 'Acetyl-CoA carboxylase',
+            slotLabel: '★ RATE-LIMITING',
+            isDefect: false,
+            down: 'Malonyl-CoA (inhibits CPT-I)'
+          },
+          options: ['Acetyl-CoA carboxylase', 'Fatty acid synthase', 'HMG-CoA synthase', 'Hormone-sensitive lipase'],
+          keyExam: 'Rate-limiting FA synthesis + Biotin + Activated by Citrate',
+          twinDiff: 'Acetyl-CoA carboxylase forms Malonyl-CoA (blocks CPT-I) vs. HMG-CoA synthase = ketogenesis.'
         },
         {
-          id: 'l-cpt1',
+          id: 't-l-palmitate',
           section: 'lipids',
-          src: 'Lipids L2',
-          slotLabel: '✂ DEFECT',
-          disease: 'Genetic CPT-I deficiency',
-          enzyme: 'Carnitine palmitoyltransferase I (CPT-I)',
-          upstream: 'High LCFA-CoA (cytosol)',
-          downstream: 'Low Acylcarnitine &amp; Low Ketone bodies',
-          keyExam: 'Fasting hypoketotic hypoglycemia + Liver coma (normal muscle)',
-          clue: 'Fasting hypoketotic hypoglycemia &amp; liver coma with normal muscle (outer mitochondrial membrane)',
-          twinDiff: 'Genetic CPT-I = liver coma (normal muscle) vs. CPT-II = muscle myoglobinuria after exercise.'
+          src: 'Med25 Q18 · Lipids L1',
+          stem: 'Palmitate (palmitic acid, C16:0), the saturated end-product of fatty acid synthase, contains how many carbon-carbon double bonds?',
+          chain: null,
+          options: ['No double bond', 'One double bond', 'Two double bonds', 'Three double bonds'],
+          keyExam: 'Palmitate (16:0) = saturated FA with No double bond',
+          twinDiff: 'Palmitate (16:0) = No double bond vs. Oleate (18:1) = 1 vs. Linoleate (18:2) = 2.'
         },
         {
-          id: 'l-mcad',
+          id: 't-l-betaox',
           section: 'lipids',
-          src: 'Lipids L2',
-          slotLabel: '✂ DEFECT',
-          disease: 'MCAD deficiency',
-          enzyme: 'Medium-chain acyl-CoA dehydrogenase (MCAD)',
-          upstream: 'High Medium-chain FAs (&le; 12C; C6–C12)',
-          downstream: 'Low Acetyl-CoA &amp; Low Ketones',
-          keyExam: 'Infant SIDS / Reye + High ω-oxidation dicarboxylic acids',
-          clue: 'Infant SIDS / Reye-like attack + High ω-oxidation dicarboxylic acids (&le; 12C fatty acids)',
-          twinDiff: 'MCAD = &le; 12C medium-chain (SIDS + dicarboxylic acids) vs. CPT-I = &gt; 12C LCFA liver coma.'
-        },
-        {
-          id: 'l-zellweger',
-          section: 'lipids',
-          src: 'Lipids L2',
-          slotLabel: '✂ DEFECT',
-          disease: "Zellweger's syndrome",
-          enzyme: 'Peroxisome biogenesis (PEX)',
-          upstream: 'High VLCFA &amp; High Phytanic acid',
-          downstream: 'Low Peroxisomal oxidation &amp; Low Plasmalogens',
-          keyExam: 'Empty peroxisomes (peroxisome ghost)',
-          clue: 'Empty peroxisomes (peroxisome ghost) with BOTH High VLCFA &amp; High phytanic acid',
-          twinDiff: "Zellweger's = empty peroxisomes (VLCFA + phytanic) vs. Refsum's = phytanic acid only."
-        },
-        {
-          id: 'l-refsum',
-          section: 'lipids',
-          src: 'Lipids L2',
-          slotLabel: '✂ DEFECT',
-          disease: "Refsum's disease",
-          enzyme: 'Phytanoyl-CoA α-hydroxylase',
-          upstream: 'High Phytanic acid (branched FA)',
-          downstream: 'Low Peroxisomal α-oxidation',
-          keyExam: 'Phytanic acid accumulation (dietary chlorophyll)',
-          clue: 'Phytanic acid accumulation from dietary chlorophyll (defective peroxisomal α-oxidation)',
-          twinDiff: "Refsum's = α-oxidation (phytanic acid only) vs. Zellweger's = empty peroxisomes (VLCFA + phytanic)."
-        },
-        {
-          id: 'l-dka',
-          section: 'lipids',
-          src: 'Lipids L2',
-          slotLabel: '⚡ OVERACTIVE',
-          disease: 'Diabetic ketoacidosis (DKA)',
-          enzyme: 'HMG-CoA synthase (overactive ketogenesis)',
-          upstream: 'Low Insulin → High Lipolysis &amp; High Acetyl-CoA',
-          downstream: 'High Ketone bodies (Acetone, Acetoacetate, β-HB)',
-          keyExam: 'Fruity acetone breath + Low blood pH + High ketones',
-          clue: 'Fruity acetone breath + High ketone bodies + Metabolic acidosis from Insulin deficiency',
-          twinDiff: 'DKA = overactive mitochondrial HMG-CoA synthase (High ketones) vs. CPT-I/MCAD = Low ketones.'
+          src: 'Med25 Q29 · Lipids L2',
+          stem: 'Which pair of electron-carrying coenzymes is required during each spiral of mitochondrial fatty acid β-oxidation?',
+          chain: null,
+          options: ['FAD and NAD+', 'NAD+ and NADP+', 'FAD and NADPH', 'FMN and NADP+'],
+          keyExam: 'β-oxidation requires FAD and NAD+ (NOT NADP+)',
+          twinDiff: 'β-oxidation (catabolic) uses FAD &amp; NAD+ vs. Fatty acid synthesis (anabolic) uses NADPH.'
         },
 
-        /* ---------- PROTEIN & AMINO ACIDS (L#1–L#8) — 11 GUARANTEED PATHWAYS ---------- */
+        /* ---------- PROTEIN (10) ---------- */
         {
-          id: 'p-pancreatitis',
+          id: 't-p-cps1',
           section: 'protein',
-          src: 'Protein L1',
-          slotLabel: '⚡ PREMATURE',
-          disease: 'Acute pancreatitis',
-          enzyme: 'Premature Trypsinogen → Trypsin activation',
-          upstream: 'Pancreatic Zymogens (Trypsinogen)',
-          downstream: 'High Active Proteases → Pancreas autodigestion',
-          keyExam: 'Intra-pancreatic autodigestion + High serum amylase/lipase',
-          clue: 'Premature intra-pancreatic zymogen activation causing autodigestion &amp; High serum amylase/lipase',
-          twinDiff: 'Acute pancreatitis = premature Trypsinogen activation in pancreas vs. normal Enteropeptidase in duodenum.'
+          src: 'Med24 · Protein L3',
+          stem: 'Which mitochondrial, rate-limiting enzyme of the urea cycle strictly requires N-acetylglutamate (NAG) as its allosteric activator?',
+          chain: {
+            up: 'High NH3 (&gt; 50 µg/dL) + CO2 + 2 ATP',
+            slot: 'Carbamoyl phosphate synthetase I (CPS-I)',
+            slotLabel: '★ RATE-LIMITING',
+            isDefect: false,
+            down: 'Carbamoyl phosphate (mitochondria)'
+          },
+          options: [
+            'Carbamoyl phosphate synthetase I',
+            'Carbamoyl phosphate synthetase II',
+            'Ornithine transcarbamoylase',
+            'Argininosuccinate synthetase'
+          ],
+          keyExam: 'CPS-I = mitochondrial + rate-limiting + NAG activator',
+          twinDiff: 'CPS-I (mitochondria, NAG-activated, Urea) vs. CPS-II (cytosol, no NAG, Pyrimidine synthesis).'
         },
         {
-          id: 'p-cps1',
+          id: 't-p-urea-atp',
           section: 'protein',
-          src: 'Protein L3',
-          slotLabel: '✂ DEFECT',
-          disease: 'Hyperammonemia (CPS-I)',
-          enzyme: 'Carbamoyl phosphate synthetase I (CPS-I)',
-          upstream: 'High NH3 (&gt; 50 µg/dL; Normal/Low Orotic acid)',
-          downstream: 'Low Carbamoyl phosphate &amp; Low Urea',
-          keyExam: 'Rate-limiting Urea cycle (activated by NAG) + Normal orotic acid',
-          clue: 'Severe neonatal High NH3 (&gt; 50 µg/dL) + Normal/Low orotic acid (mitochondrial step 1; needs NAG)',
-          twinDiff: 'CPS-I (Type I) = Normal/Low orotic acid vs. OTC (Type II) = High urinary orotic acid.'
+          src: 'Med24 Q33 · Protein L3',
+          stem: 'Synthesis of one molecule of urea (with the second nitrogen donated by Aspartate) consumes how many ATP molecules?',
+          chain: null,
+          options: ['3 ATP', '2 ATP', '4 ATP', '1 ATP'],
+          keyExam: 'Urea cycle uses 3 ATP (4 high-energy bonds) + 2nd N from Aspartate',
+          twinDiff: '2 ATP at CPS-I + 1 ATP at Argininosuccinate synthetase = 3 ATP total (1st N = NH3, 2nd N = Aspartate).'
         },
         {
-          id: 'p-otc',
+          id: 't-p-otc',
           section: 'protein',
-          src: 'Protein L3',
-          slotLabel: '✂ DEFECT',
-          disease: 'Hyperammonemia Type II (OTC)',
-          enzyme: 'Ornithine transcarbamoylase (OTC)',
-          upstream: 'High NH3 (&gt; 50 µg/dL) &amp; High Orotic acid',
-          downstream: 'Low Citrulline &amp; Low Urea',
-          keyExam: 'X-linked + High NH3 + High Orotic acid (NO megaloblastic anemia)',
-          clue: 'X-linked High NH3 (&gt; 50 µg/dL) + High urinary orotic acid (NO megaloblastic anemia)',
-          twinDiff: 'OTC (Type II) = High NH3 + High orotic acid vs. Hereditary orotic aciduria = Normal NH3 + megaloblastic anemia.'
+          src: 'Med24 · Protein L3',
+          stem: 'A male neonate develops X-linked Hyperammonemia Type II (NH3 &gt; 50 µg/dL) with High urinary orotic acid and NO megaloblastic anemia. Which enzyme is deficient?',
+          chain: {
+            up: 'High NH3 (&gt; 50 µg/dL) &amp; High Orotic acid',
+            slot: 'Ornithine transcarbamoylase (OTC)',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low Citrulline &amp; Low Urea'
+          },
+          options: [
+            'Ornithine transcarbamoylase (OTC)',
+            'Carbamoyl phosphate synthetase I',
+            'UMP synthase',
+            'Arginase'
+          ],
+          keyExam: 'X-linked Type II + High NH3 + High Orotic acid (NO megaloblastic anemia)',
+          twinDiff: 'OTC = High NH3 + High orotic acid vs. Hereditary orotic aciduria = Normal NH3 + megaloblastic anemia.'
         },
         {
-          id: 'p-glycinuria',
+          id: 't-p-pku',
           section: 'protein',
-          src: 'Protein L5',
-          slotLabel: '✂ DEFECT',
-          disease: 'Glycinuria',
-          enzyme: 'Renal glycine reabsorption transporter',
-          upstream: 'High Urinary Glycine (Normal serum level)',
-          downstream: 'Low Renal tubular glycine uptake',
-          keyExam: 'Normal serum glycine + High urinary glycine',
-          clue: 'High urinary excretion of the simplest neutral amino acid with Normal serum level (renal defect)',
-          twinDiff: 'Glycinuria = renal transporter defect (normal blood) vs. Hartnup = neutral aminoaciduria with pellagra.'
+          src: 'Med24 · Protein L6',
+          stem: 'A child presents with mousy urine odor, intellectual disability, and fair skin due to blocked conversion of phenylalanine to tyrosine (requires BH4 and NADPH). What is the defective enzyme?',
+          chain: {
+            up: 'High Phenylalanine &amp; High Phenylketones',
+            slot: 'Phenylalanine hydroxylase (I) / DHBR (II)',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low Tyrosine (becomes essential)'
+          },
+          options: [
+            'Phenylalanine hydroxylase (I) / DHBR (II)',
+            'I: Fumarylacetoacetate hydrolase',
+            'Homogentisate oxidase',
+            'Tyrosinase'
+          ],
+          keyExam: 'Mousy odor + BH4 &amp; NADPH cofactor + Tyrosine becomes essential',
+          twinDiff: 'PKU = mousy odor (PAH/DHBR) vs. Tyrosinemia I = cabbage odor (I: Fumarylacetoacetate hydrolase).'
         },
         {
-          id: 'p-homocystinuria',
+          id: 't-p-alkaptonuria',
           section: 'protein',
-          src: 'Protein L5',
-          slotLabel: '✂ DEFECT',
-          disease: 'Homocystinuria type I',
-          enzyme: 'Cystathionine β-synthase (CBS)',
-          upstream: 'High Homocysteine &amp; High Methionine',
-          downstream: 'Low Cystathionine &amp; Low Cysteine',
-          keyExam: 'Lens dislocation + Marfanoid habitus + Thrombosis',
-          clue: 'Ectopia lentis (lens dislocation) + Marfanoid habitus + Thromboembolism + High Methionine',
-          twinDiff: 'Homocystinuria type I (CBS; PLP-dependent) = High Methionine + thrombosis vs. PKU = mousy odor.'
-        },
-        {
-          id: 'p-pku',
-          section: 'protein',
-          src: 'Protein L6',
-          slotLabel: '✂ DEFECT',
-          disease: 'Phenylketonuria (PKU)',
-          enzyme: 'Phenylalanine hydroxylase (I) / DHBR (II)',
-          upstream: 'High Phenylalanine &amp; High Phenylketones',
-          downstream: 'Low Tyrosine (becomes essential)',
-          keyExam: 'Mousy/musty odor + Intellectual disability + Light skin',
-          clue: 'Mousy/musty urine odor + Intellectual disability + Light skin (requires BH4 &amp; NADPH)',
-          twinDiff: 'PKU = mousy odor (PAH / DHBR) vs. MSUD = burnt sugar odor vs. Albinism = complete melanin loss.'
-        },
-        {
-          id: 'p-tyr1',
-          section: 'protein',
-          src: 'Protein L6',
-          slotLabel: '✂ DEFECT',
-          disease: 'Tyrosinemia Type I',
-          enzyme: 'I: Fumarylacetoacetate hydrolase',
-          upstream: 'High Fumarylacetoacetate &amp; Succinylacetone',
-          downstream: 'Low Fumarate + Acetoacetate',
-          keyExam: 'Cabbage-like odor + Hepatorenal liver failure',
-          clue: 'Cabbage-like odor + Hepatorenal liver failure + Renal Fanconi + High succinylacetone',
-          twinDiff: 'Tyrosinemia Type I = cabbage odor + liver failure vs. Alkaptonuria = black urine on standing.'
-        },
-        {
-          id: 'p-alkaptonuria',
-          section: 'protein',
-          src: 'Protein L6',
-          slotLabel: '✂ DEFECT',
-          disease: 'Alkaptonuria',
-          enzyme: 'Homogentisate oxidase',
-          upstream: 'High Homogentisic acid',
-          downstream: 'Low Maleylacetoacetate',
+          src: 'Med24 · Protein L6',
+          stem: 'An adult develops dark-pigmented ear cartilage (ochronosis), degenerative arthritis, and urine that turns black on standing in air. Which enzyme is deficient?',
+          chain: {
+            up: 'High Homogentisic acid',
+            slot: 'Homogentisate oxidase',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low Maleylacetoacetate'
+          },
+          options: [
+            'Homogentisate oxidase',
+            'I: Fumarylacetoacetate hydrolase',
+            'Tyrosinase',
+            'Cystathionine β-synthase'
+          ],
           keyExam: 'Black urine on standing + Ochronosis + Arthritis',
-          clue: 'Urine turns black on standing + Ochronosis (dark cartilage) + Degenerative arthritis',
-          twinDiff: 'Alkaptonuria = black urine (Homogentisate oxidase) vs. Tyrosinemia Type I = cabbage odor.'
+          twinDiff: 'Alkaptonuria = black urine (Homogentisate oxidase) vs. Tyrosinemia I = cabbage odor.'
         },
         {
-          id: 'p-albinism',
+          id: 't-p-albinism',
           section: 'protein',
-          src: 'Protein L6',
-          slotLabel: '✂ DEFECT',
-          disease: 'Albinism',
-          enzyme: 'Tyrosinase',
-          upstream: 'Tyrosine (intact)',
-          downstream: 'Low DOPA &amp; Low Melanin',
-          keyExam: 'Complete hypopigmentation + Photophobia + Nystagmus',
-          clue: 'Complete absence of skin/hair/eye melanin + Photophobia + Nystagmus',
-          twinDiff: 'Albinism = absent melanin (Tyrosinase) vs. PKU = light skin + mousy odor (PAH).'
+          src: 'Med24 · Protein L6',
+          stem: 'A patient presents with complete lack of skin, hair, and iris melanin along with photophobia and nystagmus. Which copper (Cu2+)-dependent enzyme is deficient?',
+          chain: {
+            up: 'Tyrosine (intact)',
+            slot: 'Tyrosinase',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low DOPA &amp; Low Melanin'
+          },
+          options: [
+            'Tyrosinase',
+            'Homogentisate oxidase',
+            'Phenylalanine hydroxylase (I) / DHBR (II)',
+            'Tyrosine hydroxylase'
+          ],
+          keyExam: 'Cu2+-dependent Tyrosinase + Complete melanin loss + Photophobia',
+          twinDiff: 'Albinism = absent melanin (Cu2+ Tyrosinase) vs. PKU = light skin + mousy odor (PAH).'
         },
         {
-          id: 'p-hartnup',
+          id: 't-p-hartnup',
           section: 'protein',
-          src: 'Protein L7',
-          slotLabel: '✂ DEFECT',
-          disease: 'Hartnup disease',
-          enzyme: 'Neutral amino acid transporter (B0AT1)',
-          upstream: 'High Urinary Neutral AAs (Tryptophan)',
-          downstream: 'Low Tryptophan → Low Niacin (B3)',
-          keyExam: 'Pellagra-like rash (3Ds) + Neutral aminoaciduria',
-          clue: 'Pellagra-like dermatitis, diarrhea &amp; dementia (3Ds) + Neutral aminoaciduria (Low Tryptophan)',
-          twinDiff: 'Hartnup = neutral AA transporter loss (Low Tryptophan → Low B3) vs. Glycinuria = glycine only.'
+          src: 'Med24 · Protein L7',
+          stem: 'A child develops pellagra-like dermatitis, diarrhea, and ataxia (3Ds) due to defective intestinal and renal neutral amino acid transport. Loss of which amino acid causes the niacin deficiency?',
+          chain: {
+            up: 'High Urinary Neutral AAs (Hartnup)',
+            slot: 'Tryptophan loss (B0AT1 defect)',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low Niacin (Vitamin B3) → Pellagra'
+          },
+          options: ['Tryptophan', 'Phenylalanine', 'Methionine', 'Histidine'],
+          keyExam: 'Hartnup = Low Tryptophan → Low Niacin (B3) → Pellagra 3Ds',
+          twinDiff: 'Hartnup = urinary neutral AA loss (Tryptophan) vs. Glycinuria = isolated renal glycine loss.'
         },
         {
-          id: 'p-msud',
+          id: 't-p-msud',
           section: 'protein',
-          src: 'Protein L8',
-          slotLabel: '✂ DEFECT',
-          disease: 'Maple Syrup Urine Disease (MSUD)',
-          enzyme: 'Branched-chain α-ketoacid dehydrogenase (BCKAD)',
-          upstream: 'High Val, Ile, Leu &amp; α-Ketoacids',
-          downstream: 'Low Branched-chain acyl-CoAs',
-          keyExam: 'Maple syrup / burnt sugar urine odor',
-          clue: 'Burnt sugar / sweet caramel urine odor + High branched-chain α-ketoacids (Val, Ile, Leu)',
-          twinDiff: 'MSUD = burnt sugar odor (BCKAD; 5 cofactors) vs. PKU = mousy odor vs. Tyrosinemia I = cabbage odor.'
+          src: 'Med24 · Protein L8',
+          stem: 'A neonate presents with lethargy, burnt-sugar urine odor, and a positive Rothera test due to High Val, Ile, and Leu α-ketoacids. Which enzyme complex is deficient?',
+          chain: {
+            up: 'High Val, Ile, Leu &amp; α-Ketoacids',
+            slot: 'Branched-chain α-ketoacid dehydrogenase (BCKDH)',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low Branched-chain acyl-CoAs'
+          },
+          options: [
+            'Branched-chain α-ketoacid dehydrogenase (BCKDH)',
+            'Cystathionine β-synthase',
+            'I: Fumarylacetoacetate hydrolase',
+            'Homogentisate oxidase'
+          ],
+          keyExam: 'Burnt sugar / maple syrup odor + Positive Rothera test',
+          twinDiff: 'MSUD = burnt sugar odor (BCKDH; 5 cofactors) vs. PKU = mousy odor.'
+        },
+        {
+          id: 't-p-homocystinuria',
+          section: 'protein',
+          src: 'Med24 · Protein L5',
+          stem: 'A tall patient with Marfanoid habitus presents with lens dislocation (ectopia lentis), thromboembolism, High Homocysteine, and High Methionine. Which PLP-dependent enzyme is deficient?',
+          chain: {
+            up: 'High Homocysteine &amp; High Methionine',
+            slot: 'Cystathionine β-synthase (CBS)',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low Cystathionine &amp; Low Cysteine'
+          },
+          options: [
+            'Cystathionine β-synthase',
+            'Methionine synthase',
+            'Cystathionase',
+            'Glutathione synthetase'
+          ],
+          keyExam: 'Homocystinuria type I = CBS + High Hcy + High Met + Lens dislocation',
+          twinDiff: 'CBS (Type I) = High Methionine + High Homocysteine vs. Remethylation = Low Methionine.'
+        },
+        {
+          id: 't-p-pancreatitis',
+          section: 'protein',
+          src: 'Med24 · Protein L1',
+          stem: 'Why are pancreatic digestive proteases secreted as inactive zymogens (such as trypsinogen), and what occurs if they activate prematurely inside the pancreas?',
+          chain: {
+            up: 'Pancreatic Zymogens (Trypsinogen)',
+            slot: 'Premature Trypsinogen → Trypsin',
+            slotLabel: '⚡ PREMATURE',
+            isDefect: true,
+            down: 'Pancreatic autodigestion (Acute pancreatitis)'
+          },
+          options: [
+            'Prevents autodigestion; premature activation causes acute pancreatitis',
+            'Prevents acid hydrolysis; premature activation causes glycinuria',
+            'Prevents ammonia toxicity; premature activation causes hyperammonemia',
+            'Prevents melanin loss; premature activation causes albinism'
+          ],
+          keyExam: 'Inactive zymogens protect pancreas; premature trypsin → Acute pancreatitis',
+          twinDiff: 'Premature trypsinogen activation = Acute pancreatitis vs. normal duodenal Enteropeptidase activation.'
         },
 
-        /* ---------- DNA / MOLECULAR MEDICINE (L1–L8) — 9 GUARANTEED PATHWAYS ---------- */
+        /* ---------- DNA / MOLECULAR MEDICINE (9) ---------- */
         {
-          id: 'd-lesch',
+          id: 't-d-lesch',
           section: 'dna',
-          src: 'DNA L2',
-          slotLabel: '✂ DEFECT',
-          disease: 'Lesch-Nyhan syndrome',
-          enzyme: 'HGPRT (Hypoxanthine-guanine PRT)',
-          upstream: 'High PRPP → High Uric acid',
-          downstream: 'Low Purine salvage (IMP / GMP)',
-          keyExam: 'X-linked + Self-mutilation + Orange sand in diaper',
-          clue: 'X-linked self-mutilation (lip/finger biting) + Orange sand in diaper + Severe hyperuricemia',
+          src: 'Med24 · DNA L2',
+          stem: 'A young boy presents with X-linked severe hyperuricemia, orange sand in the diaper, and compulsive self-mutilation (lip and finger biting). Which purine salvage enzyme is deficient?',
+          chain: {
+            up: 'High PRPP → High Uric acid',
+            slot: 'HGPRT',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low Purine salvage (IMP / GMP)'
+          },
+          options: ['HGPRT', 'Adenosine deaminase', 'Xanthine oxidase', 'UMP synthase'],
+          keyExam: 'Lesch-Nyhan = X-linked HGPRT + Self-mutilation + Orange sand',
           twinDiff: 'Lesch-Nyhan = complete HGPRT loss (self-mutilation) vs. Gout = joint tophi without self-harm.'
         },
         {
-          id: 'd-gout',
+          id: 't-d-gout',
           section: 'dna',
-          src: 'DNA L2',
-          slotLabel: '✂ INHIBITED',
-          disease: 'Gout',
-          enzyme: 'Allopurinol (inhibits Xanthine oxidase)',
-          upstream: 'High Uric acid (&gt; 6.8 mg/dL; Low solubility pH &lt; 4)',
-          downstream: 'Low Uric acid (target &lt; 6 mg/dL)',
-          keyExam: 'Needle MSU crystals (&gt; 6.8 mg/dL; pH &lt; 4; target &lt; 6 mg/dL)',
-          clue: 'Needle-shaped MSU crystals (&gt; 6.8 mg/dL; Low solubility at pH &lt; 4; Allopurinol target &lt; 6 mg/dL)',
-          twinDiff: 'Gout = High uric acid (&gt; 6.8 mg/dL, Rx Allopurinol) vs. Hypouricemia = congenital XO defect.'
+          src: 'Med24 · DNA L2',
+          stem: 'Uric acid precipitates above 6.8 mg/dL into needle-shaped MSU crystals. Which urine pH gives the LOWEST uric acid solubility, and what is the Allopurinol serum urate target?',
+          chain: {
+            up: 'High Uric acid (&gt; 6.8 mg/dL; pH &lt; 4)',
+            slot: 'Allopurinol (blocks Xanthine oxidase)',
+            slotLabel: '✂ INHIBITED',
+            isDefect: true,
+            down: 'Low Uric acid (target &lt; 6 mg/dL)'
+          },
+          options: [
+            'pH &lt; 4 and target &lt; 6 mg/dL',
+            'pH &gt; 8 and target &lt; 6 mg/dL',
+            'pH &lt; 4 and target &gt; 8 mg/dL',
+            'pH 7.4 and target &lt; 10 mg/dL'
+          ],
+          keyExam: 'Precipitates &gt; 6.8 mg/dL; Low solubility pH &lt; 4; Target &lt; 6 mg/dL',
+          twinDiff: 'Acidic urine (pH &lt; 4) lowers solubility (precipitates) vs. Alkaline urine raises solubility.'
         },
         {
-          id: 'd-hypouricemia',
+          id: 't-d-scid',
           section: 'dna',
-          src: 'DNA L2',
-          slotLabel: '✂ DEFECT',
-          disease: 'Hypouricemia (Xanthine oxidase)',
-          enzyme: 'Xanthine oxidase (congenital deficiency)',
-          upstream: 'High Xanthine &amp; Hypoxanthine',
-          downstream: 'Low Serum Uric acid',
-          keyExam: 'Very Low serum uric acid + Xanthine kidney stones',
-          clue: 'Very Low serum uric acid + Radiolucent xanthine kidney stones (congenital purine catabolism defect)',
-          twinDiff: 'Hypouricemia = congenital XO deficiency (Low urate) vs. Gout = High uric acid (MSU crystals).'
+          src: 'Med24 · DNA L2',
+          stem: 'An infant with Severe Combined Immunodeficiency (SCID) accumulates toxic High dATP that inhibits ribonucleotide reductase and destroys T-cells and B-cells. Which enzyme is deficient?',
+          chain: {
+            up: 'High dATP (lymphocyte toxicity)',
+            slot: 'Adenosine deaminase (ADA)',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low T-cells &amp; Low B-cells'
+          },
+          options: ['Adenosine deaminase (ADA)', 'HGPRT', 'UMP synthase', 'Xanthine oxidase'],
+          keyExam: 'SCID = ADA defect → High dATP destroys T &amp; B lymphocytes',
+          twinDiff: 'SCID = ADA purine salvage defect vs. Hereditary orotic aciduria = UMP synthase pyrimidine defect.'
         },
         {
-          id: 'd-scid',
+          id: 't-d-orotic',
           section: 'dna',
-          src: 'DNA L2',
-          slotLabel: '✂ DEFECT',
-          disease: 'SCID (ADA)',
-          enzyme: 'Adenosine deaminase (ADA)',
-          upstream: 'High dATP (inhibits ribonucleotide reductase)',
-          downstream: 'Low T-cells &amp; Low B-cells',
-          keyExam: 'High dATP toxicity destroys T &amp; B lymphocytes',
-          clue: 'High dATP toxicity destroying both T-cells &amp; B-cells (purine salvage defect)',
-          twinDiff: 'SCID (ADA) = purine salvage defect (T/B-cell loss) vs. Hereditary orotic aciduria = pyrimidine defect.'
-        },
-        {
-          id: 'd-orotic',
-          section: 'dna',
-          src: 'DNA L3',
-          slotLabel: '✂ DEFECT',
-          disease: 'Hereditary orotic aciduria',
-          enzyme: 'UMP synthase (OPRT + OMP decarboxylase)',
-          upstream: 'High Urinary Orotic acid (Normal NH3)',
-          downstream: 'Low UMP → Low Pyrimidines',
-          keyExam: 'Megaloblastic anemia (unresponsive to B12/folate; Rx Uridine)',
-          clue: 'Megaloblastic anemia unresponsive to B12/folate + Normal NH3 (treated with oral Uridine)',
+          src: 'Med24 · DNA L3',
+          stem: 'A child has megaloblastic anemia unresponsive to vitamin B12 or folate, High urinary orotic acid, and Normal blood NH3. Which enzyme is defective and what is the oral treatment?',
+          chain: {
+            up: 'High Urinary Orotic acid (Normal NH3)',
+            slot: 'UMP synthase (Rx: oral Uridine)',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low UMP → Low Pyrimidines'
+          },
+          options: [
+            'UMP synthase; treated with oral uridine',
+            'OTC; treated with oral uridine',
+            'Dihydroorotate DH; treated with vitamin B12',
+            'Adenosine deaminase; treated with allopurinol'
+          ],
+          keyExam: 'Hereditary orotic aciduria = UMP synthase + Normal NH3 + Rx Uridine',
           twinDiff: 'Hereditary orotic aciduria = Normal NH3 + megaloblastic anemia vs. OTC = High NH3 (&gt; 50 µg/dL).'
         },
         {
-          id: 'd-xp',
+          id: 't-d-xp',
           section: 'dna',
-          src: 'DNA L6',
-          slotLabel: '✂ DEFECT',
-          disease: 'Xeroderma pigmentosum',
-          enzyme: 'UV-specific endonuclease (NER)',
-          upstream: 'High Unrepaired Pyrimidine (T=T) dimers',
-          downstream: 'Low Nucleotide Excision Repair',
-          keyExam: 'Extreme UV photosensitivity + Early skin cancer',
-          clue: 'Extreme UV photosensitivity + Early skin cancer + Unrepaired pyrimidine (T=T) dimers',
-          twinDiff: 'Xeroderma pigmentosum = NER defect (T=T dimers, skin CA) vs. HNPCC = Mismatch repair (colon CA).'
+          src: 'Med24 · DNA L6',
+          stem: 'A child develops severe UV photosensitivity, freckling, and early skin cancers due to unrepaired thymine (T=T) dimers. Which DNA repair enzyme is deficient?',
+          chain: {
+            up: 'High Unrepaired Thymine (T=T) dimers',
+            slot: 'Excinuclease (Nucleotide Excision Repair)',
+            slotLabel: '✂ DEFECT',
+            isDefect: true,
+            down: 'Low UV DNA dimer excision'
+          },
+          options: [
+            'Excinuclease (Nucleotide Excision Repair)',
+            'DNA Mismatch Repair enzyme',
+            'DNA Topoisomerase II',
+            'DNA Primase'
+          ],
+          keyExam: 'Xeroderma pigmentosum = Excinuclease / NER + T=T dimers + Skin CA',
+          twinDiff: 'Xeroderma pigmentosum = NER / Excinuclease (skin CA) vs. HNPCC = Mismatch repair (colon CA).'
         },
         {
-          id: 'd-hnpcc',
+          id: 't-d-topotecan',
           section: 'dna',
-          src: 'DNA L6',
-          slotLabel: '✂ DEFECT',
-          disease: 'HNPCC (Lynch syndrome)',
-          enzyme: 'DNA Mismatch Repair (MMR)',
-          upstream: 'High Unrepaired replication mismatches',
-          downstream: 'Low Post-replication fidelity',
-          keyExam: 'Hereditary non-polyposis colon cancer (MMR defect)',
-          clue: 'Hereditary non-polyposis colon cancer due to defective post-replication DNA mismatch repair',
-          twinDiff: 'HNPCC = Mismatch repair (colon cancer) vs. Xeroderma pigmentosum = NER (skin cancer).'
+          src: 'Med24 · DNA L5',
+          stem: 'Hycamtin (Topotecan), used in lung cancer chemotherapy, causes improper DNA unwinding by inhibiting which replication enzyme?',
+          chain: {
+            up: 'High DNA supercoiling tension',
+            slot: 'Topoisomerase (blocked by Topotecan)',
+            slotLabel: '✂ INHIBITED',
+            isDefect: true,
+            down: 'Low Proper DNA unwinding'
+          },
+          options: ['Topoisomerase', 'DNA Helicase', 'Ribonucleotide reductase', 'DNA Ligase'],
+          keyExam: 'Hycamtin (Topotecan) inhibits Topoisomerase (improper unwinding)',
+          twinDiff: 'Topotecan = Topoisomerase vs. Hydroxyurea = Ribonucleotide reductase.'
         },
         {
-          id: 'd-hydroxyurea',
+          id: 't-d-hydroxyurea',
           section: 'dna',
-          src: 'DNA L2',
-          slotLabel: '✂ INHIBITED',
-          disease: 'Hydroxyurea (Ribonucleotide reductase)',
-          enzyme: 'Ribonucleotide reductase (blocked by Hydroxyurea)',
-          upstream: 'NDP (blocked C2\' ribose reduction)',
-          downstream: 'Low dNDP &amp; Halted DNA synthesis',
-          keyExam: 'Blocks NDP → dNDP; treats leukemia &amp; raises HbF',
-          clue: 'Inhibits C2\' ribose reduction (NDP → dNDP); treats leukemia &amp; raises HbF in sickle cell',
-          twinDiff: 'Hydroxyurea = Ribonucleotide reductase (NDP → dNDP) vs. Hycamtin / Topotecan = Topoisomerase.'
+          src: 'Med24 · DNA L2',
+          stem: 'Hydroxyurea (used in leukemia and to elevate HbF in sickle cell anemia) blocks conversion of ribonucleotides (NDP) to deoxyribonucleotides (dNDP) by inhibiting which enzyme?',
+          chain: {
+            up: 'NDP (blocked C2\' ribose reduction)',
+            slot: 'Ribonucleotide reductase',
+            slotLabel: '✂ INHIBITED',
+            isDefect: true,
+            down: 'Low dNDP &amp; Halted DNA synthesis'
+          },
+          options: ['Ribonucleotide reductase', 'Thymidylate synthase', 'Topoisomerase', 'Xanthine oxidase'],
+          keyExam: 'Hydroxyurea inhibits Ribonucleotide reductase (NDP → dNDP)',
+          twinDiff: 'Hydroxyurea = Ribonucleotide reductase vs. Hycamtin / Topotecan = Topoisomerase.'
         },
         {
-          id: 'd-topotecan',
+          id: 't-d-ugg',
           section: 'dna',
-          src: 'DNA L5',
-          slotLabel: '✂ INHIBITED',
-          disease: 'Hycamtin / Topotecan (Topoisomerase)',
-          enzyme: 'Topoisomerase (blocked by Topotecan)',
-          upstream: 'High DNA supercoiling tension',
-          downstream: 'Low Proper DNA unwinding (lung cancer Rx)',
-          keyExam: 'Blocks Topoisomerase → improper unwinding (lung CA)',
-          clue: 'Blocks DNA supercoil relief causing improper DNA unwinding (lung cancer chemotherapy)',
-          twinDiff: 'Hycamtin / Topotecan = Topoisomerase vs. Hydroxyurea = Ribonucleotide reductase.'
+          src: 'Med24 · DNA L8',
+          stem: 'All of the following are mRNA stop (termination / nonsense) codons EXCEPT:',
+          chain: null,
+          options: ['UGG', 'UAA', 'UAG', 'UGA'],
+          keyExam: 'Stop codons = UAA, UAG, UGA (UGG codes for Tryptophan)',
+          twinDiff: 'UGG encodes Tryptophan (NOT a stop codon) vs. UAA, UAG, UGA = termination codons.'
+        },
+        {
+          id: 't-d-cca',
+          section: 'dna',
+          src: 'Med24 · DNA L7',
+          stem: 'All of the following features apply to mature eukaryotic mRNA EXCEPT:',
+          chain: null,
+          options: [
+            'Has a 3\' CCA amino-acid attachment sequence',
+            'Has a 5\' 7-methylguanosine cap',
+            'Has a 3\' poly-A tail',
+            'Contains exons joined after intron splicing'
+          ],
+          keyExam: '3\' CCA belongs to tRNA (NOT eukaryotic mRNA)',
+          twinDiff: 'Eukaryotic mRNA = 5\' cap + 3\' poly-A tail + spliced exons vs. tRNA = 3\' CCA acceptor stem.'
         }
       ];
 
       /* =====================================================================
-         POOL GENERATORS (DETERMINISTIC IDs FOR LEGO LAB, CLUE SHOT & MISTAKES)
+         MODE 2: TOP 25 GUARANTEED KEY EXAM CLUE SHOTS
+         4 Carbs | 6 Lipids | 9 Protein | 6 DNA = 25 EXACT
          ===================================================================== */
-      function pickSameSectionDistractors(card, field, explicitList) {
-        if (Array.isArray(explicitList) && explicitList.length === 3) {
-          return explicitList.slice();
-        }
-        const targetNorm = normText(card[field]);
-        const seen = new Set([targetNorm]);
-        const pool = [];
-        HIGH_YIELD_CARDS.forEach(function (other) {
-          if (other.section !== card.section) return;
-          const val = other[field];
-          const n = normText(val);
-          if (!n || seen.has(n)) return;
-          seen.add(n);
-          pool.push(val);
-        });
-        return shuffleArray(pool).slice(0, 3);
-      }
+      const CLUE_SHOTS = [
+        /* ---------- CARBS (4) ---------- */
+        {
+          id: 'cs-sucrase',
+          section: 'carbs',
+          src: 'Carbs L4',
+          clue: 'Watery osmotic diarrhea &amp; bloating after sweetened cereals and table sugar',
+          target: 'Inherited sucrase-isomaltase deficiency',
+          up: 'High Sucrose',
+          enzyme: '✂ DEFECT: Sucrase-isomaltase',
+          down: 'Low Glucose + Fructose',
+          twinDiff: 'Sucrase-isomaltase = table sugar / sweetened cereals vs. Lactose intolerance = dairy milk sugar.'
+        },
+        {
+          id: 'cs-lactase',
+          section: 'carbs',
+          src: 'Carbs L4',
+          clue: 'Abdominal cramps, flatulence &amp; watery diarrhea after milk/dairy (post-weaning drop)',
+          target: 'Lactose intolerance',
+          up: 'High Lactose',
+          enzyme: '✂ DEFECT: Lactase drop after weaning',
+          down: 'Low Glucose + Galactose',
+          twinDiff: 'Lactose intolerance = dairy milk sugar vs. Sucrase-isomaltase = table sugar.'
+        },
+        {
+          id: 'cs-hyaluronic',
+          section: 'carbs',
+          src: 'Carbs L3',
+          clue: 'Sulfate-free, protein-free GAG hydrolyzed by bacterial spreading factor (hyaluronidase)',
+          target: 'Hyaluronic acid',
+          up: 'Hyaluronic acid (ECM)',
+          enzyme: '★ TARGET: Hyaluronidase',
+          down: 'Depolymerized ECM spread',
+          twinDiff: 'Hyaluronic acid = only nonsulfated, protein-free GAG vs. Heparin/Chondroitin = sulfated.'
+        },
+        {
+          id: 'cs-sglt1',
+          section: 'carbs',
+          src: 'Carbs L4',
+          clue: 'Apical intestinal active Na+-dependent glucose &amp; galactose uptake carrier',
+          target: 'SGLT-1 transporter',
+          up: 'Lumen Glucose/Galactose + Na+',
+          enzyme: '★ CARRIER: SGLT-1',
+          down: 'Active Enterocyte Uptake',
+          twinDiff: 'SGLT-1 = apical active Na+-coupled (glucose/galactose) vs. GLUT-5 = facilitated fructose.'
+        },
 
-      function buildLegoPool() {
-        return HIGH_YIELD_CARDS.map(function (c) {
+        /* ---------- LIPIDS (6) ---------- */
+        {
+          id: 'cs-niemann',
+          section: 'lipids',
+          src: 'Lipids L1',
+          clue: 'Cherry-red macula + Zebra bodies + Hepatosplenomegaly (lysosomal sphingomyelin buildup)',
+          target: 'Niemann-Pick disease',
+          up: 'High Sphingomyelin',
+          enzyme: '✂ DEFECT: Sphingomyelinase',
+          down: 'Low Ceramide + Phosphocholine',
+          twinDiff: 'Niemann-Pick = Sphingomyelinase defect causing lysosomal sphingomyelin storage.',
+          distractors: ["Gaucher's disease", 'Tay-Sachs disease', 'Fabry disease']
+        },
+        {
+          id: 'cs-cpt2',
+          section: 'lipids',
+          src: 'Lipids L2',
+          clue: 'Exercise-induced myoglobinuria &amp; severe skeletal muscle weakness (inner mito membrane)',
+          target: 'CPT-II deficiency',
+          up: 'High Acylcarnitine',
+          enzyme: '✂ DEFECT: Carnitine palmitoyltransferase II',
+          down: 'Low Mitochondrial LCFA-CoA',
+          twinDiff: 'CPT-II = muscle myoglobinuria after exercise vs. CPT-I = liver hypoketotic coma.'
+        },
+        {
+          id: 'cs-cpt1',
+          section: 'lipids',
+          src: 'Lipids L2',
+          clue: 'Fasting hypoketotic hypoglycemia &amp; liver coma with normal skeletal muscle (outer mito)',
+          target: 'Genetic CPT-I deficiency',
+          up: 'High Cytosolic LCFA-CoA',
+          enzyme: '✂ DEFECT: Carnitine palmitoyltransferase I',
+          down: 'Low Acylcarnitine &amp; Low Ketones',
+          twinDiff: 'CPT-I = liver coma (normal muscle) vs. CPT-II = exercise myoglobinuria.'
+        },
+        {
+          id: 'cs-carnitine',
+          section: 'lipids',
+          src: 'Lipids L2',
+          clue: 'Hypoketotic hypoglycemia + cardiomyopathy (heart failure); responds to oral supplement',
+          target: 'Primary carnitine deficiency',
+          up: 'High Urinary carnitine loss',
+          enzyme: '✂ DEFECT: Carnitine membrane transporter',
+          down: 'Low Muscle/Liver carnitine',
+          twinDiff: 'Primary carnitine = oral-responsive membrane transporter vs. CPT-I/II = transferase defect.'
+        },
+        {
+          id: 'cs-mcad',
+          section: 'lipids',
+          src: 'Lipids L2',
+          clue: 'Infant SIDS / Reye-like attack + High ω-oxidation dicarboxylic acids (&le; 12C FAs)',
+          target: 'MCAD deficiency',
+          up: 'High Medium-chain FAs (&le; 12C)',
+          enzyme: '✂ DEFECT: MCAD',
+          down: 'Low Acetyl-CoA &amp; Low Ketones',
+          twinDiff: 'MCAD = &le; 12C medium-chain (SIDS + dicarboxylic acids) vs. CPT-I = &gt; 12C LCFA.'
+        },
+        {
+          id: 'cs-zellweger',
+          section: 'lipids',
+          src: 'Lipids L2',
+          clue: 'Empty peroxisomes (peroxisome ghost) with BOTH High VLCFA &amp; High phytanic acid',
+          target: "Zellweger's syndrome",
+          up: 'High VLCFA &amp; High Phytanic acid',
+          enzyme: '✂ DEFECT: Peroxisome biogenesis (PEX)',
+          down: 'Low Peroxisomal oxidation',
+          twinDiff: "Zellweger's = empty peroxisomes (VLCFA + phytanic) vs. Refsum's = phytanic acid only."
+        },
+
+        /* ---------- PROTEIN (9) ---------- */
+        {
+          id: 'cs-cps1',
+          section: 'protein',
+          src: 'Protein L3',
+          clue: 'Severe neonatal High NH3 (&gt; 50 µg/dL) + Normal/Low orotic acid (requires NAG activator)',
+          target: 'Hyperammonemia (CPS-I)',
+          up: 'High NH3 (&gt; 50 µg/dL)',
+          enzyme: '✂ DEFECT: CPS-I (mitochondrial)',
+          down: 'Low Carbamoyl-P &amp; Low Urea',
+          twinDiff: 'CPS-I = Normal/Low orotic acid vs. OTC (Type II) = High urinary orotic acid.'
+        },
+        {
+          id: 'cs-otc',
+          section: 'protein',
+          src: 'Protein L3',
+          clue: 'X-linked High NH3 (&gt; 50 µg/dL) + High urinary orotic acid (NO megaloblastic anemia)',
+          target: 'Hyperammonemia Type II (OTC)',
+          up: 'High NH3 &amp; High Orotic acid',
+          enzyme: '✂ DEFECT: OTC',
+          down: 'Low Citrulline &amp; Low Urea',
+          twinDiff: 'OTC = High NH3 + High orotic acid vs. Hereditary orotic aciduria = Normal NH3 + megaloblastic anemia.'
+        },
+        {
+          id: 'cs-pku',
+          section: 'protein',
+          src: 'Protein L6',
+          clue: 'Mousy/musty urine odor + Intellectual disability + Light skin (requires BH4 &amp; NADPH)',
+          target: 'Phenylketonuria (PKU)',
+          up: 'High Phenylalanine &amp; Phenylketones',
+          enzyme: '✂ DEFECT: Phenylalanine hydroxylase (I) / DHBR (II)',
+          down: 'Low Tyrosine',
+          twinDiff: 'PKU = mousy odor (PAH/DHBR) vs. MSUD = burnt sugar odor.'
+        },
+        {
+          id: 'cs-tyr1',
+          section: 'protein',
+          src: 'Protein L6',
+          clue: 'Cabbage-like odor + Hepatorenal liver failure + High succinylacetone',
+          target: 'Tyrosinemia Type I',
+          up: 'High Fumarylacetoacetate',
+          enzyme: '✂ DEFECT: I: Fumarylacetoacetate hydrolase',
+          down: 'Low Fumarate + Acetoacetate',
+          twinDiff: 'Tyrosinemia Type I = cabbage odor + liver failure vs. Alkaptonuria = black urine.'
+        },
+        {
+          id: 'cs-alkaptonuria',
+          section: 'protein',
+          src: 'Protein L6',
+          clue: 'Urine turns black on standing + Ochronosis (dark ear/joint cartilage) + Arthritis',
+          target: 'Alkaptonuria',
+          up: 'High Homogentisic acid',
+          enzyme: '✂ DEFECT: Homogentisate oxidase',
+          down: 'Low Maleylacetoacetate',
+          twinDiff: 'Alkaptonuria = black urine on standing vs. Tyrosinemia Type I = cabbage odor.'
+        },
+        {
+          id: 'cs-albinism',
+          section: 'protein',
+          src: 'Protein L6',
+          clue: 'Complete absence of skin/hair/eye melanin + Photophobia + Nystagmus (Cu2+ enzyme)',
+          target: 'Albinism',
+          up: 'Tyrosine (intact)',
+          enzyme: '✂ DEFECT: Tyrosinase (Cu2+)',
+          down: 'Low DOPA &amp; Low Melanin',
+          twinDiff: 'Albinism = absent melanin (Tyrosinase) vs. PKU = fair skin + mousy odor.'
+        },
+        {
+          id: 'cs-hartnup',
+          section: 'protein',
+          src: 'Protein L7',
+          clue: 'Pellagra-like 3Ds (dermatitis, diarrhea, dementia) + Neutral aminoaciduria (Low Tryptophan)',
+          target: 'Hartnup disease',
+          up: 'High Urinary Neutral AAs',
+          enzyme: '✂ DEFECT: Neutral AA transporter (B0AT1)',
+          down: 'Low Tryptophan → Low Niacin (B3)',
+          twinDiff: 'Hartnup = urinary neutral AA loss (pellagra) vs. Glycinuria = normal serum glycine.'
+        },
+        {
+          id: 'cs-msud',
+          section: 'protein',
+          src: 'Protein L8',
+          clue: 'Burnt sugar / maple syrup urine odor + Positive Rothera test (High Val, Ile, Leu)',
+          target: 'Maple Syrup Urine Disease (MSUD)',
+          up: 'High Val, Ile, Leu α-ketoacids',
+          enzyme: '✂ DEFECT: BCKDH complex',
+          down: 'Low Branched-chain acyl-CoAs',
+          twinDiff: 'MSUD = burnt sugar odor + positive Rothera vs. PKU = mousy odor.'
+        },
+        {
+          id: 'cs-homocystinuria',
+          section: 'protein',
+          src: 'Protein L5',
+          clue: 'Lens dislocation (ectopia lentis) + Marfanoid habitus + Thrombosis + High Methionine',
+          target: 'Homocystinuria type I',
+          up: 'High Homocysteine &amp; High Methionine',
+          enzyme: '✂ DEFECT: Cystathionine β-synthase',
+          down: 'Low Cystathionine &amp; Low Cysteine',
+          twinDiff: 'CBS (Type I) = High Methionine + High Homocysteine vs. Remethylation = Low Methionine.'
+        },
+
+        /* ---------- DNA (6) ---------- */
+        {
+          id: 'cs-lesch',
+          section: 'dna',
+          src: 'DNA L2',
+          clue: 'X-linked self-mutilation (lip/finger biting) + Orange sand in diaper + Severe gout',
+          target: 'Lesch-Nyhan syndrome',
+          up: 'High PRPP → High Uric acid',
+          enzyme: '✂ DEFECT: HGPRT',
+          down: 'Low Purine salvage (IMP / GMP)',
+          twinDiff: 'Lesch-Nyhan = complete HGPRT loss (self-mutilation) vs. Classic Gout = joint tophi.'
+        },
+        {
+          id: 'cs-gout',
+          section: 'dna',
+          src: 'DNA L2',
+          clue: 'Needle-shaped MSU crystals (&gt; 6.8 mg/dL; Low solubility pH &lt; 4; Allopurinol target &lt; 6 mg/dL)',
+          target: 'Gout',
+          up: 'High Uric acid (&gt; 6.8 mg/dL)',
+          enzyme: '✂ RX: Allopurinol (blocks XO)',
+          down: 'Low Uric acid (target &lt; 6 mg/dL)',
+          twinDiff: 'Gout = High uric acid (&gt; 6.8 mg/dL; pH &lt; 4) vs. Hypouricemia = congenital XO defect.'
+        },
+        {
+          id: 'cs-scid',
+          section: 'dna',
+          src: 'DNA L2',
+          clue: 'High dATP toxicity inhibiting ribonucleotide reductase and destroying T-cells &amp; B-cells',
+          target: 'SCID (ADA)',
+          up: 'High dATP toxicity',
+          enzyme: '✂ DEFECT: Adenosine deaminase (ADA)',
+          down: 'Low T-cells &amp; Low B-cells',
+          twinDiff: 'SCID = ADA purine salvage defect vs. Hereditary orotic aciduria = UMP synthase defect.'
+        },
+        {
+          id: 'cs-orotic',
+          section: 'dna',
+          src: 'DNA L3',
+          clue: 'Megaloblastic anemia unresponsive to B12/folate + Normal NH3 (treated with oral uridine)',
+          target: 'Hereditary orotic aciduria',
+          up: 'High Orotic acid (Normal NH3)',
+          enzyme: '✂ DEFECT: UMP synthase',
+          down: 'Low UMP (Rx: oral Uridine)',
+          twinDiff: 'Hereditary orotic aciduria = Normal NH3 + megaloblastic anemia vs. OTC = High NH3.'
+        },
+        {
+          id: 'cs-xp',
+          section: 'dna',
+          src: 'DNA L6',
+          clue: 'Extreme UV photosensitivity + Early skin cancer + Unrepaired thymine (T=T) dimers',
+          target: 'Xeroderma pigmentosum',
+          up: 'High Thymine (T=T) dimers',
+          enzyme: '✂ DEFECT: Excinuclease (NER)',
+          down: 'Low UV DNA dimer repair',
+          twinDiff: 'Xeroderma pigmentosum = NER / Excinuclease (skin CA) vs. HNPCC = Mismatch repair (colon CA).'
+        },
+        {
+          id: 'cs-hnpcc',
+          section: 'dna',
+          src: 'DNA L6',
+          clue: 'Hereditary non-polyposis colon cancer due to defective post-replication DNA mismatch repair',
+          target: 'HNPCC (Lynch syndrome)',
+          up: 'High Unrepaired DNA mismatches',
+          enzyme: '✂ DEFECT: DNA Mismatch Repair',
+          down: 'Low Replication fidelity',
+          twinDiff: 'HNPCC = Mismatch repair (colon CA) vs. Xeroderma pigmentosum = NER (skin CA).'
+        }
+      ];
+
+      /* =====================================================================
+         POOL GENERATORS (DETERMINISTIC IDs FOR TOP 30, CLUE SHOT & MISTAKES)
+         ===================================================================== */
+      function buildTop30Pool() {
+        return TOP30_QUIZ.map(function (q) {
           return {
-            id: 'lego:' + c.id,
+            id: 'top30:' + q.id,
             mode: 'lego',
-            section: c.section,
-            src: c.src,
-            slotLabel: c.slotLabel || '✂ DEFECT',
-            disease: c.disease,
-            enzyme: c.enzyme,
-            upstream: c.upstream,
-            downstream: c.downstream,
-            keyExam: c.keyExam,
-            correctText: c.enzyme,
-            distractors: pickSameSectionDistractors(c, 'enzyme', c.enzymeDistractors),
-            twinDiff: c.twinDiff
+            section: q.section,
+            src: q.src,
+            stem: q.stem,
+            chain: q.chain,
+            correctText: q.options[0],
+            distractors: q.options.slice(1),
+            keyExam: q.keyExam,
+            twinDiff: q.twinDiff
           };
         });
       }
 
       function buildCluePool() {
-        return HIGH_YIELD_CARDS.map(function (c) {
+        return CLUE_SHOTS.map(function (c) {
+          let distractors;
+          if (Array.isArray(c.distractors) && c.distractors.length === 3) {
+            distractors = c.distractors.slice();
+          } else {
+            const targetNorm = normText(c.target);
+            const seen = new Set([targetNorm]);
+            const sameSec = [];
+            CLUE_SHOTS.forEach(function (other) {
+              if (other.section !== c.section) return;
+              const n = normText(other.target);
+              if (!n || seen.has(n)) return;
+              seen.add(n);
+              sameSec.push(other.target);
+            });
+            distractors = shuffleArray(sameSec).slice(0, 3);
+          }
           return {
             id: 'clue:' + c.id,
             mode: 'clue',
             section: c.section,
             src: c.src,
-            slotLabel: c.slotLabel || '✂ DEFECT',
-            disease: c.disease,
-            enzyme: c.enzyme,
-            upstream: c.upstream,
-            downstream: c.downstream,
             clue: c.clue,
-            correctText: c.disease,
-            distractors: pickSameSectionDistractors(c, 'disease', c.diseaseDistractors),
+            up: c.up,
+            enzyme: c.enzyme,
+            down: c.down,
+            correctText: c.target,
+            distractors: distractors,
             twinDiff: c.twinDiff
           };
         });
@@ -1966,7 +2387,7 @@
 
       function buildMasterMap() {
         const map = new Map();
-        buildLegoPool().forEach(function (q) { map.set(q.id, q); });
+        buildTop30Pool().forEach(function (q) { map.set(q.id, q); });
         buildCluePool().forEach(function (q) { map.set(q.id, q); });
         return map;
       }
@@ -1982,13 +2403,13 @@
           mode: raw.mode,
           section: raw.section,
           src: raw.src,
-          slotLabel: raw.slotLabel,
-          disease: raw.disease,
-          enzyme: raw.enzyme,
-          upstream: raw.upstream,
-          downstream: raw.downstream,
-          keyExam: raw.keyExam || null,
+          stem: raw.stem || null,
+          chain: raw.chain || null,
           clue: raw.clue || null,
+          up: raw.up || null,
+          enzyme: raw.enzyme || null,
+          down: raw.down || null,
+          keyExam: raw.keyExam || null,
           options: opts.map(function (o) { return o.text; }),
           answer: opts.findIndex(function (o) { return o.isCorrect; }),
           twinDiff: raw.twinDiff
@@ -2007,7 +2428,7 @@
           mode: 'lego',       /* 'lego' | 'clue' | 'mistakes' */
           phase: 'setup',     /* 'setup' | 'active' | 'summary' */
           section: 'all',
-          length: 'all',      /* '10' | '15' | 'all' */
+          length: '15',       /* '10' | '15' | 'all' */
           timerOn: false,     /* Strictly OFF by default */
           timerSec: 20,
           timerHandle: null,
@@ -2134,7 +2555,7 @@
             '<button type="button" class="theme-btn" id="themeToggle" aria-label="' + themeLabel + '" title="' + themeLabel + '">' + themeIcon + '</button>';
         } else {
           const titleMap = {
-            lego: '🧱 ' + ltr('Lego Pathway Lab'),
+            lego: '🧱 ' + ltr('Top 30'),
             clue: '🎯 ' + ltr('Clue Shot'),
             mistakes: '🔁 راجع أخطاءك'
           };
@@ -2174,23 +2595,22 @@
          VIEW 1: CLEAN 2-CARD 3D LEGO HOME HUB
          ===================================================================== */
       function renderHub() {
-        const count = HIGH_YIELD_CARDS.length;
         els.heroGrid.innerHTML =
           '<button type="button" class="hero-card card-lego" data-open-mode="lego">' +
             '<div class="hero-card-top">' +
-              '<h2 class="hero-card-title">🧱 ' + ltr('Lego Pathway Lab') + '</h2>' +
-              '<span class="hero-pill">' + count + ' مسار مضمون</span>' +
+              '<h2 class="hero-card-title">🧱 ' + ltr('Top 30 Lego Quiz') + '</h2>' +
+              '<span class="hero-pill">' + TOP30_QUIZ.length + ' سؤال مضمون</span>' +
             '</div>' +
-            '<p class="hero-card-desc">أهم مسارات الإنزيمات والأمراض المضمونة بالـ 22 شابتر.. ضغطة وحدة تركّب القطعة المكسورة داخل سلسلة الليقو.</p>' +
-            '<span class="hero-cta">ابدأ التركيب ←</span>' +
+            '<p class="hero-card-desc">أقوى 30 سؤال مضمون للفاينل من التجميعات وملخص الإنزيمات.. اختيارات على شكل قطع ليقو بضغطة وحدة.</p>' +
+            '<span class="hero-cta">ابدأ التحدي ←</span>' +
           '</button>' +
 
           '<button type="button" class="hero-card card-clue" data-open-mode="clue">' +
             '<div class="hero-card-top">' +
-              '<h2 class="hero-card-title">🎯 ' + ltr('Clue Shot') + ' — بصمات الـ ' + ltr('KEY EXAM') + '</h2>' +
-              '<span class="hero-pill">' + count + ' بصمة</span>' +
+              '<h2 class="hero-card-title">🎯 ' + ltr('Clue Shot') + '</h2>' +
+              '<span class="hero-pill">' + CLUE_SHOTS.length + ' بصمة</span>' +
             '</div>' +
-            '<p class="hero-card-desc">نفس الأمراض المضمونة من ملخص الإنزيمات.. بصمة وحدة تختار مرضها في ثانية وتضبط لك التوائم.</p>' +
+            '<p class="hero-card-desc">أهم 25 بصمة ' + ltr('KEY EXAM') + ' مضمونة.. اصيد المرض في ثانية مع سلسلة الليقو المكسورة والفرق بين التوائم.</p>' +
             '<span class="hero-cta">ابدأ البصمات ←</span>' +
           '</button>';
 
@@ -2203,10 +2623,10 @@
       }
 
       /* =====================================================================
-         VIEW 2: SETUP, 1-TAP LEGO LAB / CLUE SHOT & SUMMARY
+         VIEW 2: SETUP, 1-TAP TOP 30 LEGO QUIZ / CLUE SHOT & SUMMARY
          ===================================================================== */
       function getModePool(mode) {
-        if (mode === 'lego') return buildLegoPool();
+        if (mode === 'lego') return buildTop30Pool();
         if (mode === 'clue') return buildCluePool();
         if (mode === 'mistakes') {
           const master = buildMasterMap();
@@ -2336,13 +2756,13 @@
         }).join('');
 
         const titles = {
-          lego: '🧱 ' + ltr('Lego Pathway Lab'),
-          clue: '🎯 ' + ltr('Clue Shot') + ' — بصمات الـ ' + ltr('KEY EXAM'),
+          lego: '🧱 ' + ltr('Top 30 Lego Quiz'),
+          clue: '🎯 ' + ltr('Clue Shot') + ' — أهم 25 بصمة',
           mistakes: '🔁 راجع أخطاءك'
         };
         const descs = {
-          lego: 'أهم 30 مسار مضمون ليلة الفاينل.. اضغط القطعة الصح وركّبها مباشرة داخل السلسلة.',
-          clue: 'بصمة وحدة من أهم أمراض الإنزيمات تختار مرضها في ثانية وتظهر لك سلسلة الليقو المكسورة.',
+          lego: 'الزبدة المضمونة للفاينل من Med24 وMed25 وملخص الإنزيمات.. اختيارات ليقو بضغطة وحدة.',
+          clue: 'أهم 25 بصمة KEY EXAM مضمونة بالمنهج.. تختار مرضها في ثانية وتضبط التوائم.',
           mistakes: 'الأسئلة اللي أخطأت فيها تتجمع هنا، وأول ما تجاوبها صح تنمسح تلقائي.'
         };
         const ctaCls = state.quiz.mode === 'clue' ? 'btn-burgundy' : 'btn-primary';
@@ -2389,34 +2809,46 @@
         let modeBadge = '';
 
         if (q.mode === 'lego') {
-          modeBadge = '<span class="source-tag">🧱 ' + ltr('Lego Snap') + '</span>';
-          const slotCls = answered ? 'lego-brick brick-slot is-cracked' : 'lego-brick brick-slot';
-          const slotInner = answered
-            ? '<span class="brick-eyebrow">' + q.slotLabel + '</span>' +
-              '<span class="brick-text">' + q.enzyme + '</span>'
-            : '<span class="slot-qmark">?</span>' +
-              '<span class="brick-eyebrow">TAP BRICK TO SNAP</span>';
+          modeBadge = '<span class="source-tag">🧱 ' + ltr('Top 30') + '</span>';
 
-          stimulusHtml =
-            '<p class="lego-prompt">اضغط قطعة الإنزيم الصح وركّبها مكان ' + ltr('?') + ' داخل المسار:</p>' +
-            '<div class="lego-board">' +
-              '<div class="lego-chain">' +
-                '<div class="lego-brick brick-up">' +
-                  '<span class="brick-eyebrow">UPSTREAM / SUBSTRATE</span>' +
-                  '<span class="brick-text">' + q.upstream + '</span>' +
+          let chainHtml = '';
+          if (q.chain) {
+            const slotCls = answered
+              ? ('lego-brick brick-slot ' + (q.chain.isDefect ? 'is-cracked' : 'is-snapped'))
+              : 'lego-brick brick-slot';
+            const slotInner = answered
+              ? '<span class="brick-eyebrow">' + q.chain.slotLabel + '</span>' +
+                '<span class="brick-text">' + q.chain.slot + '</span>'
+              : '<span class="slot-qmark">?</span>' +
+                '<span class="brick-eyebrow">TAP BRICK TO SNAP</span>';
+
+            chainHtml =
+              '<div class="lego-board">' +
+                '<div class="lego-chain">' +
+                  '<div class="lego-brick brick-up">' +
+                    '<span class="brick-eyebrow">UPSTREAM / SUBSTRATE</span>' +
+                    '<span class="brick-text">' + q.chain.up + '</span>' +
+                  '</div>' +
+                  '<div class="chain-arrow" aria-hidden="true">➔</div>' +
+                  '<div class="' + slotCls + '">' + slotInner + '</div>' +
+                  '<div class="chain-arrow" aria-hidden="true">➔</div>' +
+                  '<div class="lego-brick brick-down">' +
+                    '<span class="brick-eyebrow">DOWNSTREAM / PRODUCT</span>' +
+                    '<span class="brick-text">' + q.chain.down + '</span>' +
+                  '</div>' +
                 '</div>' +
-                '<div class="chain-arrow" aria-hidden="true">➔</div>' +
-                '<div class="' + slotCls + '">' + slotInner + '</div>' +
-                '<div class="chain-arrow" aria-hidden="true">➔</div>' +
-                '<div class="lego-brick brick-down">' +
-                  '<span class="brick-eyebrow">DOWNSTREAM / PRODUCT</span>' +
-                  '<span class="brick-text">' + q.downstream + '</span>' +
-                '</div>' +
-              '</div>' +
-            '</div>';
+              '</div>';
+          }
+
+          stimulusHtml = chainHtml + '<p class="q-stem">' + ltr(q.stem) + '</p>';
+
+          const hasLongOpt = q.options.some(function (o) {
+            return o.replace(/&(lt|gt|amp|le);/g, 'x').length > 26;
+          });
+          const gridCls = hasLongOpt ? 'brick-grid single-col-sm' : 'brick-grid';
 
           choicesHtml =
-            '<div class="brick-grid">' +
+            '<div class="' + gridCls + '">' +
               q.options.map(function (optText, idx) {
                 let cls = 'lego-choice';
                 if (answered) {
@@ -2434,8 +2866,7 @@
             '</div>';
 
           explainHtml =
-            '<div class="disease-reveal-strip">' +
-              '<span class="disease-name-badge">' + ltr(q.disease) + '</span>' +
+            '<div class="key-strip">' +
               '<span class="key-exam-pill">' + ltr('KEY EXAM: ' + q.keyExam) + '</span>' +
             '</div>' +
             '<p class="explain-line"><span class="explain-tag">الفرق الحاسم:</span>' + ltr(q.twinDiff) + '</p>';
@@ -2466,11 +2897,11 @@
 
           explainHtml =
             '<div class="mini-lego" dir="ltr">' +
-              '<span class="mini-brick mini-up">' + q.upstream + '</span>' +
+              '<span class="mini-brick mini-up">' + q.up + '</span>' +
               '<span class="mini-arrow" aria-hidden="true">➔</span>' +
-              '<span class="mini-brick mini-defect">' + q.slotLabel + ': ' + q.enzyme + '</span>' +
+              '<span class="mini-brick mini-defect">' + q.enzyme + '</span>' +
               '<span class="mini-arrow" aria-hidden="true">➔</span>' +
-              '<span class="mini-brick mini-down">' + q.downstream + '</span>' +
+              '<span class="mini-brick mini-down">' + q.down + '</span>' +
             '</div>' +
             '<p class="explain-line"><span class="explain-tag">الفرق الحاسم:</span>' + ltr(q.twinDiff) + '</p>';
         }
@@ -2480,7 +2911,7 @@
           : state.quiz.timedOut
             ? '⏱️ انتهى الوقت.. حفظناها لك بالأخطاء'
             : isCorrect
-              ? (q.mode === 'lego' ? '✓ كفو! ركبت صح' : '✓ كفو! إجابة صحيحة')
+              ? (q.chain ? '✓ كفو! ركبت صح' : '✓ كفو! إجابة صحيحة')
               : '✕ راحت عليك.. حفظناها لك بالأخطاء';
 
         const isLast = state.quiz.index === total - 1;
