@@ -1012,17 +1012,138 @@
 
     .node-block {
       width: 100%;
-      max-width: 560px;
+      max-width: 440px;
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 12px 16px;
+      min-height: 54px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
       gap: 3px;
       min-width: 0;
-      overflow-wrap: anywhere;
+      word-break: normal;
+      overflow-wrap: break-word;
+      hyphens: none;
     }
+
+    /* Biochemical Lego Shape Hierarchy (Substrate = Large, Enzyme = Medium, Cofactor = Side-Docked Wing) */
+    .role-substrate {
+      width: min(100%, 440px);
+      max-width: 440px;
+      min-height: 54px;
+      padding: 12px 16px;
+    }
+
+    .role-enzyme {
+      width: min(76%, 330px);
+      max-width: 330px;
+      min-height: 50px;
+      padding: 9px 14px;
+    }
+
+    .slot-btn.role-enzyme:not(.slot-active):not(.slot-filled) {
+      background: var(--protein-bg);
+      border-color: var(--protein-border);
+    }
+
+    .node-step-fixed.role-enzyme {
+      width: min(76%, 330px);
+      max-width: 330px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 12px;
+    }
+
+    .cofactor-pair-row {
+      direction: ltr;
+      width: 100%;
+      max-width: 540px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) auto minmax(0, 0.85fr);
+      align-items: center;
+      justify-items: stretch;
+      gap: 0;
+      min-width: 0;
+    }
+
+    .cofactor-pair-row.is-solo {
+      max-width: 400px;
+      grid-template-columns: auto auto minmax(0, 1fr);
+      justify-content: center;
+    }
+
+    .cofactor-pair-row .role-enzyme {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .cofactor-arm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      color: var(--amber);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: -0.1em;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .cofactor-spine-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--amber);
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 2px var(--amber-border);
+      flex-shrink: 0;
+    }
+
+    .cofactor-wing {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .slot-btn.role-cofactor {
+      width: 100%;
+      max-width: 100%;
+      min-height: 46px;
+      margin-top: 4px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      gap: 2px;
+      word-break: normal;
+      overflow-wrap: break-word;
+      hyphens: none;
+    }
+
+    .slot-btn.role-cofactor .role-chip {
+      font-size: 0.64rem;
+      padding: 1px 6px;
+    }
+
+    .slot-btn.role-cofactor .node-label {
+      font-size: 0.78rem;
+      line-height: 1.28;
+    }
+
+    .slot-btn.role-cofactor.slot-filled::before,
+    .slot-btn.role-cofactor.slot-filled::after {
+      width: 16px;
+      height: 6px;
+      top: -7px;
+    }
+
+    .slot-btn.role-cofactor.slot-filled::before { left: 14px; }
+    .slot-btn.role-cofactor.slot-filled::after { left: 36px; }
 
     .node-compound-fixed {
       background: var(--surface);
@@ -1275,7 +1396,7 @@
       width: 100%;
       min-height: 54px;
       margin-top: 7px;
-      padding: 11px 12px;
+      padding: 10px 10px;
       border-radius: 12px;
       border: 2px solid var(--carbs);
       background: var(--surface);
@@ -1283,13 +1404,16 @@
       direction: ltr;
       text-align: center;
       font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
-      font-size: 0.86rem;
+      font-size: clamp(0.75rem, 1.05vw, 0.88rem);
       font-weight: 800;
+      line-height: 1.32;
       display: flex;
       align-items: center;
       justify-content: center;
       min-width: 0;
-      overflow-wrap: anywhere;
+      word-break: normal;
+      overflow-wrap: break-word;
+      hyphens: none;
       box-shadow: 0 5px 0 var(--carbs-lip), inset 0 1px 0 rgba(255, 255, 255, 0.45);
       transition: transform 100ms ease, box-shadow 100ms ease, background 120ms ease, opacity 160ms ease;
     }
@@ -1804,7 +1928,8 @@
       direction: ltr;
       text-align: left;
       unicode-bidi: isolate;
-      overflow-wrap: anywhere;
+      word-break: normal;
+      overflow-wrap: break-word;
       display: flex;
       flex-direction: column;
       gap: 5px;
@@ -2065,6 +2190,20 @@
       .bank-grid {
         grid-template-columns: 1fr;
         gap: 10px;
+      }
+      .role-enzyme,
+      .node-step-fixed.role-enzyme {
+        width: min(82%, 310px);
+      }
+      .cofactor-arm {
+        width: 16px;
+        font-size: 0.78rem;
+      }
+      .slot-btn.role-cofactor {
+        padding: 6px 7px;
+      }
+      .slot-btn.role-cofactor .node-label {
+        font-size: 0.74rem;
       }
       .setup-footer {
         flex-direction: column;
@@ -2369,8 +2508,7 @@
               slotId: 'p01-b1',
               role: 'Enzyme',
               label: 'Sucrase-isomaltase',
-              hint: 'Sweetened cereals vignette; Lactase drops post-weaning',
-              testBankRef: 'A child presents with diarrhea after starting sweetened cereals (was breastfed without problems). What dietary advice would you recommend?'
+              hint: 'Sweetened cereals vignette; Lactase drops post-weaning'
             },
             { kind: 'fixed', label: 'Luminal Glucose' },
             {
@@ -2378,15 +2516,15 @@
               slotId: 'p01-b2',
               role: 'Carrier',
               label: 'SGLT-1',
-              testBankRef: 'Which transporter mediates active glucose absorption in the small intestine using a sodium gradient?'
+              testBankRef: 'Which transporter mediates active glucose absorption in the small intestine using a sodium gradient?',
+              testBankAns: 'SGLT-1'
             },
             { kind: 'fixed', label: 'Enterocyte' },
             {
               kind: 'blank',
               slotId: 'p01-b3',
               role: 'Carrier',
-              label: 'GLUT-2',
-              testBankRef: 'At the basal border of intestinal cells, sugars are transported by:'
+              label: 'GLUT-2'
             }
           ],
           distractors: ['GLUT-4', 'GLUT-5', 'Hyaluronidase'],
@@ -2405,23 +2543,23 @@
               slotId: 'p02-b1',
               role: 'Location',
               label: 'Cytosol',
-              testBankRef: 'Long-chain fatty acids are first activated to acyl-CoA in:'
+              testBankRef: 'Long chain fatty acids are first activated to acyl-CoA in?',
+              testBankAns: 'Cytosol'
             },
             {
               kind: 'blank',
               slotId: 'p02-b2',
               role: 'Carrier',
               label: 'Carnitine',
-              hint: 'CPT-I liver inability to use LCFA during fasting; Carnitine palmitoyltransferase II muscle High CK &amp; myoglobinuria; MCAD &le; 12C',
-              testBankRef: 'A 5-year-old boy presents with altered mental status, heart failure, and muscle weakness. His serum level of ketones and glucose are abnormally low. He is diagnosed with primary carnitine deficiency. In which of the following is carnitine directly involved?',
-              enzimatProof: 'A 25-year-old man presents with recurrent episodes of muscle pain, weakness, and dark-colored urine after fasting or prolonged exercise. Lab tests show elevated creatine kinase (CK), myoglobinuria, and hypoketotic hypoglycemia. Muscle biopsy reveals accumulation of long-chain fatty acids. Genetic testing confirms CPT-II deficiency. The patient’s symptoms are most likely due to:'
+              hint: 'CPT-I liver inability to use LCFA during fasting; Carnitine palmitoyltransferase II muscle High CK &amp; myoglobinuria; MCAD &le; 12C'
             },
             {
               kind: 'blank',
               slotId: 'p02-b3',
               role: 'Cofactor',
               label: 'FAD and NAD+',
-              testBankRef: 'In Beta-oxidation of fatty acid, which of the following are utilized as co-enzymes?'
+              testBankRef: 'In Beta-oxidation of fatty acid, which of the following are utilized as co-enzymes?',
+              testBankAns: 'FAD and NAD+'
             }
           ],
           distractors: ['Microsomes', 'Citrate', 'NAD+ and NADP+'],
@@ -2440,24 +2578,23 @@
               slotId: 'p03-b1',
               role: 'Rate-limiting enzyme',
               label: 'HMG-CoA synthase',
-              testBankRef: 'The rate-limiting enzyme in ketone body synthesis is:',
-              enzimatProof: 'Which of the following is the rate-limiting enzyme in ketone body synthesis?'
+              enzimatProof: 'Which of the following is the rate-limiting enzyme in ketone body synthesis?',
+              enzimatAns: 'HMG-CoA synthase'
             },
             {
               kind: 'blank',
               slotId: 'p03-b2',
               role: 'Compound',
               label: 'Beta-hydroxybutyrate',
-              testBankRef: 'A 30-year-old man has been fasting for several days. His brain has reduced its need for glucose by using which of the following substances as an alternate source of energy?',
-              enzimatProof: 'A 30-year-old man has been fasting for several days. His brain has reduced its need for glucose by utilizing which of the following substances as an alternative energy source?'
+              enzimatProof: 'A 30-year-old man has been fasting for several days. His brain has reduced its need for glucose by utilizing which of the following substances as an alternative energy source?',
+              enzimatAns: 'Beta-hydroxybutyrate'
             },
             { kind: 'fixed', label: 'Acetoacetate' },
             {
               kind: 'blank',
               slotId: 'p03-b3',
               role: 'Enzyme',
-              label: 'Thiophorase',
-              testBankRef: 'Liver cannot utilize ketone bodies because it lacks:'
+              label: 'Thiophorase'
             },
             { kind: 'fixed', label: '2 Acetyl-CoA' }
           ],
@@ -2479,22 +2616,23 @@
               slotId: 'p04-b1',
               role: 'Rate-limiting enzyme',
               label: 'Acetyl-CoA carboxylase',
-              testBankRef: 'The rate-limiting enzyme in fatty acid synthesis is:'
+              testBankRef: 'What is the rate-limiting (limiting) enzyme in fatty acid synthesis?',
+              testBankAns: 'Acetyl CoA carboxylase'
             },
             {
               kind: 'blank',
               slotId: 'p04-b2',
               role: 'Compound',
               label: 'Malonyl-CoA',
-              testBankRef: 'Which of the following supplies the 2-carbon units that are added to the elongation of fatty acid chain?'
+              testBankRef: 'Which of the following supplies the 2-carbon units that are added to the elongation of fatty acid chain?',
+              testBankAns: 'Malonyl-CoA'
             },
             {
               kind: 'blank',
               slotId: 'p04-b3',
               role: 'Cofactor',
               label: 'NADPH',
-              stepPrefix: 'FA synthase +',
-              testBankRef: 'NADPH is required for:'
+              stepPrefix: 'FA synthase +'
             },
             { kind: 'fixed', label: 'Palmitate (16C, No double bond)' }
           ],
@@ -2516,14 +2654,15 @@
               label: 'N-Acetylglutamate (NAG)',
               connector: '+',
               testBankRef: 'A patient with a high-protein diet has increased hepatic urea production. Which of the following mechanisms contributes most directly to activation of the urea cycle?',
-              enzimatProof: 'The key regulator of Carbamoyl Phosphate Synthetase I in the urea cycle is:'
+              testBankAns: 'Increased production of N-acetylglutamate'
             },
             {
               kind: 'blank',
               slotId: 'p05-b2',
               role: 'Rate-limiting enzyme',
               label: 'CPS-I',
-              testBankRef: 'Which enzyme catalyzes the first step of the urea cycle and is located in the mitochondria?'
+              testBankRef: 'Which enzyme catalyzes the first step of the urea cycle and is located in the mitochondria?',
+              testBankAns: 'Carbamoyl phosphate synthetase I'
             },
             { kind: 'fixed', label: 'Carbamoyl phosphate' },
             { kind: 'step', label: 'OTC' },
@@ -2534,8 +2673,8 @@
               role: 'Compound',
               label: 'Aspartate',
               connector: '+',
-              testBankRef: 'In urea synthesis, the first nitrogen is derived from ammonia; the second nitrogen atom is derived from:',
-              enzimatProof: 'The first nitrogen comes from ammonia; the second nitrogen in the urea cycle comes from?'
+              enzimatProof: 'The first nitrogen comes from ammonia; the second nitrogen in the urea cycle comes from?',
+              enzimatAns: 'Aspartate'
             },
             { kind: 'fixed', label: 'Urea + Ornithine' }
           ],
@@ -2557,15 +2696,14 @@
               label: 'Tetrahydrobiopterin (BH4)',
               connector: '+',
               hint: 'Regenerated with NADPH, NOT NADH — L#7 slide',
-              testBankRef: 'Which of the following is NOT participating during conversion of phenylalanine to tyrosine?'
+              testBankRef: 'Which of the following is NOT participating during conversion of phenylalanine to tyrosine?',
+              testBankAns: 'NADH + H+ (it uses NADPH + H+)'
             },
             {
               kind: 'blank',
               slotId: 'p06-b2',
               role: 'Enzyme',
-              label: 'Phenylalanine hydroxylase (I) / DHBR (II)',
-              testBankRef: 'A deficiency of phenylalanine hydroxylase leads to:',
-              enzimatProof: 'Which of the following will affect the tyrosine?'
+              label: 'Phenylalanine hydroxylase (I) / DHBR (II)'
             },
             { kind: 'fixed', label: 'Tyrosine', fixedHint: 'Tyrosinase Cu2+ ➔ Melanin / Albinism' },
             { kind: 'fixed', label: 'Homogentisate' },
@@ -2574,8 +2712,7 @@
               slotId: 'p06-b3',
               role: 'Enzyme',
               label: 'Homogentisate oxidase',
-              hint: 'Alkaptonuria = black urine on standing; Tyrosinemia Type I = I: Fumarylacetoacetate hydrolase',
-              testBankRef: 'Alkaptonuria is caused by deficiency of which enzyme?'
+              hint: 'Alkaptonuria = black urine on standing; Tyrosinemia Type I = I: Fumarylacetoacetate hydrolase'
             },
             { kind: 'fixed', label: 'Fumarate + Acetoacetate' }
           ],
@@ -2594,16 +2731,14 @@
               kind: 'blank',
               slotId: 'p07-b1',
               role: 'Enzyme',
-              label: 'Cystathionine synthase',
-              testBankRef: 'A patient presents with elevated plasma homocysteine, elevated methionine, and markedly reduced cysteine levels. Which enzyme deficiency best explains these findings?'
+              label: 'Cystathionine synthase'
             },
             { kind: 'fixed', label: 'Cystathionine' },
             {
               kind: 'blank',
               slotId: 'p07-b2',
               role: 'Enzyme',
-              label: 'Cystathionase',
-              testBankRef: 'A child presents with elevated plasma cystathionine and increased urinary cystathionine excretion. Plasma cysteine is reduced. Which enzyme deficiency is most likely?'
+              label: 'Cystathionase'
             },
             { kind: 'fixed', label: 'Cysteine' }
           ],
@@ -2617,7 +2752,8 @@
                 role: 'Vitamin',
                 label: 'Folate',
                 stepSuffix: '+ B12',
-                testBankRef: 'A patient with elevated plasma homocysteine is advised to increase folic acid intake. What is the main biochemical rationale?'
+                testBankRef: 'A patient with elevated plasma homocysteine is advised to increase folic acid intake. What is the main biochemical rationale?',
+                testBankAns: 'Folate provides one-carbon units required for homocysteine remethylation.'
               },
               { kind: 'fixed', label: 'Methionine' }
             ]
@@ -2686,7 +2822,8 @@
               slotId: 'p09-b1',
               role: 'Compound',
               label: 'IMP',
-              testBankRef: 'Which of the following is the first purine nucleotide formed during de novo purine synthesis?'
+              testBankRef: 'Which of the following is the first purine nucleotide formed during de novo purine synthesis?',
+              testBankAns: 'IMP'
             },
             { kind: 'fixed', label: 'Hypoxanthine' },
             { kind: 'fixed', label: 'Xanthine' },
@@ -2695,7 +2832,8 @@
               slotId: 'p09-b2',
               role: 'Enzyme',
               label: 'Xanthine oxidase',
-              testBankRef: 'Which inhibition reduces uric acid production and is used in the treatment of gout?'
+              testBankRef: 'Which inhibition reduces uric acid production and is used in the treatment of gout?',
+              testBankAns: 'Xanthine oxidase inhibition'
             },
             { kind: 'fixed', label: 'Uric acid' }
           ],
@@ -2707,9 +2845,7 @@
                 kind: 'blank',
                 slotId: 'p09-b3',
                 role: 'Salvage enzyme',
-                label: 'HGPRT',
-                testBankRef: 'Which of the following enzymes is deficient in Lesch-Nyhan syndrome?',
-                enzimatProof: 'aggressive behavior and self-mutilation, including biting his lips and fingers. The most likely enzyme deficiency in this patient is:'
+                label: 'HGPRT'
               },
               { kind: 'fixed', label: 'IMP' }
             ]
@@ -2729,15 +2865,15 @@
               kind: 'blank',
               slotId: 'p10-b1',
               role: 'Fork protein',
-              label: 'Helicase',
-              testBankRef: 'The enzyme responsible for unwinding the DNA double strand is:'
+              label: 'Helicase'
             },
             {
               kind: 'blank',
               slotId: 'p10-b2',
               role: 'Fork protein',
               label: 'SSBP',
-              testBankRef: 'Which of the following is a function of single-strand binding protein (SSBP) during DNA replication?'
+              testBankRef: 'Which of the following is a function of SSBP during DNA replication?',
+              testBankAns: 'It keeps the DNA unwound/separated (no enzymatic activity).'
             },
             {
               kind: 'blank',
@@ -2745,7 +2881,9 @@
               role: 'Fork protein',
               label: 'Topoisomerase',
               testBankRef: 'Which of the following describes the function of topoisomerase?',
-              enzimatProof: 'A 62-year-old man has been diagnosed with stage II lung cancer and is undergoing chemotherapy treatment. His treatment regimen includes the drug Hycamtin (Topotecan), which is known to target specific enzymes involved in DNA replication. The mechanism of action of this drug impacts DNA processes in cancer cells, ultimately inhibiting their growth and division. What is the mechanism of action of Hycamtin (Topotecan) in treating lung cancer?'
+              testBankAns: 'Relief of supercoiling during DNA replication',
+              enzimatProof: 'A 62-year-old man has been diagnosed with stage II lung cancer and is undergoing chemotherapy treatment. His treatment regimen includes the drug Hycamtin (Topotecan), which is known to target specific enzymes involved in DNA replication. The mechanism of action of this drug impacts DNA processes in cancer cells, ultimately inhibiting their growth and division. What is the mechanism of action of Hycamtin (Topotecan) in treating lung cancer?',
+              enzimatAns: 'Inhibition of topoisomerase, leading to improper unwinding of DNA.'
             }
           ],
           distractors: ['DNA ligase', 'Telomerase', 'Excinuclease'],
@@ -3569,6 +3707,50 @@
           '</div>';
       }
 
+      function getBlankShapeClass(role) {
+        if (role === 'Cofactor') return 'role-cofactor';
+        if (role === 'Compound' || role === 'Location') return 'role-substrate';
+        return 'role-enzyme';
+      }
+
+      function isEnzymePairPartner(node) {
+        if (!node) return false;
+        if (node.kind === 'step') return true;
+        if (node.kind === 'blank') {
+          return node.role === 'Enzyme' || node.role === 'Rate-limiting enzyme' || node.role === 'Salvage enzyme' || node.role === 'Drug-Rx';
+        }
+        return false;
+      }
+
+      function renderBlankSlotBox(node, shapeCls, compactPrompt) {
+        const isFilled = state.builder.filledSlotIds.has(node.slotId);
+        const isActive = state.builder.activeSlotId === node.slotId;
+        let slotHtml = '';
+        let hintHtml = '';
+
+        if (isFilled) {
+          slotHtml =
+            '<div class="slot-btn slot-filled ' + shapeCls + '">' +
+              '<span class="role-chip">✓ ' + ltr(node.role) + '</span>' +
+              '<span class="node-label">' + ltr(node.label) + '</span>' +
+            '</div>';
+          if (node.hint) {
+            hintHtml = '<div class="exam-hit-tag"><span class="hit-badge">🔥 موضع سؤال:</span>' + ltr(node.hint) + '</div>';
+          }
+        } else {
+          const slotCls = (isActive ? 'slot-btn slot-active ' : 'slot-btn ') + shapeCls;
+          const prompt = compactPrompt
+            ? (isActive ? '؟ — اختر' : '؟')
+            : (isActive ? '؟ — اضغط القطعة الصح من البنك تحت' : '؟ — اضغط لتحديد هذه الخانة');
+          slotHtml =
+            '<button type="button" class="' + slotCls + '" data-select-slot="' + node.slotId + '">' +
+              '<span class="role-chip">' + ltr(node.role) + '</span>' +
+              '<span class="node-label">' + prompt + '</span>' +
+            '</button>';
+        }
+        return { slotHtml: slotHtml, hintHtml: hintHtml };
+      }
+
       function renderPathwayNode(node, idx) {
         let connectorHtml = '';
         if (idx > 0) {
@@ -3583,46 +3765,41 @@
         let hintHtml = '';
 
         if (node.kind === 'blank') {
-          const isFilled = state.builder.filledSlotIds.has(node.slotId);
-          const isActive = state.builder.activeSlotId === node.slotId;
-          let slotInner = '';
+          const shapeCls = getBlankShapeClass(node.role);
+          const isCof = node.role === 'Cofactor';
+          const built = renderBlankSlotBox(node, shapeCls, isCof);
+          hintHtml = built.hintHtml;
 
-          if (isFilled) {
-            slotInner =
-              '<div class="slot-btn slot-filled">' +
-                '<span class="role-chip">✓ ' + ltr(node.role) + '</span>' +
-                '<span class="node-label">' + ltr(node.label) + '</span>' +
-              '</div>';
-            if (node.hint) {
-              hintHtml = '<div class="exam-hit-tag"><span class="hit-badge">🔥 موضع سؤال:</span>' + ltr(node.hint) + '</div>';
-            }
-          } else {
-            const slotCls = isActive ? 'slot-btn slot-active' : 'slot-btn';
-            const prompt = isActive
-              ? '؟ — اضغط القطعة الصح من البنك تحت'
-              : '؟ — اضغط لتحديد هذه الخانة';
-            slotInner =
-              '<button type="button" class="' + slotCls + '" data-select-slot="' + node.slotId + '">' +
-                '<span class="role-chip">' + ltr(node.role) + '</span>' +
-                '<span class="node-label">' + prompt + '</span>' +
-              '</button>';
-          }
-
-          if (node.stepPrefix || node.stepSuffix) {
+          if (isCof && node.stepPrefix) {
+            const cleanEnz = String(node.stepPrefix).replace(/\s*\+\s*$/, '');
             nodeHtml =
-              '<div class="nested-step-box">' +
+              '<div class="cofactor-pair-row">' +
+                '<div class="node-step-fixed role-enzyme">' + ltr(cleanEnz) + '</div>' +
+                '<span class="cofactor-arm" aria-hidden="true">──</span>' +
+                '<div class="cofactor-wing">' + built.slotHtml + '</div>' +
+              '</div>';
+          } else if (isCof) {
+            nodeHtml =
+              '<div class="cofactor-pair-row is-solo">' +
+                '<span class="cofactor-spine-dot" aria-hidden="true"></span>' +
+                '<span class="cofactor-arm" aria-hidden="true">──</span>' +
+                '<div class="cofactor-wing">' + built.slotHtml + '</div>' +
+              '</div>';
+          } else if (node.stepPrefix || node.stepSuffix) {
+            nodeHtml =
+              '<div class="nested-step-box role-enzyme">' +
                 (node.stepPrefix ? '<span class="nested-step-label">' + ltr(node.stepPrefix) + '</span>' : '') +
-                slotInner +
+                built.slotHtml +
                 (node.stepSuffix ? '<span class="nested-step-label">' + ltr(node.stepSuffix) + '</span>' : '') +
               '</div>';
           } else {
-            nodeHtml = slotInner;
+            nodeHtml = built.slotHtml;
           }
         } else if (node.kind === 'step') {
-          nodeHtml = '<div class="node-step-fixed">' + ltr(node.label) + '</div>';
+          nodeHtml = '<div class="node-step-fixed role-enzyme">' + ltr(node.label) + '</div>';
         } else {
           nodeHtml =
-            '<div class="node-block node-compound-fixed">' +
+            '<div class="node-block node-compound-fixed role-substrate">' +
               '<span class="node-label">' + ltr(node.label) + '</span>' +
             '</div>';
           if (node.fixedHint) {
@@ -3631,6 +3808,65 @@
         }
 
         return '<div class="chain-step">' + connectorHtml + nodeHtml + hintHtml + '</div>';
+      }
+
+      function renderChainNodes(nodes) {
+        let html = '';
+        for (let i = 0; i < nodes.length; i += 1) {
+          const cur = nodes[i];
+          const nxt = nodes[i + 1];
+          const curIsCof = cur.kind === 'blank' && cur.role === 'Cofactor' && !cur.stepPrefix;
+          const nxtIsCof = nxt && nxt.kind === 'blank' && nxt.role === 'Cofactor' && !nxt.stepPrefix;
+
+          if (curIsCof && isEnzymePairPartner(nxt)) {
+            const connectorHtml = i > 0
+              ? '<div class="chain-connector"><span class="down-arrow" aria-hidden="true">➔</span></div>'
+              : '';
+            const cofBuilt = renderBlankSlotBox(cur, 'role-cofactor', true);
+            const enzBuilt = nxt.kind === 'blank'
+              ? renderBlankSlotBox(nxt, 'role-enzyme', false)
+              : { slotHtml: '<div class="node-step-fixed role-enzyme">' + ltr(nxt.label) + '</div>', hintHtml: '' };
+            html +=
+              '<div class="chain-step is-cofactor-pair">' +
+                connectorHtml +
+                '<div class="cofactor-pair-row">' +
+                  enzBuilt.slotHtml +
+                  '<span class="cofactor-arm" aria-hidden="true">──</span>' +
+                  '<div class="cofactor-wing">' + cofBuilt.slotHtml + '</div>' +
+                '</div>' +
+                cofBuilt.hintHtml +
+                enzBuilt.hintHtml +
+              '</div>';
+            i += 1;
+            continue;
+          }
+
+          if (isEnzymePairPartner(cur) && nxtIsCof) {
+            const connectorHtml = i > 0
+              ? '<div class="chain-connector"><span class="down-arrow" aria-hidden="true">➔</span></div>'
+              : '';
+            const enzBuilt = cur.kind === 'blank'
+              ? renderBlankSlotBox(cur, 'role-enzyme', false)
+              : { slotHtml: '<div class="node-step-fixed role-enzyme">' + ltr(cur.label) + '</div>', hintHtml: '' };
+            const cofBuilt = renderBlankSlotBox(nxt, 'role-cofactor', true);
+            html +=
+              '<div class="chain-step is-cofactor-pair">' +
+                connectorHtml +
+                '<div class="cofactor-pair-row">' +
+                  enzBuilt.slotHtml +
+                  '<span class="cofactor-arm" aria-hidden="true">──</span>' +
+                  '<div class="cofactor-wing">' + cofBuilt.slotHtml + '</div>' +
+                '</div>' +
+                enzBuilt.hintHtml +
+                cofBuilt.hintHtml +
+              '</div>';
+            i += 1;
+            continue;
+          }
+
+          html += renderPathwayNode(cur, i);
+        }
+        return html;
       }
 
       function renderBuilderStage() {
@@ -3642,17 +3878,13 @@
         const pct = totalSlots ? Math.round((filledCount / totalSlots) * 100) : 0;
         const doneCount = state.completedPaths.size;
 
-        const mainChainHtml = p.nodes.map(function (node, idx) {
-          return renderPathwayNode(node, idx);
-        }).join('');
+        const mainChainHtml = renderChainNodes(p.nodes);
 
         const branchHtml = p.branch
           ? '<div class="branch-box">' +
               '<span class="branch-title">' + ltr(p.branch.title) + '</span>' +
               '<div class="branch-flow">' +
-                p.branch.nodes.map(function (bnode, bidx) {
-                  return renderPathwayNode(bnode, bidx);
-                }).join('') +
+                renderChainNodes(p.branch.nodes) +
               '</div>' +
             '</div>'
           : '';
@@ -3693,7 +3925,9 @@
               '<div class="proof-list">' +
                 proofBlanks.map(function (b) {
                   const hasEnz = Boolean(b.enzimatProof && String(b.enzimatProof).trim());
+                  const hasEnzAns = Boolean(b.enzimatAns && String(b.enzimatAns).trim());
                   const hasTB = Boolean(b.testBankRef && String(b.testBankRef).trim());
+                  const hasTBAns = Boolean(b.testBankAns && String(b.testBankAns).trim());
                   return (
                     '<details class="proof-item">' +
                       '<summary class="proof-summary">' +
@@ -3709,13 +3943,19 @@
                         (hasEnz
                           ? '<div class="evidence-item is-enzimat">' +
                               '<span class="evidence-label">صيغة الإنزيمات</span>' +
-                              '<div class="evidence-ltr" dir="ltr"><p class="evidence-q">' + ltr(b.enzimatProof) + '</p></div>' +
+                              '<div class="evidence-ltr" dir="ltr">' +
+                                '<p class="evidence-q">' + ltr(b.enzimatProof) + '</p>' +
+                                (hasEnzAns ? '<p class="evidence-ans"><span class="evidence-ans-tag">Answer:</span> ' + ltr(b.enzimatAns) + '</p>' : '') +
+                              '</div>' +
                             '</div>'
                           : '') +
                         (hasTB
                           ? '<div class="evidence-item">' +
                               '<span class="evidence-label">صيغة التيست بنك</span>' +
-                              '<div class="evidence-ltr" dir="ltr"><p class="evidence-q">' + ltr(b.testBankRef) + '</p></div>' +
+                              '<div class="evidence-ltr" dir="ltr">' +
+                                '<p class="evidence-q">' + ltr(b.testBankRef) + '</p>' +
+                                (hasTBAns ? '<p class="evidence-ans"><span class="evidence-ans-tag">Answer:</span> ' + ltr(b.testBankAns) + '</p>' : '') +
+                              '</div>' +
                             '</div>'
                           : '') +
                       '</div>' +
