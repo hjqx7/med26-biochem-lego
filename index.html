@@ -2069,6 +2069,80 @@
       display: contents;
     }
 
+    /* Mode 1 Post-Completion Slide Lightbox Button & Modal */
+    .btn-slide {
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: 11px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1.5px solid var(--amber-border);
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      transition: transform 110ms ease, filter 120ms ease;
+    }
+
+    .btn-slide:hover {
+      filter: brightness(0.97);
+    }
+
+    .btn-slide:active {
+      transform: translateY(1px);
+    }
+
+    .slide-dialog {
+      width: 100%;
+      max-width: 980px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .slide-modal-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .slide-lightbox-img {
+      display: block;
+      max-width: 100%;
+      max-height: 75vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .slide-caption {
+      margin: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
     /* PC-ONLY 2-Column Layout for Mode 1 (Pathway Builder) */
     @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
       main:has(#view-builder.active .pathway-desktop-grid) {
@@ -2156,6 +2230,17 @@
         <button type="button" class="twins-close" id="closeTwinsBtn" aria-label="إغلاق">✕</button>
       </div>
       <div id="twinsGrid" class="twins-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODE 1 POST-COMPLETION SLIDE LIGHTBOX MODAL -->
+  <div id="slideModal" class="twins-backdrop" role="dialog" aria-modal="true" aria-labelledby="slideModalTitle" hidden>
+    <div class="slide-dialog">
+      <div class="twins-head">
+        <h2 id="slideModalTitle" class="twins-title">🖼️ صورة المسار من الشابتر</h2>
+        <button type="button" class="twins-close" id="closeSlideBtn" aria-label="إغلاق">×</button>
+      </div>
+      <div id="slideModalBody" class="slide-modal-body"></div>
     </div>
   </div>
 
@@ -2256,7 +2341,9 @@
               testBankRef: 'At the basal border of intestinal cells, sugars are transported by:'
             }
           ],
-          distractors: ['GLUT-4', 'GLUT-5', 'Hyaluronidase']
+          distractors: ['GLUT-4', 'GLUT-5', 'Hyaluronidase'],
+          slideImg: 'assets/pathways/p01.webp',
+          slideCaption: 'Carbs L4 · Slide 12 — Absorption of Monosaccharides'
         },
         {
           id: 'p02',
@@ -2289,7 +2376,9 @@
               testBankRef: 'In Beta-oxidation of fatty acid, which of the following are utilized as co-enzymes?'
             }
           ],
-          distractors: ['Microsomes', 'Citrate', 'NAD+ and NADP+']
+          distractors: ['Microsomes', 'Citrate', 'NAD+ and NADP+'],
+          slideImg: 'assets/pathways/p02.webp',
+          slideCaption: 'Lipids L2 · Slide 22 — Carnitine Shuttle'
         },
         {
           id: 'p03',
@@ -2324,7 +2413,9 @@
             },
             { kind: 'fixed', label: '2 Acetyl-CoA' }
           ],
-          distractors: ['Acetyl-CoA carboxylase', 'Oxaloacetate', 'HMG-CoA lyase']
+          distractors: ['Acetyl-CoA carboxylase', 'Oxaloacetate', 'HMG-CoA lyase'],
+          slideImg: 'assets/pathways/p03.webp',
+          slideCaption: 'Lipids L2 · Slide 74 — Ketogenesis &amp; Ketolysis'
         },
         {
           id: 'p04',
@@ -2359,7 +2450,9 @@
             },
             { kind: 'fixed', label: 'Palmitate (16C, No double bond)' }
           ],
-          distractors: ['HMG-CoA synthase', 'Propionyl-CoA', 'NADH']
+          distractors: ['HMG-CoA synthase', 'Propionyl-CoA', 'NADH'],
+          slideImg: 'assets/pathways/p04.webp',
+          slideCaption: 'Lipids L2 · Slide 50 — Fatty Acid Synthase'
         },
         {
           id: 'p05',
@@ -2398,7 +2491,9 @@
             },
             { kind: 'fixed', label: 'Urea + Ornithine' }
           ],
-          distractors: ['Glutamate', 'Arginase', 'Glutamine']
+          distractors: ['Glutamate', 'Arginase', 'Glutamine'],
+          slideImg: 'assets/pathways/p05.webp',
+          slideCaption: 'Protein L#3 · Slide 21 — Urea Cycle'
         },
         {
           id: 'p06',
@@ -2436,7 +2531,9 @@
             },
             { kind: 'fixed', label: 'Fumarate + Acetoacetate' }
           ],
-          distractors: ['NADH + H+', 'Tyrosinase', 'I: Fumarylacetoacetate hydrolase']
+          distractors: ['NADH + H+', 'Tyrosinase', 'I: Fumarylacetoacetate hydrolase'],
+          slideImg: 'assets/pathways/p06.webp',
+          slideCaption: 'Protein L#7 · Slide 9 — Metabolic Fate of Phenylalanine &amp; Tyrosine'
         },
         {
           id: 'p07',
@@ -2477,7 +2574,9 @@
               { kind: 'fixed', label: 'Methionine' }
             ]
           },
-          distractors: ['Methionine synthase', 'Glutamate dehydrogenase', 'Vitamin C']
+          distractors: ['Methionine synthase', 'Glutamate dehydrogenase', 'Vitamin C'],
+          slideImg: 'assets/pathways/p07.webp',
+          slideCaption: 'Protein L#6 · Slide 6 — Homocysteine &amp; Cysteine Pathway'
         },
         {
           id: 'p08',
@@ -2523,7 +2622,9 @@
               { kind: 'fixed', label: 'CTP' }
             ]
           },
-          distractors: ['CPS-I', 'PRPP synthetase', 'Xanthine oxidase']
+          distractors: ['CPS-I', 'PRPP synthetase', 'Xanthine oxidase'],
+          slideImg: 'assets/pathways/p08.webp',
+          slideCaption: 'DNA L3 · Slide 8 — Pyrimidine De Novo Pathway'
         },
         {
           id: 'p09',
@@ -2565,7 +2666,9 @@
               { kind: 'fixed', label: 'IMP' }
             ]
           },
-          distractors: ['XMP', 'Adenosine deaminase (ADA)', 'PRPP synthetase']
+          distractors: ['XMP', 'Adenosine deaminase (ADA)', 'PRPP synthetase'],
+          slideImg: 'assets/pathways/p09.webp',
+          slideCaption: 'DNA L2 · Slide 38 — Purine Degradation &amp; Salvage'
         },
         {
           id: 'p10',
@@ -2597,7 +2700,9 @@
               enzimatProof: 'A 62-year-old man has been diagnosed with stage II lung cancer and is undergoing chemotherapy treatment. His treatment regimen includes the drug Hycamtin (Topotecan), which is known to target specific enzymes involved in DNA replication. The mechanism of action of this drug impacts DNA processes in cancer cells, ultimately inhibiting their growth and division. What is the mechanism of action of Hycamtin (Topotecan) in treating lung cancer?'
             }
           ],
-          distractors: ['DNA ligase', 'Telomerase', 'Excinuclease']
+          distractors: ['DNA ligase', 'Telomerase', 'Excinuclease'],
+          slideImg: 'assets/pathways/p10.webp',
+          slideCaption: 'DNA L5 · Slide 27 — DNA Replication Fork'
         }
       ];
 
@@ -3006,7 +3111,9 @@
         builderRoot: document.getElementById('builderRoot'),
         clueRoot: document.getElementById('clueRoot'),
         twinsModal: document.getElementById('twinsModal'),
-        twinsGrid: document.getElementById('twinsGrid')
+        twinsGrid: document.getElementById('twinsGrid'),
+        slideModal: document.getElementById('slideModal'),
+        slideModalBody: document.getElementById('slideModalBody')
       };
 
       /* =====================================================================
@@ -3114,7 +3221,24 @@
 
       function closeTwinsModal() {
         els.twinsModal.hidden = true;
-        document.body.classList.remove('modal-open');
+        if (els.slideModal.hidden) document.body.classList.remove('modal-open');
+      }
+
+      function openSlideModal(pathwayId) {
+        const p = getPathwayById(pathwayId);
+        if (!p || !p.slideImg) return;
+        const caption = p.slideCaption || (p.chapter + ' — ' + p.title);
+        els.slideModalBody.innerHTML =
+          '<img class="slide-lightbox-img" src="' + p.slideImg + '" loading="lazy" alt="' + caption + '">' +
+          '<p class="slide-caption">' + ltr(caption) + '</p>';
+        els.slideModal.hidden = false;
+        document.body.classList.add('modal-open');
+      }
+
+      function closeSlideModal() {
+        els.slideModal.hidden = true;
+        els.slideModalBody.innerHTML = '';
+        if (els.twinsModal.hidden) document.body.classList.remove('modal-open');
       }
 
       function goHome() {
@@ -3523,10 +3647,15 @@
             '</div>'
           : '';
 
+        const slideBtnHtml = p.slideImg
+          ? '<button type="button" class="btn-slide" id="openSlideBtn">🖼️ عرض صورة المسار من الشابتر</button>'
+          : '';
+
         const completeHtml = isComplete
           ? '<div class="complete-banner">' +
               '<p class="complete-title">' + (state.builder.revealedAll ? '👁️ تم كشف الحل الكامل (لا يُحتسب ضمن التقدم — أعد المسار وركّبه بنفسك)' : '🎉 كفو! قفّلت المسار كامل') + '</p>' +
               '<div class="complete-actions">' +
+                slideBtnHtml +
                 '<button type="button" class="btn-primary" id="completeRandomBtn">🎲 المسار التالي ←</button>' +
                 '<button type="button" class="btn-neutral" id="completePickerBtn">📋 كل المسارات</button>' +
               '</div>' +
@@ -3897,6 +4026,12 @@
         }
       });
 
+      els.slideModal.addEventListener('click', function (e) {
+        if (e.target === els.slideModal || e.target.closest('#closeSlideBtn')) {
+          closeSlideModal();
+        }
+      });
+
       els.heroGrid.addEventListener('click', function (e) {
         const card = e.target.closest('[data-open-mode]');
         if (!card) return;
@@ -3962,6 +4097,11 @@
           return;
         }
 
+        if (e.target.closest('#openSlideBtn')) {
+          openSlideModal(state.builder.pathwayId);
+          return;
+        }
+
         if (e.target.closest('#revealPathwayBtn')) {
           revealPathwaySolution();
         }
@@ -4014,8 +4154,12 @@
         }
       });
 
-      /* Keyboard shortcuts in Clue Shot (1-4 to answer, Enter for Next) + Twins Modal Esc */
+      /* Keyboard shortcuts in Clue Shot (1-4 to answer, Enter for Next) + Twins / Slide Modal Esc */
       document.addEventListener('keydown', function (e) {
+        if (!els.slideModal.hidden) {
+          if (e.key === 'Escape') closeSlideModal();
+          return;
+        }
         if (!els.twinsModal.hidden) {
           if (e.key === 'Escape') closeTwinsModal();
           return;
