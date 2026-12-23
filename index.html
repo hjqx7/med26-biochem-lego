@@ -2483,38 +2483,47 @@
           id: 'p08',
           section: 'dna',
           chapter: 'DNA L3',
-          title: 'Pyrimidine &amp; Nucleotide Blockers',
+          title: 'Pyrimidine De Novo &amp; RNA Nucleotides',
           nodes: [
-            { kind: 'fixed', label: 'Dihydroorotate' },
+            { kind: 'fixed', label: 'Glutamine + HCO3- + 2 ATP' },
             {
               kind: 'blank',
               slotId: 'p08-b1',
-              role: 'Enzyme',
-              label: 'Dihydroorotate dehydrogenase',
-              testBankRef: 'Which of the following is a mitochondrial enzyme in the de novo pathway of pyrimidine synthesis?',
-              enzimatProof: 'Which of the following is the correct match? A) CPS1: Cytosol B) CPS2: Mitochondria C) Dihydroorotate dehydrogenase: Mitochondria'
+              role: 'Rate-limiting enzyme',
+              label: 'CPS II',
+              hint: 'Rate-limiting enzyme; Cytosol — uses 2 ATP'
             },
-            { kind: 'fixed', label: 'Orotate' },
+            { kind: 'fixed', label: 'Carbamoyl phosphate' },
+            { kind: 'fixed', label: 'Aspartate', connector: '+' },
             {
               kind: 'blank',
               slotId: 'p08-b2',
-              role: 'Drug-Rx',
-              label: 'Oral uridine',
-              stepPrefix: 'UMP synthase —',
-              testBankRef: 'If a patient takes oral uridine for megaloblastic anemia, this treats:'
+              role: 'Enzyme',
+              label: 'Aspartate transcarbamoylase',
+              hint: 'Step 2 — forms Carbamoyl aspartate'
             },
-            { kind: 'fixed', label: 'NDP' },
-            {
-              kind: 'blank',
-              slotId: 'p08-b3',
-              role: 'Drug-Rx',
-              label: 'Hydroxyurea',
-              stepPrefix: 'Ribonucleotide reductase —',
-              testBankRef: 'Ribonucleotide reductase (formation of deoxyribonucleoside 5\'-diphosphates) is inhibited by:'
-            },
-            { kind: 'fixed', label: 'dNDP' }
+            { kind: 'fixed', label: 'Carbamoyl aspartate' }
           ],
-          distractors: ['CPS-II', 'Vitamin B12', 'Allopurinol']
+          branch: {
+            title: 'Part 2: RNA Nucleotides (Steps 7–9)',
+            nodes: [
+              { kind: 'fixed', label: 'UMP' },
+              { kind: 'step', label: 'UMP kinase' },
+              { kind: 'fixed', label: 'UDP' },
+              { kind: 'step', label: 'Nucleoside diphosphate kinase' },
+              { kind: 'fixed', label: 'UTP' },
+              { kind: 'fixed', label: 'Glutamine + ATP', connector: '+' },
+              {
+                kind: 'blank',
+                slotId: 'p08-b3',
+                role: 'Enzyme',
+                label: 'CTP synthase',
+                hint: 'Adds NH2 from Glutamine + ATP to form CTP'
+              },
+              { kind: 'fixed', label: 'CTP' }
+            ]
+          },
+          distractors: ['CPS-I', 'PRPP synthetase', 'Xanthine oxidase']
         },
         {
           id: 'p09',
