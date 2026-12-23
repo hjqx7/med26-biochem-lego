@@ -2918,10 +2918,10 @@
       ];
 
       /* =====================================================================
-         MODE 2: STRICTLY Featured in الإنزيمات CLUE SHOTS (18 ATOMIC CARDS)
+         MODE 2: STRICTLY Featured in الإنزيمات CLUE SHOTS (17 ATOMIC CARDS)
          Programmatically verified against Master Diseases Guide MED26 PDF
-         gold-bar rows (Pages 1–5) + Page-5 الإنزيمات Drug Inhibitor.
-         1 Carbs | 3 Lipids | 10 Protein | 4 DNA = 18 EXACT
+         gold-bar rows (Pages 1–5).
+         1 Carbs | 3 Lipids | 10 Protein | 3 DNA = 17 EXACT
          ===================================================================== */
       const CLUE_SHOTS = [
         /* ---------- CARBS (1 gold-bar PDF row) ---------- */
@@ -3094,7 +3094,7 @@
           testBankAns: 'Branched-chain α-keto acid dehydrogenase (BCKDH)'
         },
 
-        /* ---------- DNA (4 in-scope cards: 3 gold-bar PDF rows + 1 Drug Inhibitor) ---------- */
+        /* ---------- DNA (3 in-scope gold-bar PDF rows) ---------- */
         {
           id: 'cs-lesch',
           section: 'dna',
@@ -3103,7 +3103,7 @@
           target: 'Lesch-Nyhan syndrome',
           defect: 'HGPRT deficiency',
           twinDiff: 'Lesch-Nyhan = complete HGPRT loss (orange sand + self-mutilation) vs. Classic Gout = no self-mutilation.',
-          distractors: ['Gout', 'Hydroxyurea', 'Xeroderma pigmentosum'],
+          distractors: ['Gout', 'Xeroderma pigmentosum', 'Alkaptonuria'],
           testBankQ: 'Which of the following enzymes is deficient in Lesch-Nyhan syndrome?',
           testBankAns: 'HGPRT (Hypoxanthine-guanine phosphoribosyltransferase)',
           enzimatQ: 'aggressive behavior and self-mutilation, including biting his lips and fingers. The most likely enzyme deficiency in this patient is:',
@@ -3117,7 +3117,7 @@
           target: 'Gout',
           defect: 'PRPP synthetase superactivity / HGPRT defect / Lactate competition (alcohol)',
           twinDiff: 'Gout = High uric acid (&gt; 6.8 mg/dL; ~90% under-excretion, pH &lt; 4) vs. Lesch-Nyhan = complete HGPRT loss with self-mutilation.',
-          distractors: ['Lesch-Nyhan syndrome', 'Hydroxyurea', 'Xeroderma pigmentosum'],
+          distractors: ['Lesch-Nyhan syndrome', 'Xeroderma pigmentosum', 'Alkaptonuria'],
           testBankQ: 'A man with a history of chronic alcohol abuse presents with recurrent attacks of gout. Laboratory investigations reveal decreased urinary excretion of uric acid. What is the most likely mechanism responsible for this finding?',
           testBankAns: 'Increased lactic acid levels competing with uric acid for renal excretion',
           enzimatQ: 'Which of the following ( decreases ) the solubility of uric acid in the urine?',
@@ -3131,23 +3131,11 @@
           target: 'Xeroderma pigmentosum',
           defect: 'Excinuclease (NER / XPA–XPG)',
           twinDiff: 'Xeroderma pigmentosum = Excinuclease (NER) defect unable to repair UV thymine dimers causing early-onset skin cancers.',
-          distractors: ['Gout', 'Lesch-Nyhan syndrome', 'Hydroxyurea'],
+          distractors: ['Gout', 'Lesch-Nyhan syndrome', 'Albinism'],
           testBankQ: 'Xeroderma pigmentosum (defect in repairing UV-induced thymine dimers) is due to deficiency in which enzyme?',
           testBankAns: 'Excinuclease enzyme (Nucleotide excision repair)',
           enzimatQ: 'A 10-year-old child presents with extreme sensitivity to sunlight and recurrent skin damage, including dark patches and blisters on sun-exposed areas. Genetic testing reveals a defect in repairing thymine dimers caused by UV radiation. Which enzyme is most likely deficient in this patient?',
           enzimatAns: 'Excinuclease enzyme'
-        },
-        {
-          id: 'cs-hydroxyurea',
-          section: 'dna',
-          src: 'DNA L2',
-          clue: 'Drug inhibitor that blocks Ribonucleotide reductase (NDP → dNDP)',
-          target: 'Hydroxyurea',
-          defect: 'Inhibits Ribonucleotide reductase',
-          twinDiff: 'Hydroxyurea = drug inhibitor blocking Ribonucleotide reductase (NDP to dNDP deoxyribonucleotide synthesis).',
-          distractors: ['Gout', 'Lesch-Nyhan syndrome', 'Xeroderma pigmentosum'],
-          testBankQ: 'Ribonucleotide reductase (formation of deoxyribonucleoside 5\'-diphosphates) is inhibited by:',
-          testBankAns: 'Hydroxyurea'
         }
       ];
 
