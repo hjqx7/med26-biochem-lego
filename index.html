@@ -674,19 +674,23 @@
     }
 
     .sel-pill.active[data-sec="all"],
-    .sel-pill.active[data-psec="all"] {
+    .sel-pill.active[data-psec="all"],
+    .sel-pill.active[data-pstatus="all"] {
       background: var(--text);
       color: var(--surface);
       border-color: var(--text);
     }
 
     .sel-pill.active[data-sec="all"] .cnt,
-    .sel-pill.active[data-psec="all"] .cnt {
+    .sel-pill.active[data-psec="all"] .cnt,
+    .sel-pill.active[data-pstatus="all"] .cnt {
       background: rgba(255, 255, 255, 0.22);
       border-color: transparent;
       color: inherit;
     }
 
+    .sel-pill.active[data-pstatus="incomplete"] { background: var(--amber); color: #FFF; border-color: var(--amber); }
+    .sel-pill.active[data-pstatus="completed"] { background: var(--ok); color: #FFF; border-color: var(--ok); }
     .sel-pill.active[data-sec="carbs"],
     .sel-pill.active[data-psec="carbs"] { background: var(--carbs); color: #FFF; border-color: var(--carbs); }
     .sel-pill.active[data-sec="lipids"],
@@ -695,10 +699,57 @@
     .sel-pill.active[data-psec="protein"] { background: var(--protein); color: #FFF; border-color: var(--protein); }
     .sel-pill.active[data-sec="dna"],
     .sel-pill.active[data-psec="dna"] { background: var(--dna); color: #FFF; border-color: var(--dna); }
-    .sel-pill.active:not([data-sec="all"]):not([data-psec="all"]) .cnt {
+    .sel-pill.active:not([data-sec="all"]):not([data-psec="all"]):not([data-pstatus="all"]) .cnt {
       background: rgba(255, 255, 255, 0.24);
       border-color: transparent;
       color: #FFFFFF;
+    }
+
+    .storage-warn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 0.74rem;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .inprog-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .empty-filter-box {
+      padding: 26px 18px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .empty-filter-msg {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
     }
 
     .btn-primary,
@@ -2441,27 +2492,65 @@
       const STORAGE_KEYS = {
         theme: 'med26_exam_lab_theme',
         mistakesIds: 'med26_enzimat_clue_mistakes',
-        completedPaths: 'med26_unified_pathways_completed'
+        completedPaths: 'med26_unified_pathways_completed',
+        inProgressPaths: 'med26_unified_pathways_in_progress'
       };
+
+      const memoryStore = Object.create(null);
+      let storageBlockedFlag = false;
+
+      function markStorageBlocked() {
+        storageBlockedFlag = true;
+        if (typeof state !== 'undefined' && state) {
+          state.storageBlocked = true;
+        }
+      }
 
       try {
         window.localStorage.removeItem('med26_micro_pathways_completed');
-      } catch (e) {}
+      } catch (e) {
+        markStorageBlocked();
+      }
 
       function safeRead(key, fallback) {
+        let raw = null;
         try {
-          const raw = window.localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
+          raw = window.localStorage.getItem(key);
+        } catch (err) {
+          markStorageBlocked();
+          raw = Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+        }
+        if (raw === null && Object.prototype.hasOwnProperty.call(memoryStore, key)) {
+          raw = memoryStore[key];
+        }
+        if (!raw) return fallback;
+        try {
+          memoryStore[key] = raw;
+          return JSON.parse(raw);
         } catch (err) {
           return fallback;
         }
       }
 
       function safeWrite(key, val) {
+        let serialized;
         try {
-          window.localStorage.setItem(key, JSON.stringify(val));
+          serialized = JSON.stringify(val);
         } catch (err) {
-          /* In-memory fallback when localStorage is blocked */
+          return false;
+        }
+        memoryStore[key] = serialized;
+        try {
+          window.localStorage.setItem(key, serialized);
+          const readBack = window.localStorage.getItem(key);
+          if (readBack !== serialized) {
+            markStorageBlocked();
+            return false;
+          }
+          return true;
+        } catch (err) {
+          markStorageBlocked();
+          return false;
         }
       }
 
@@ -3144,15 +3233,19 @@
          ===================================================================== */
       const savedMistakes = safeRead(STORAGE_KEYS.mistakesIds, []);
       const savedCompleted = safeRead(STORAGE_KEYS.completedPaths, []);
+      const savedInProgress = safeRead(STORAGE_KEYS.inProgressPaths, {});
 
       const state = {
         view: 'hub',          /* 'hub' | 'builder' | 'clue' */
         theme: safeRead(STORAGE_KEYS.theme, 'light'),
+        storageBlocked: storageBlockedFlag,
         mistakesIds: new Set(Array.isArray(savedMistakes) ? savedMistakes : []),
         completedPaths: new Set(Array.isArray(savedCompleted) ? savedCompleted : []),
+        inProgressPathways: (savedInProgress && typeof savedInProgress === 'object' && !Array.isArray(savedInProgress)) ? savedInProgress : {},
         builder: {
           subview: 'stage',    /* 'picker' | 'stage' */
           secFilter: 'all',
+          statusFilter: 'all', /* 'all' | 'incomplete' | 'completed' */
           pathwayId: null,
           prevPathwayId: null,
           filledSlotIds: new Set(),
@@ -3175,19 +3268,6 @@
         }
       };
 
-      /* Prune stored Mode 1 pathway IDs strictly to p01-p10 */
-      (function pruneCompletedPaths() {
-        const valid = new Set(PATHWAYS.map(function (p) { return p.id; }));
-        let changed = false;
-        state.completedPaths.forEach(function (id) {
-          if (!valid.has(id)) {
-            state.completedPaths.delete(id);
-            changed = true;
-          }
-        });
-        if (changed) safeWrite(STORAGE_KEYS.completedPaths, Array.from(state.completedPaths));
-      })();
-
       function getPathwayBlanks(p) {
         const out = [];
         p.nodes.forEach(function (n) {
@@ -3200,6 +3280,45 @@
         }
         return out;
       }
+
+      /* Prune stored Mode 1 completed & in-progress pathway IDs strictly to p01-p10 (never wipe valid progress) */
+      (function prunePathwayProgress() {
+        const validMap = {};
+        PATHWAYS.forEach(function (p) {
+          validMap[p.id] = new Set(getPathwayBlanks(p).map(function (b) { return b.slotId; }));
+        });
+
+        let completedChanged = false;
+        state.completedPaths.forEach(function (id) {
+          if (!Object.prototype.hasOwnProperty.call(validMap, id)) {
+            state.completedPaths.delete(id);
+            completedChanged = true;
+          }
+        });
+        if (completedChanged) safeWrite(STORAGE_KEYS.completedPaths, Array.from(state.completedPaths));
+
+        let inProgChanged = false;
+        const cleanedInProg = {};
+        Object.keys(state.inProgressPathways).forEach(function (pid) {
+          if (!Object.prototype.hasOwnProperty.call(validMap, pid) || !Array.isArray(state.inProgressPathways[pid])) {
+            inProgChanged = true;
+            return;
+          }
+          const validSlots = validMap[pid];
+          const dedup = [];
+          state.inProgressPathways[pid].forEach(function (sid) {
+            if (validSlots.has(sid) && dedup.indexOf(sid) === -1) dedup.push(sid);
+            else inProgChanged = true;
+          });
+          if (dedup.length > 0 && dedup.length < validSlots.size) {
+            cleanedInProg[pid] = dedup;
+          } else {
+            inProgChanged = true;
+          }
+        });
+        state.inProgressPathways = cleanedInProg;
+        if (inProgChanged) safeWrite(STORAGE_KEYS.inProgressPaths, state.inProgressPathways);
+      })();
 
       function buildCluePool() {
         return CLUE_SHOTS.map(function (c) {
@@ -3284,6 +3403,16 @@
 
       function persistCompleted() {
         safeWrite(STORAGE_KEYS.completedPaths, Array.from(state.completedPaths));
+      }
+
+      function persistInProgress() {
+        safeWrite(STORAGE_KEYS.inProgressPaths, state.inProgressPathways);
+      }
+
+      function storageWarnHtml() {
+        return state.storageBlocked
+          ? '<span class="storage-warn-pill" role="status">⚠️ حفظ المتصفح معطّل — التقدّم مؤقت</span>'
+          : '';
       }
 
       function secBadgeHtml(secKey, sub) {
@@ -3472,19 +3601,26 @@
         state.builder.subview = 'stage';
         state.builder.pathwayId = p.id;
         state.builder.prevPathwayId = p.id;
-        state.builder.filledSlotIds = new Set();
         state.builder.wrongBid = null;
         state.builder.wrongMsg = false;
         state.builder.revealedAll = false;
 
         const blanks = getPathwayBlanks(p);
+        const validSlotIds = new Set(blanks.map(function (s) { return s.slotId; }));
+        const savedPartial = Array.isArray(state.inProgressPathways[p.id]) ? state.inProgressPathways[p.id] : [];
+        const restored = new Set();
+        savedPartial.forEach(function (sid) {
+          if (validSlotIds.has(sid)) restored.add(sid);
+        });
+        state.builder.filledSlotIds = restored;
+
         const bricks = [];
         blanks.forEach(function (slot) {
           bricks.push({
             bid: 'b-' + slot.slotId,
             targetSlotId: slot.slotId,
             label: slot.label,
-            used: false
+            used: restored.has(slot.slotId)
           });
         });
         p.distractors.forEach(function (dist, i) {
@@ -3496,7 +3632,8 @@
           });
         });
 
-        state.builder.activeSlotId = blanks.length ? blanks[0].slotId : null;
+        const firstEmpty = blanks.find(function (s) { return !restored.has(s.slotId); });
+        state.builder.activeSlotId = firstEmpty ? firstEmpty.slotId : null;
         state.builder.bank = shuffleArray(bricks);
 
         setActiveView('builder');
@@ -3534,7 +3671,12 @@
 
           if (state.builder.activeSlotId === null) {
             state.completedPaths.add(p.id);
+            delete state.inProgressPathways[p.id];
             persistCompleted();
+            persistInProgress();
+          } else {
+            state.inProgressPathways[p.id] = Array.from(state.builder.filledSlotIds);
+            persistInProgress();
           }
           renderBuilderStage();
         } else {
@@ -3557,20 +3699,27 @@
         state.builder.wrongBid = null;
         state.builder.wrongMsg = false;
         state.builder.revealedAll = true;
+        delete state.inProgressPathways[p.id];
+        persistInProgress();
         /* Reveal Solution intentionally does NOT add p.id to completedPaths */
         renderBuilderStage();
       }
 
       function resetAllProgress() {
         state.completedPaths.clear();
+        state.inProgressPathways = {};
         persistCompleted();
+        persistInProgress();
         if (state.builder.subview === 'picker') renderBuilderPicker();
-        else renderBuilderStage();
+        else initPathwayStage(state.builder.pathwayId);
       }
 
       function renderBuilderPicker() {
         const counts = { all: PATHWAYS.length, carbs: 0, lipids: 0, protein: 0, dna: 0 };
         PATHWAYS.forEach(function (p) { counts[p.section] += 1; });
+
+        const doneCount = state.completedPaths.size;
+        const incompleteCount = PATHWAYS.length - doneCount;
 
         const secOrder = [
           { key: 'all', label: 'الكل', isAr: true },
@@ -3589,11 +3738,30 @@
           );
         }).join('');
 
-        const visible = state.builder.secFilter === 'all'
-          ? PATHWAYS
-          : PATHWAYS.filter(function (p) { return p.section === state.builder.secFilter; });
+        const statusOrder = [
+          { key: 'all', label: 'الكل', count: PATHWAYS.length },
+          { key: 'incomplete', label: 'غير مكتمل', count: incompleteCount },
+          { key: 'completed', label: 'مكتمل', count: doneCount }
+        ];
 
-        const doneCount = state.completedPaths.size;
+        const statusHtml = statusOrder.map(function (st) {
+          const active = state.builder.statusFilter === st.key ? ' active' : '';
+          return (
+            '<button type="button" class="sel-pill' + active + '" data-pstatus="' + st.key + '">' +
+              st.label + ' <span class="cnt">' + st.count + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        const visible = PATHWAYS.filter(function (p) {
+          const secOk = state.builder.secFilter === 'all' || p.section === state.builder.secFilter;
+          if (!secOk) return false;
+          const isDone = state.completedPaths.has(p.id);
+          if (state.builder.statusFilter === 'completed') return isDone;
+          if (state.builder.statusFilter === 'incomplete') return !isDone;
+          return true;
+        });
+
         const allDoneBanner = doneCount === PATHWAYS.length
           ? '<div class="complete-banner all-done">' +
               '<p class="complete-title">🏆 كفو! أنجزت ' + doneCount + ' / ' + PATHWAYS.length + ' مسار بالكامل</p>' +
@@ -3604,24 +3772,43 @@
             '</div>'
           : '';
 
+        const hasInProgAny = Object.keys(state.inProgressPathways).length > 0;
         const cardsHtml = visible.map(function (p) {
           const isDone = state.completedPaths.has(p.id);
-          const doneBadge = isDone ? '<span class="done-pill">✓ مكتمل</span>' : '';
+          const partialCount = Array.isArray(state.inProgressPathways[p.id]) ? state.inProgressPathways[p.id].length : 0;
+          const totalBlanks = getPathwayBlanks(p).length;
+          const statusBadge = isDone
+            ? '<span class="done-pill">✓ مكتمل</span>'
+            : (partialCount > 0 ? '<span class="inprog-pill">' + partialCount + ' / ' + totalBlanks + ' قيد التركيب</span>' : '');
 
           return (
             '<button type="button" class="pathway-card ' + SECTIONS[p.section].stripe + '" data-open-pathway="' + p.id + '">' +
               '<div class="pcard-top">' +
                 secBadgeHtml(p.section, p.chapter) +
-                doneBadge +
+                statusBadge +
               '</div>' +
               '<h2 class="pcard-title">' + ltr(p.title) + '</h2>' +
               '<div class="pcard-foot">' +
                 '<span>3 فراغات &middot; 6 قطع</span>' +
-                '<span>ابدأ التركيب ←</span>' +
+                '<span>' + (partialCount > 0 && !isDone ? 'أكمل التركيب ←' : 'ابدأ التركيب ←') + '</span>' +
               '</div>' +
             '</button>'
           );
         }).join('');
+
+        let emptyMsg = 'لا توجد مسارات تطابق هذا الفلتر حالياً.';
+        if (state.builder.statusFilter === 'completed' && doneCount === 0) {
+          emptyMsg = 'لا توجد مسارات مكتملة بعد — ابدأ بتركيب أي مسار ليظهر هنا.';
+        } else if (state.builder.statusFilter === 'incomplete' && incompleteCount === 0) {
+          emptyMsg = 'كفو! ما بقي أي مسار غير مكتمل — كل المسارات منجزة بالكامل.';
+        }
+
+        const listHtml = visible.length > 0
+          ? '<div class="pathway-grid">' + cardsHtml + '</div>'
+          : '<div class="empty-filter-box">' +
+              '<p class="empty-filter-msg">' + emptyMsg + '</p>' +
+              '<button type="button" class="btn-neutral" id="resetFiltersBtn">العودة إلى الكل</button>' +
+            '</div>';
 
         els.builderRoot.innerHTML =
           '<div class="panel-card">' +
@@ -3631,14 +3818,18 @@
                 '<span class="progress-label">التقدم: ' + doneCount + ' / ' + PATHWAYS.length + '</span>' +
               '</div>' +
               '<p class="setup-desc">10 مسارات موحّدة (3 فراغات و6 قطع ليقو لكل مسار) مع موضع السؤال لكل خطوة.</p>' +
-              '<div class="ctrl-group">' +
-                '<button type="button" class="btn-primary" id="randomPathwayBtn">🎲 مسار عشوائي</button>' +
-                (doneCount > 0 ? '<button type="button" class="btn-danger" id="resetProgressBtn">🗑️ تصفير التقدم</button>' : '') +
+              '<div class="progress-ribbon">' +
+                '<div class="ctrl-group">' +
+                  '<button type="button" class="btn-primary" id="randomPathwayBtn">🎲 مسار عشوائي</button>' +
+                  ((doneCount > 0 || hasInProgAny) ? '<button type="button" class="btn-danger" id="resetProgressBtn">🗑️ تصفير التقدم</button>' : '') +
+                '</div>' +
+                storageWarnHtml() +
               '</div>' +
               '<div class="pill-row">' + secHtml + '</div>' +
+              '<div class="pill-row">' + statusHtml + '</div>' +
             '</div>' +
             allDoneBanner +
-            '<div class="pathway-grid">' + cardsHtml + '</div>' +
+            listHtml +
           '</div>';
       }
 
@@ -3940,11 +4131,14 @@
               '<h1 class="assembler-title">' + ltr(p.title) + '</h1>' +
 
               '<div class="progress-ribbon">' +
-                '<span class="progress-label">إنجاز المسارات: ' + doneCount + ' / ' + PATHWAYS.length + '</span>' +
+                '<div class="ctrl-group">' +
+                  '<span class="progress-label">إنجاز المسارات: ' + doneCount + ' / ' + PATHWAYS.length + '</span>' +
+                  storageWarnHtml() +
+                '</div>' +
                 '<div class="ctrl-group">' +
                   '<button type="button" class="btn-primary" id="randomPathwayBtn">🎲 مسار عشوائي</button>' +
                   '<button type="button" class="btn-neutral" id="stagePickerBtn">📋 كل المسارات</button>' +
-                  (doneCount > 0 ? '<button type="button" class="btn-danger" id="resetProgressBtn">🗑️ تصفير التقدم</button>' : '') +
+                  ((doneCount > 0 || Object.keys(state.inProgressPathways).length > 0) ? '<button type="button" class="btn-danger" id="resetProgressBtn">🗑️ تصفير التقدم</button>' : '') +
                 '</div>' +
               '</div>' +
 
@@ -4325,6 +4519,20 @@
           return;
         }
 
+        const statusPill = e.target.closest('[data-pstatus]');
+        if (statusPill) {
+          state.builder.statusFilter = statusPill.dataset.pstatus;
+          renderBuilderPicker();
+          return;
+        }
+
+        if (e.target.closest('#resetFiltersBtn')) {
+          state.builder.secFilter = 'all';
+          state.builder.statusFilter = 'all';
+          renderBuilderPicker();
+          return;
+        }
+
         const pathCard = e.target.closest('[data-open-pathway]');
         if (pathCard) {
           initPathwayStage(pathCard.dataset.openPathway);
@@ -4365,6 +4573,8 @@
         }
 
         if (e.target.closest('#resetPathwayBtn')) {
+          delete state.inProgressPathways[state.builder.pathwayId];
+          persistInProgress();
           initPathwayStage(state.builder.pathwayId);
           return;
         }
