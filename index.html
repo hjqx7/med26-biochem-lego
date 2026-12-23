@@ -1793,10 +1793,29 @@
 
     .evidence-q {
       margin: 0;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--text);
       line-height: 1.48;
+      overflow-wrap: anywhere;
+    }
+
+    .evidence-ans {
+      margin: 2px 0 0;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      font-size: 0.79rem;
+      font-weight: 800;
+      line-height: 1.4;
       overflow-wrap: anywhere;
     }
 
@@ -2092,6 +2111,19 @@
 
     .btn-slide:active {
       transform: translateY(1px);
+    }
+
+    .slide-spoiler-note {
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.1);
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    [data-theme="dark"] .slide-spoiler-note {
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .slide-dialog {
@@ -2750,7 +2782,8 @@
           defect: 'Sucrase-isomaltase',
           twinDiff: 'Sucrase-isomaltase = presents after introducing sucrose / sweetened cereals vs. Lactose intolerance = dairy products.',
           distractors: ['Lactose intolerance', 'Bacterial spreading (Hyaluronidase)', 'Glucose-galactose malabsorption'],
-          testBankQ: 'A child presents with diarrhea after starting sweetened cereals (was breastfed without problems). What dietary advice would you recommend?'
+          testBankQ: 'A child presents with diarrhea after starting sweetened cereals (was breastfed without problems). What dietary advice would you recommend?',
+          testBankAns: 'Restrict table sugar (sucrose) and sweetened foods'
         },
 
         /* ---------- LIPIDS (3 gold-bar PDF rows) ---------- */
@@ -2764,7 +2797,9 @@
           twinDiff: 'Niemann-Pick = Sphingomyelinase defect causing lysosomal sphingomyelin buildup.',
           distractors: ["Gaucher's disease", 'Tay-Sachs disease', 'Fabry disease'],
           testBankQ: 'Niemann-Pick disease results from deficiency of:',
-          enzimatQ: 'Accumulation of sphingomyelin in phagocytic cells is a feature of which of the following diseases?'
+          testBankAns: 'Sphingomyelinase',
+          enzimatQ: 'Accumulation of sphingomyelin in phagocytic cells is a feature of which of the following diseases?',
+          enzimatAns: 'Niemann-Pick disease'
         },
         {
           id: 'cs-carnitine',
@@ -2775,7 +2810,8 @@
           defect: 'Carnitine transport defect',
           twinDiff: 'Primary carnitine = membrane transport defect (oral-responsive) vs. CPT-II = muscle myoglobinuria vs. MCAD = &le; 12C SIDS.',
           distractors: ['CPT-II deficiency', 'Genetic CPT-I deficiency', 'MCAD deficiency'],
-          testBankQ: 'A 5-year-old boy presents with altered mental status, heart failure, and muscle weakness. His serum level of ketones and glucose are abnormally low. He is diagnosed with primary carnitine deficiency. In which of the following is carnitine directly involved?'
+          testBankQ: 'A 5-year-old boy presents with altered mental status, heart failure, and muscle weakness. His serum level of ketones and glucose are abnormally low. He is diagnosed with primary carnitine deficiency. In which of the following is carnitine directly involved?',
+          testBankAns: 'Transport of fatty acyl-CoA'
         },
         {
           id: 'cs-cpt2',
@@ -2786,7 +2822,8 @@
           defect: 'Carnitine palmitoyltransferase II',
           twinDiff: 'CPT-II = muscle myoglobinuria &amp; High CK vs. CPT-I = liver inability to use LCFA during fasting.',
           distractors: ['Primary carnitine deficiency', 'Genetic CPT-I deficiency', 'MCAD deficiency'],
-          enzimatQ: 'A 25-year-old man presents with recurrent episodes of muscle pain, weakness, and dark-colored urine after fasting or prolonged exercise. Lab tests show elevated creatine kinase (CK), myoglobinuria, and hypoketotic hypoglycemia. Muscle biopsy reveals accumulation of long-chain fatty acids. Genetic testing confirms CPT-II deficiency. The patient’s symptoms are most likely due to:'
+          enzimatQ: 'A 25-year-old man presents with recurrent episodes of muscle pain, weakness, and dark-colored urine after fasting or prolonged exercise. Lab tests show elevated creatine kinase (CK), myoglobinuria, and hypoketotic hypoglycemia. Muscle biopsy reveals accumulation of long-chain fatty acids. Genetic testing confirms CPT-II deficiency. The patient’s symptoms are most likely due to:',
+          enzimatAns: 'Carnitine deficiency'
         },
 
         /* ---------- PROTEIN (10 atomic cards from 9 gold-bar PDF rows on Pages 3–4) ---------- */
@@ -2798,7 +2835,8 @@
           target: 'Acute pancreatitis',
           defect: 'Premature zymogen activation',
           twinDiff: 'Acute pancreatitis = premature intrapancreatic protease activation vs. normal duodenal activation.',
-          testBankQ: 'A patient develops acute pancreatitis due to premature activation of pancreatic proteolytic enzymes within pancreatic tissue. Which physiological mechanism normally prevents this process?'
+          testBankQ: 'A patient develops acute pancreatitis due to premature activation of pancreatic proteolytic enzymes within pancreatic tissue. Which physiological mechanism normally prevents this process?',
+          testBankAns: 'Secretion of pancreatic enzymes as inactive zymogens'
         },
         {
           id: 'cs-cps1',
@@ -2809,7 +2847,9 @@
           defect: 'Carbamoyl phosphate synthetase I (CPS-I)',
           twinDiff: 'CPS-I = mitochondrial 1st step (+NAG, normal orotic acid) vs. OTC (Type II) = High urinary orotic acid.',
           testBankQ: 'Which enzyme catalyzes the first step of the urea cycle and is located in the mitochondria?',
-          enzimatQ: 'The key regulator of Carbamoyl Phosphate Synthetase I in the urea cycle is:'
+          testBankAns: 'Carbamoyl phosphate synthetase I',
+          enzimatQ: 'The key regulator of Carbamoyl Phosphate Synthetase I in the urea cycle is:',
+          enzimatAns: 'N-Acetylglutamate (NAG)'
         },
         {
           id: 'cs-otc',
@@ -2819,7 +2859,8 @@
           target: 'Hyperammonemia Type II (OTC)',
           defect: 'Ornithine transcarbamoylase (OTC)',
           twinDiff: 'OTC (Type II) = High NH3 + High orotic acid vs. Hereditary orotic aciduria = Normal NH3 + megaloblastic anemia.',
-          testBankQ: 'A neonate male is born with lethargy and diagnosed with hyperammonemia type II; the deficient enzyme is:'
+          testBankQ: 'A neonate male is born with lethargy and diagnosed with hyperammonemia type II; the deficient enzyme is:',
+          testBankAns: 'Ornithine transcarbamoylase (OTC)'
         },
         {
           id: 'cs-glycinuria',
@@ -2829,7 +2870,8 @@
           target: 'Glycinuria',
           defect: 'Impaired renal glycine reabsorption',
           twinDiff: 'Glycinuria = defective renal reabsorption with normal serum glycine vs. Hyperglycinemia = glycine cleavage defect.',
-          testBankQ: 'Which of the following is NOT true related to glycinuria?'
+          testBankQ: 'Which of the following is NOT true related to glycinuria?',
+          testBankAns: 'Serum glycine concentration is increased.'
         },
         {
           id: 'cs-homocystinuria',
@@ -2839,7 +2881,8 @@
           target: 'Homocystinuria type I',
           defect: 'Cystathionine β-synthase (B6)',
           twinDiff: 'Homocystinuria type I (CBS) = High Hcy + High Met vs. Remethylation defect = High Hcy + Low Met.',
-          testBankQ: 'A patient presents with elevated plasma homocysteine, elevated methionine, and markedly reduced cysteine levels. Which enzyme deficiency best explains these findings?'
+          testBankQ: 'A patient presents with elevated plasma homocysteine, elevated methionine, and markedly reduced cysteine levels. Which enzyme deficiency best explains these findings?',
+          testBankAns: 'Cystathionine synthase'
         },
         {
           id: 'cs-pku',
@@ -2850,7 +2893,9 @@
           defect: 'Phenylalanine hydroxylase (I) / DHBR (II)',
           twinDiff: 'PKU = mousy odor &amp; FeCl3 blue-green vs. MSUD = maple syrup / burnt sugar odor.',
           testBankQ: 'A deficiency of phenylalanine hydroxylase leads to:',
-          enzimatQ: 'Which of the following will affect the tyrosine?'
+          testBankAns: 'Phenylketonuria (PKU)',
+          enzimatQ: 'Which of the following will affect the tyrosine?',
+          enzimatAns: 'Phenylalanine hydroxylase'
         },
         {
           id: 'cs-alkaptonuria',
@@ -2860,7 +2905,8 @@
           target: 'Alkaptonuria',
           defect: 'Homogentisate oxidase',
           twinDiff: 'Alkaptonuria = black urine on standing (normal lifespan) vs. Tyrosinemia I = cirrhosis (I: Fumarylacetoacetate hydrolase).',
-          testBankQ: 'Alkaptonuria is caused by deficiency of which enzyme?'
+          testBankQ: 'Alkaptonuria is caused by deficiency of which enzyme?',
+          testBankAns: 'Homogentisate oxidase'
         },
         {
           id: 'cs-albinism',
@@ -2870,7 +2916,8 @@
           target: 'Albinism',
           defect: 'Tyrosinase (Cu-dependent)',
           twinDiff: 'Albinism = absent melanin (Cu-dependent Tyrosinase) vs. PKU = hypopigmentation + mousy odor.',
-          testBankQ: 'Albinism is caused by a defect in which enzyme?'
+          testBankQ: 'Albinism is caused by a defect in which enzyme?',
+          testBankAns: 'Tyrosinase'
         },
         {
           id: 'cs-hartnup',
@@ -2880,7 +2927,8 @@
           target: 'Hartnup disease',
           defect: 'Neutral AA transport defect',
           twinDiff: 'Hartnup = urinary/fecal Tryptophan loss (pellagra) vs. Carcinoid = tumor diverting Tryptophan to Serotonin.',
-          testBankQ: 'Hartnup disease is caused by defective absorption of which amino acid?'
+          testBankQ: 'Hartnup disease is caused by defective absorption of which amino acid?',
+          testBankAns: 'Tryptophan'
         },
         {
           id: 'cs-msud',
@@ -2890,7 +2938,8 @@
           target: 'Maple Syrup Urine Disease (MSUD)',
           defect: 'Branched-chain α-keto acid dehydrogenase (BCKDH)',
           twinDiff: 'MSUD = burnt sugar odor + positive Rothera (4 types; one Thiamine-responsive) vs. PKU = mousy odor.',
-          testBankQ: 'Which of the following enzyme deficiencies leads to Maple Syrup Urine Disease (MSUD)?'
+          testBankQ: 'Which of the following enzyme deficiencies leads to Maple Syrup Urine Disease (MSUD)?',
+          testBankAns: 'Branched-chain α-keto acid dehydrogenase (BCKDH)'
         },
 
         /* ---------- DNA (7 gold-bar PDF rows + 2 Page-5 الإنزيمات Drug Inhibitors) ---------- */
@@ -2903,7 +2952,9 @@
           defect: 'HGPRT deficiency',
           twinDiff: 'Lesch-Nyhan = complete HGPRT loss (orange sand + self-mutilation) vs. Classic Gout = no self-mutilation.',
           testBankQ: 'Which of the following enzymes is deficient in Lesch-Nyhan syndrome?',
-          enzimatQ: 'aggressive behavior and self-mutilation, including biting his lips and fingers. The most likely enzyme deficiency in this patient is:'
+          testBankAns: 'HGPRT (Hypoxanthine-guanine phosphoribosyltransferase)',
+          enzimatQ: 'aggressive behavior and self-mutilation, including biting his lips and fingers. The most likely enzyme deficiency in this patient is:',
+          enzimatAns: 'Hypoxanthine-guanine phosphoribosyltransferase'
         },
         {
           id: 'cs-gout',
@@ -2914,7 +2965,9 @@
           defect: 'PRPP synthetase superactivity / HGPRT defect / Lactate competition (alcohol)',
           twinDiff: 'Gout = High uric acid (&gt; 6.8 mg/dL; ~90% under-excretion) vs. Hypouricemia = Low uric acid (XO deficiency).',
           testBankQ: 'A man with a history of chronic alcohol abuse presents with recurrent attacks of gout. Laboratory investigations reveal decreased urinary excretion of uric acid. What is the most likely mechanism responsible for this finding?',
-          enzimatQ: 'Which of the following ( decreases ) the solubility of uric acid in the urine?'
+          testBankAns: 'Increased lactic acid levels competing with uric acid for renal excretion',
+          enzimatQ: 'Which of the following ( decreases ) the solubility of uric acid in the urine?',
+          enzimatAns: 'pH less than 4'
         },
         {
           id: 'cs-hypouricemia',
@@ -2924,7 +2977,8 @@
           target: 'Hypouricemia',
           defect: 'Xanthine oxidase deficiency',
           twinDiff: 'Hypouricemia = congenital Xanthine oxidase deficiency (Low uric acid) vs. Gout = High uric acid.',
-          testBankQ: 'A patient with increased Hypoxanthine and Xanthine in blood and Hypouricemia. Which enzyme is deficient?'
+          testBankQ: 'A patient with increased Hypoxanthine and Xanthine in blood and Hypouricemia. Which enzyme is deficient?',
+          testBankAns: 'Xanthine oxidase.'
         },
         {
           id: 'cs-scid',
@@ -2934,7 +2988,8 @@
           target: 'SCID',
           defect: 'Adenosine deaminase (ADA)',
           twinDiff: 'SCID = ADA purine salvage defect (T &amp; B loss) vs. Hereditary orotic aciduria = UMP synthase defect.',
-          testBankQ: 'A patient has T and B lymphocyte immunodeficiency (SCID). Which enzyme deficiency causes this disease?'
+          testBankQ: 'A patient has T and B lymphocyte immunodeficiency (SCID). Which enzyme deficiency causes this disease?',
+          testBankAns: 'Adenosine deaminase (ADA)'
         },
         {
           id: 'cs-orotic',
@@ -2944,7 +2999,8 @@
           target: 'Hereditary orotic aciduria',
           defect: 'UMP synthase defect',
           twinDiff: 'Hereditary orotic aciduria = Normal NH3 + megaloblastic anemia (Rx oral uridine) vs. OTC = High NH3.',
-          testBankQ: 'If a patient takes oral uridine for megaloblastic anemia, this treats:'
+          testBankQ: 'If a patient takes oral uridine for megaloblastic anemia, this treats:',
+          testBankAns: 'Hereditary orotic aciduria'
         },
         {
           id: 'cs-xp',
@@ -2955,7 +3011,9 @@
           defect: 'Excinuclease (NER / XPA–XPG)',
           twinDiff: 'Xeroderma pigmentosum = NER / thymine dimers (skin CA) vs. HNPCC = Mismatch repair (colon CA).',
           testBankQ: 'Xeroderma pigmentosum (defect in repairing UV-induced thymine dimers) is due to deficiency in which enzyme?',
-          enzimatQ: 'A 10-year-old child presents with extreme sensitivity to sunlight and recurrent skin damage, including dark patches and blisters on sun-exposed areas. Genetic testing reveals a defect in repairing thymine dimers caused by UV radiation. Which enzyme is most likely deficient in this patient?'
+          testBankAns: 'Excinuclease enzyme (Nucleotide excision repair)',
+          enzimatQ: 'A 10-year-old child presents with extreme sensitivity to sunlight and recurrent skin damage, including dark patches and blisters on sun-exposed areas. Genetic testing reveals a defect in repairing thymine dimers caused by UV radiation. Which enzyme is most likely deficient in this patient?',
+          enzimatAns: 'Excinuclease enzyme'
         },
         {
           id: 'cs-hnpcc',
@@ -2965,7 +3023,8 @@
           target: 'HNPCC (Lynch syndrome)',
           defect: 'Mismatch repair defect',
           twinDiff: 'HNPCC = Mismatch repair (hereditary colon cancer) vs. Xeroderma pigmentosum = NER (skin cancer).',
-          testBankQ: 'A patient visits the clinic due to concern of familial colon cancer (HNPCC). Which DNA repair mechanism is defective?'
+          testBankQ: 'A patient visits the clinic due to concern of familial colon cancer (HNPCC). Which DNA repair mechanism is defective?',
+          testBankAns: 'Mismatch repair'
         },
         {
           id: 'cs-hydroxyurea',
@@ -2975,7 +3034,8 @@
           target: 'Hydroxyurea',
           defect: 'Inhibits Ribonucleotide reductase',
           twinDiff: 'Hydroxyurea = Ribonucleotide reductase vs. Hycamtin / Topotecan = Topoisomerase.',
-          testBankQ: 'Ribonucleotide reductase (formation of deoxyribonucleoside 5\'-diphosphates) is inhibited by:'
+          testBankQ: 'Ribonucleotide reductase (formation of deoxyribonucleoside 5\'-diphosphates) is inhibited by:',
+          testBankAns: 'Hydroxyurea'
         },
         {
           id: 'cs-topotecan',
@@ -2985,7 +3045,8 @@
           target: 'Hycamtin / Topotecan',
           defect: 'Inhibits Topoisomerase',
           twinDiff: 'Hycamtin / Topotecan = Topoisomerase vs. Hydroxyurea = Ribonucleotide reductase.',
-          enzimatQ: 'A 62-year-old man has been diagnosed with stage II lung cancer and is undergoing chemotherapy treatment. His treatment regimen includes the drug Hycamtin (Topotecan), which is known to target specific enzymes involved in DNA replication. The mechanism of action of this drug impacts DNA processes in cancer cells, ultimately inhibiting their growth and division. What is the mechanism of action of Hycamtin (Topotecan) in treating lung cancer?'
+          enzimatQ: 'A 62-year-old man has been diagnosed with stage II lung cancer and is undergoing chemotherapy treatment. His treatment regimen includes the drug Hycamtin (Topotecan), which is known to target specific enzymes involved in DNA replication. The mechanism of action of this drug impacts DNA processes in cancer cells, ultimately inhibiting their growth and division. What is the mechanism of action of Hycamtin (Topotecan) in treating lung cancer?',
+          enzimatAns: 'Inhibition of topoisomerase, leading to improper unwinding of DNA.'
         }
       ];
 
@@ -3079,7 +3140,9 @@
             distractors: distractors,
             twinDiff: c.twinDiff,
             testBankQ: c.testBankQ || null,
-            enzimatQ: c.enzimatQ || null
+            testBankAns: c.testBankAns || null,
+            enzimatQ: c.enzimatQ || null,
+            enzimatAns: c.enzimatAns || null
           };
         });
       }
@@ -3630,13 +3693,13 @@
                         (hasEnz
                           ? '<div class="evidence-item is-enzimat">' +
                               '<span class="evidence-label">صيغة الإنزيمات</span>' +
-                              '<p class="evidence-q">' + ltr(b.enzimatProof) + '</p>' +
+                              '<p class="evidence-q" dir="ltr">' + ltr(b.enzimatProof) + '</p>' +
                             '</div>'
                           : '') +
                         (hasTB
                           ? '<div class="evidence-item">' +
                               '<span class="evidence-label">صيغة التيست بنك</span>' +
-                              '<p class="evidence-q">' + ltr(b.testBankRef) + '</p>' +
+                              '<p class="evidence-q" dir="ltr">' + ltr(b.testBankRef) + '</p>' +
                             '</div>'
                           : '') +
                       '</div>' +
@@ -3649,6 +3712,10 @@
 
         const slideBtnHtml = p.slideImg
           ? '<button type="button" class="btn-slide" id="openSlideBtn">🖼️ عرض صورة المسار من الشابتر</button>'
+          : '';
+
+        const preSlideBtnHtml = (!isComplete && p.slideImg)
+          ? '<button type="button" class="btn-slide" id="openSlideBtn">🖼️ عرض صورة المسار من الشابتر <span class="slide-spoiler-note">قد تحرق الحل</span></button>'
           : '';
 
         const completeHtml = isComplete
@@ -3692,6 +3759,7 @@
               '<div class="assembler-controls">' +
                 '<span class="source-tag">اضغط أي خانة فاضية ثم اختر القطعة الصح من الـ 6 قطع تحت</span>' +
                 '<div class="ctrl-group">' +
+                  preSlideBtnHtml +
                   '<button type="button" class="btn-neutral" id="resetPathwayBtn">🔄 إعادة المسار</button>' +
                   '<button type="button" class="btn-neutral" id="revealPathwayBtn"' + (isComplete ? ' disabled' : '') + '>👁️ كشف الحل</button>' +
                 '</div>' +
@@ -3755,7 +3823,9 @@
           answer: opts.findIndex(function (o) { return o.isCorrect; }),
           twinDiff: raw.twinDiff,
           testBankQ: raw.testBankQ || null,
-          enzimatQ: raw.enzimatQ || null
+          testBankAns: raw.testBankAns || null,
+          enzimatQ: raw.enzimatQ || null,
+          enzimatAns: raw.enzimatAns || null
         };
       }
 
@@ -3909,7 +3979,9 @@
 
         const isLast = state.clue.index === total - 1;
         const hasTB = Boolean(q.testBankQ && String(q.testBankQ).trim());
+        const hasTBAns = Boolean(q.testBankAns && String(q.testBankAns).trim());
         const hasEnz = Boolean(q.enzimatQ && String(q.enzimatQ).trim());
+        const hasEnzAns = Boolean(q.enzimatAns && String(q.enzimatAns).trim());
         const evidenceHtml = (hasTB || hasEnz)
           ? '<details class="evidence-box">' +
               '<summary class="evidence-summary">📄 صيغة السؤال الحرفية في الاختبار</summary>' +
@@ -3917,13 +3989,15 @@
                 (hasTB
                   ? '<div class="evidence-item">' +
                       '<span class="evidence-label">صيغة التيست بنك</span>' +
-                      '<p class="evidence-q">' + ltr(q.testBankQ) + '</p>' +
+                      '<p class="evidence-q" dir="ltr">' + ltr(q.testBankQ) + '</p>' +
+                      (hasTBAns ? '<p class="evidence-ans" dir="ltr">' + ltr('✓ ' + q.testBankAns) + '</p>' : '') +
                     '</div>'
                   : '') +
                 (hasEnz
                   ? '<div class="evidence-item is-enzimat">' +
                       '<span class="evidence-label">صيغة الإنزيمات</span>' +
-                      '<p class="evidence-q">' + ltr(q.enzimatQ) + '</p>' +
+                      '<p class="evidence-q" dir="ltr">' + ltr(q.enzimatQ) + '</p>' +
+                      (hasEnzAns ? '<p class="evidence-ans" dir="ltr">' + ltr('✓ ' + q.enzimatAns) + '</p>' : '') +
                     '</div>'
                   : '') +
               '</div>' +
