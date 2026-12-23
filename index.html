@@ -2063,6 +2063,55 @@
         display: inline;
       }
     }
+
+    /* Neutral passthrough wrapper so mobile/iPad layout stays 100% unchanged */
+    .pathway-desktop-side {
+      display: contents;
+    }
+
+    /* PC-ONLY 2-Column Layout for Mode 1 (Pathway Builder) */
+    @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+      main:has(#view-builder.active .pathway-desktop-grid) {
+        max-width: 1160px;
+      }
+      .panel-card.pathway-desktop-grid {
+        max-width: 1160px;
+        padding: 18px 20px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .panel-card.pathway-desktop-grid > .assembler-top {
+        grid-column: 1 / -1;
+        gap: 8px;
+      }
+      .panel-card.pathway-desktop-grid > .chain-board {
+        grid-column: 1;
+        padding: 12px 14px;
+        gap: 3px;
+      }
+      .panel-card.pathway-desktop-grid > .chain-board .node-block {
+        padding: 7px 12px;
+      }
+      .panel-card.pathway-desktop-grid > .chain-board .slot-btn {
+        min-height: 46px;
+        padding: 7px 12px;
+        margin-top: 4px;
+      }
+      .panel-card.pathway-desktop-grid > .pathway-desktop-side {
+        grid-column: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        position: sticky;
+        top: 84px;
+        min-width: 0;
+      }
+      .panel-card.pathway-desktop-grid > .pathway-desktop-side .bank-box {
+        padding: 12px 12px 14px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3483,7 +3532,7 @@
           : '';
 
         els.builderRoot.innerHTML =
-          '<article class="panel-card">' +
+          '<article class="panel-card pathway-desktop-grid">' +
             '<div class="assembler-top">' +
               '<div class="assembler-head-row">' +
                 secBadgeHtml(p.section, p.chapter) +
@@ -3513,18 +3562,20 @@
 
             '<div class="chain-board">' + mainChainHtml + branchHtml + '</div>' +
 
-            '<div class="bank-box">' +
-              '<div class="bank-head">' +
-                '<span class="bank-title">🧱 بنك قطع الليقو (6 قطع: 3 صح + 3 تمويه)</span>' +
-                (state.builder.wrongMsg ? '<span class="wrong-toast">✕ مو هنا.. جرّب غيرها</span>' : '') +
+            '<div class="pathway-desktop-side">' +
+              '<div class="bank-box">' +
+                '<div class="bank-head">' +
+                  '<span class="bank-title">🧱 بنك قطع الليقو (6 قطع: 3 صح + 3 تمويه)</span>' +
+                  (state.builder.wrongMsg ? '<span class="wrong-toast">✕ مو هنا.. جرّب غيرها</span>' : '') +
+                '</div>' +
+                '<div class="bank-grid">' + bankHtml + '</div>' +
               '</div>' +
-              '<div class="bank-grid">' + bankHtml + '</div>' +
-            '</div>' +
 
             proofDrawerHtml +
             completeHtml +
             allTenBanner +
             bottomNavHtml +
+            '</div>' +
           '</article>';
       }
 
